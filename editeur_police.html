@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Éditeur de police 1bpp</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f0;--fg:#1f2a1f;--mut:#5d6b5d;--line:#c3cdbf;--acc:#2f6f3e;--panel:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161b16;--fg:#e6ede4;--mut:#93a091;--line:#2f3a2f;--acc:#6fcf86;--panel:#1d241d}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+button,select,.btn{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:5px 10px;cursor:pointer}
+button:hover,.btn:hover,select:hover{border-color:var(--acc)}
+button:focus-visible,.btn:focus-within,select:focus-visible,canvas:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+main{display:flex;flex-wrap:wrap;gap:16px;padding:14px;align-items:flex-start}
+#sheetwrap{max-height:calc(100vh - 120px);overflow:auto;border:1px solid var(--line);background:var(--panel);max-width:100%}
+canvas{display:block;image-rendering:pixelated;touch-action:none}
+#side{display:flex;flex-direction:column;gap:10px;max-width:280px}
+#ed{border:1px solid var(--line);max-width:100%;height:auto}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+small,#status{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <label class="btn">Ouvrir un .bin<input id="file" type="file" accept=".bin,application/octet-stream" hidden></label>
+  <button id="save" class="primary">Enregistrer le .bin</button>
+  <label>Colonnes <select id="cols"><option>8</option><option selected>16</option><option>32</option></select></label>
+  <label>Zoom <select id="zoom"><option>2</option><option selected>3</option><option>4</option></select></label>
+  <span id="status">Ouvre ta police décompressée (ou glisse le fichier dans la page).</span>
+</header>
+<main>
+  <div id="sheetwrap"><canvas id="sheet" width="1" height="1" aria-label="Planche de tuiles"></canvas></div>
+  <div id="side">
+    <canvas id="ed" width="256" height="256" tabindex="0" aria-label="Tuile en cours d'édition"></canvas>
+    <span id="info">Aucune tuile.</span>
+    <div class="row">
+      <button data-a="l" title="Décaler à gauche">←</button><button data-a="r" title="Décaler à droite">→</button>
+      <button data-a="u" title="Décaler vers le haut">↑</button><button data-a="d" title="Décaler vers le bas">↓</button>
+    </div>
+    <div class="row">
+      <button data-a="inv">Inverser</button><button data-a="clr">Effacer</button>
+      <button data-a="fh">Miroir horizontal</button><button data-a="fv">Miroir vertical</button>
+    </div>
+    <div class="row">
+      <button data-a="cp">Copier</button><button data-a="ps">Coller</button>
+      <button data-a="undo">Annuler</button><button data-a="rst">Tuile d'origine</button>
+    </div>
+    <small>Clic gauche : dessiner. Clic droit : effacer. Flèches du clavier : changer de tuile. Ctrl+Z, Ctrl+C, Ctrl+V : annuler, copier, coller. Les tuiles modifiées ont un coin rouge.</small>
+  </div>
+</main>
+<script>
+let data = new Uint8Array(0), orig = data, sel = 0, clip = null, undo = [], fname = "font.bin", painting = null;
+const $ = id => document.getElementById(id);
+const sheet = $("sheet"), ed = $("ed"), sc = sheet.getContext("2d"), ec = ed.getContext("2d");
+const INK = "#16221a", PAPER = "#cfe6c6", MOD = "#e5484d", SEL = "#2f6fff";
+const cols = () => +$("cols").value, zoom = () => +$("zoom").value, count = () => data.length >> 3;
+const changed = i => { for (let k = 0; k < 8; k++) if (data[i * 8 + k] !== orig[i * 8 + k]) return true; return false; };
+const rev = b => { let r = 0; for (let i = 0; i < 8; i++) r |= ((b >> i) & 1) << (7 - i); return r; };
+
+function drawTile(i) {
+  const c = cols(), z = zoom(), x0 = (i % c) * 8 * z, y0 = Math.floor(i / c) * 8 * z;
+  sc.fillStyle = PAPER; sc.fillRect(x0, y0, 8 * z, 8 * z);
+  sc.fillStyle = INK;
+  for (let k = 0; k < 8; k++) for (let x = 0; x < 8; x++)
+    if ((data[i * 8 + k] >> (7 - x)) & 1) sc.fillRect(x0 + x * z, y0 + k * z, z, z);
+  sc.strokeStyle = "rgba(90,110,90,.45)"; sc.lineWidth = 1; sc.strokeRect(x0 + .5, y0 + .5, 8 * z - 1, 8 * z - 1);
+  if (changed(i)) { sc.fillStyle = MOD; sc.fillRect(x0 + 8 * z - 5, y0 + 1, 4, 4); }
+  if (i === sel) { sc.strokeStyle = SEL; sc.lineWidth = 2; sc.strokeRect(x0 + 1, y0 + 1, 8 * z - 2, 8 * z - 2); }
+}
+function drawSheet() {
+  const c = cols(), z = zoom(), n = count();
+  sheet.width = c * 8 * z; sheet.height = Math.max(1, Math.ceil(n / c)) * 8 * z;
+  for (let i = 0; i < n; i++) drawTile(i);
+}
+function drawEd() {
+  ec.fillStyle = PAPER; ec.fillRect(0, 0, 256, 256);
+  if (!count()) return;
+  ec.fillStyle = INK;
+  for (let k = 0; k < 8; k++) for (let x = 0; x < 8; x++)
+    if ((data[sel * 8 + k] >> (7 - x)) & 1) ec.fillRect(x * 32, k * 32, 32, 32);
+  ec.strokeStyle = "rgba(90,110,90,.5)"; ec.lineWidth = 1; ec.beginPath();
+  for (let i = 0; i <= 8; i++) { ec.moveTo(i * 32 + .5, 0); ec.lineTo(i * 32 + .5, 256); ec.moveTo(0, i * 32 + .5); ec.lineTo(256, i * 32 + .5); }
+  ec.stroke();
+}
+function info() {
+  const n = count(); let m = 0; for (let i = 0; i < n; i++) if (changed(i)) m++;
+  $("info").textContent = n ? "Tuile " + sel + " (0x" + sel.toString(16).toUpperCase() + "), octet 0x" + (sel * 8).toString(16).toUpperCase() + " du fichier. " + m + " tuile(s) modifiée(s)." : "Aucune tuile.";
+}
+function refresh(i) { drawTile(i); drawEd(); info(); }
+function select(i) {
+  if (!count()) return; i = Math.max(0, Math.min(count() - 1, i));
+  const old = sel; sel = i; drawTile(old); drawTile(sel); drawEd(); info();
+}
+function push() { undo.push([sel, data.slice(sel * 8, sel * 8 + 8)]); if (undo.length > 300) undo.shift(); }
+function setTile(bytes) { data.set(bytes, sel * 8); refresh(sel); }
+function tf(fn) { if (!count()) return; push(); setTile(fn(data.slice(sel * 8, sel * 8 + 8))); }
+const actions = {
+  l: t => t.map(b => ((b << 1) | (b >> 7)) & 255), r: t => t.map(b => ((b >> 1) | (b << 7)) & 255),
+  u: t => t.map((_, k) => t[(k + 1) % 8]), d: t => t.map((_, k) => t[(k + 7) % 8]),
+  inv: t => t.map(b => ~b & 255), clr: t => t.map(() => 0),
+  fh: t => t.map(rev), fv: t => t.map((_, k) => t[7 - k]),
+  ps: t => clip ? clip.slice() : t, rst: () => orig.slice(sel * 8, sel * 8 + 8)
+};
+function act(a) {
+  if (a === "cp") { if (count()) clip = data.slice(sel * 8, sel * 8 + 8); return; }
+  if (a === "undo") {
+    const u = undo.pop(); if (!u) return;
+    const old = sel; sel = u[0]; data.set(u[1], sel * 8); drawTile(old); refresh(sel); return;
+  }
+  tf(actions[a]);
+}
+document.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => act(b.dataset.a)));
+
+function pixelAt(e) {
+  const r = ed.getBoundingClientRect();
+  return [Math.floor((e.clientX - r.left) * 8 / r.width), Math.floor((e.clientY - r.top) * 8 / r.height)];
+}
+function paint(e) {
+  const [x, y] = pixelAt(e); if (x < 0 || y < 0 || x > 7 || y > 7) return;
+  const idx = sel * 8 + y, mask = 0x80 >> x;
+  data[idx] = painting ? data[idx] | mask : data[idx] & ~mask & 255;
+  refresh(sel);
+}
+ed.addEventListener("contextmenu", e => e.preventDefault());
+ed.addEventListener("pointerdown", e => {
+  if (!count()) return; painting = e.button !== 2; push(); ed.setPointerCapture(e.pointerId); paint(e);
+});
+ed.addEventListener("pointermove", e => { if (painting !== null && e.buttons) paint(e); });
+ed.addEventListener("pointerup", () => { painting = null; });
+sheet.addEventListener("click", e => {
+  const r = sheet.getBoundingClientRect(), z = zoom();
+  const i = Math.floor((e.clientY - r.top) / (8 * z)) * cols() + Math.floor((e.clientX - r.left) / (8 * z));
+  if (i >= 0 && i < count()) select(i);
+});
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  const k = e.key, ctrl = e.ctrlKey || e.metaKey;
+  if (ctrl && k.toLowerCase() === "z") { e.preventDefault(); act("undo"); }
+  else if (ctrl && k.toLowerCase() === "c") { e.preventDefault(); act("cp"); }
+  else if (ctrl && k.toLowerCase() === "v") { e.preventDefault(); act("ps"); }
+  else if (k === "ArrowLeft") { e.preventDefault(); select(sel - 1); }
+  else if (k === "ArrowRight") { e.preventDefault(); select(sel + 1); }
+  else if (k === "ArrowUp") { e.preventDefault(); select(sel - cols()); }
+  else if (k === "ArrowDown") { e.preventDefault(); select(sel + cols()); }
+});
+
+function load(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    data = new Uint8Array(fr.result); orig = data.slice(); fname = file.name; sel = 0; undo = [];
+    const note = data.length % 8 ? " Attention : taille non multiple de 8, les derniers octets ne sont pas éditables." : "";
+    $("status").textContent = fname + " : " + data.length + " octets, " + count() + " tuiles de 8x8." + note;
+    drawSheet(); drawEd(); info();
+  };
+  fr.readAsArrayBuffer(file);
+}
+$("file").addEventListener("change", e => { if (e.target.files[0]) load(e.target.files[0]); e.target.value = ""; });
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => { e.preventDefault(); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+$("cols").addEventListener("change", drawSheet);
+$("zoom").addEventListener("change", drawSheet);
+$("save").addEventListener("click", () => {
+  if (!data.length) { $("status").textContent = "Rien à enregistrer : ouvre d'abord un fichier."; return; }
+  const a = document.createElement("a"), name = fname.replace(/(\.bin)?$/i, "") + "_modifie.bin";
+  a.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("status").textContent = name + " enregistré (" + data.length + " octets).";
+});
+drawEd();
+</script>
+</body>
+</html>

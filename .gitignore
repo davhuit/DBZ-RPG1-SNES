@@ -1,0 +1,26 @@
+# ROM et sauvegardes (jamais dans le depot)
+*.sfc
+*.smc
+*.srm
+*.mss
+SaveStates/
+Saves/
+out/
+test/
+
+# Mesen-S
+Mesen-S.exe
+MesenSCore.dll
+settings.xml
+Resources/
+Satellaview/
+Cheats/
+RecentGames/
+Debugger/
+
+# Python
+__pycache__/
+*.pyc
+
+# Resume de projet (notes de travail)
+resume_projet_*.txt

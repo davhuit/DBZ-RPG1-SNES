@@ -1,0 +1,100 @@
+# Dragon Ball Z : Super Saiya Densetsu (SNES) - traduction française
+
+Projet de traduction française du RPG SNES *Dragon Ball Z : Super Saiya Densetsu* (1992).
+Travail en cours.
+
+**La ROM n'est pas fournie.** Il faut sa propre copie japonaise : `DBZ-RPG1-JAP.sfc`,
+1 048 576 octets, sans header, CRC32 `ADE7B968`. Elle n'est jamais modifiée : le build
+produit `out/DBZ-FR.sfc` (ROM étendue à 2 Mo).
+
+## Avancement
+
+La chaîne complète (extraction → vérification → build → test en jeu sous Mesen-S) fonctionne.
+
+**Fait**
+- **Police française** : 384 glyphes 8×16, recompressée en LZSS (3163 octets au lieu de 3352). Ajout des
+  minuscules accentuées (â à é ê è î ï ô ù û ç), des guillemets « », de « ... » en un seul glyphe et des
+  signes ! et ?. Le jeu n'a pas de majuscules accentuées.
+- **Dialogues, bloc 1** (366 pointeurs, 301 messages) : extraits, déplacés dans une banque ajoutée
+  (`$20:8000`, ROM étendue à 2 Mo), place disponible passée de 20 Ko à 32 Ko. Cadre des dialogues
+  élargi à **21 caractères × 5 lignes**. Script entièrement passé en français (traduction automatique
+  de test) et testé en jeu, y compris les cas particuliers (message en plusieurs pages, message qui
+  enchaîne sur le suivant, pointeurs partagés).
+- **Messages, bloc 2** (576 pointeurs, 490 messages : combat, objets, PNJ de la carte, menus,
+  narration, Shenron) : structure décodée (table d'entrées à 8 contextes en `$07:8F16`), bloc déplacé
+  en `$21:8000` et testé en jeu (texte japonais inchangé).
+- **Curseurs de menu** : flèche de la boutique d'Uranai Baba décalée d'une colonne pour ne plus
+  recouvrir le texte ; menu d'entraînement (Yamcha) identifié et géré par le build.
+
+**En cours / à faire**
+- Traduction du bloc 2 (`script/dialogues2_fr.txt`), en mesurant la largeur de chaque type de boîte.
+- Relecture globale et cohérence des noms.
+- Curseurs des autres menus à choix (Oui/Non, fusion).
+- Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum),
+  menus, intro.
+- Distribution sous forme de patch IPS/BPS.
+
+## Utilisation
+
+Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis lancer
+`build.bat`. Le résultat est `out\DBZ-FR.sfc`.
+
+## Fichiers
+
+### Construction de la ROM
+| Fichier | Rôle |
+|---|---|
+| `build.bat` | Lance le build en double-clic (script FR s'il existe, sinon JAP). |
+| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), recalcule le checksum et relit le résultat. |
+| `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes, lignes par page, place disponible. |
+| `bloc2.py` | Bloc de messages n°2 (combat, objets, PNJ de la carte, menus, narration) : extraction, contrôle, reconstruction et déplacement. |
+| `tbl.py` | Table de caractères : conversion octets ↔ texte (utilisé par tous les autres scripts). |
+| `lzss.py` | Compression / décompression LZSS du jeu (police). |
+
+### Extraction et analyse (lecture seule)
+| Fichier | Rôle |
+|---|---|
+| `extract_dialogues.py` | Extrait les dialogues du bloc 1 dans un script texte et vérifie l'aller-retour. |
+| `analyse_bloc2.py` | Mesure la table de pointeurs et les messages du bloc 2. |
+| `cherche_texte.py` | Cherche dans la ROM un texte vu en jeu pour retrouver son adresse. |
+| `find_ptr.py` | Cherche les pointeurs (16/24 bits) qui visent une adresse. |
+| `rom.py` | Hexdump d'une ROM LoROM. |
+| `rom_info.py` | Diagnostic d'une ROM SNES (header, taille, checksum). |
+| `diff_roms.py` | Liste les zones qui diffèrent entre deux ROM. |
+| `diag_dialogues.py` | Diagnostic de la table de pointeurs des dialogues (ancien outil). |
+| `stats_dialogues.py` | Statistiques sur les codes de contrôle des dialogues (ancien outil). |
+
+### ROM de test (jetables)
+| Fichier | Rôle |
+|---|---|
+| `test_message.py` | ROM JAP de test : le premier dialogue du jeu affiche le message choisi. |
+| `test_message_fr.py` | Même chose pour la ROM FR étendue. |
+| `test_largeur.py` | ROM de test pour mesurer la largeur réelle d'une ligne de dialogue. |
+| `test_banque.py` | Test du déplacement des dialogues dans une banque étendue. |
+| `test_curseur_entrainement.py` | Décale le curseur du menu d'entraînement (Yamcha) pour vérification. |
+
+### Tables de caractères
+| Fichier | Rôle |
+|---|---|
+| `ma_table.tbl` | Table japonaise (kana, codes de contrôle). |
+| `table_fr.tbl` | Table française (correspond à la police FR). |
+
+### Scripts de texte (`script/`)
+| Fichier | Rôle |
+|---|---|
+| `dialogues_jap.txt` | Dialogues du bloc 1 extraits de la ROM japonaise (référence). |
+| `dialogues2_jap.txt` | Messages du bloc 2 extraits de la ROM japonaise (référence). |
+| `dialogues_fr.txt` | Dialogues du bloc 1 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester la chaîne de build et l'affichage en jeu. Pas la traduction définitive.** |
+
+### Police et données binaires
+| Fichier | Rôle |
+|---|---|
+| `font_decompresse_fr_v2.bin` | Police FR décompressée (384 glyphes 8×16, 1 bpp), insérée par `build.py`. |
+| `font.bin` | Police japonaise décompressée (référence). |
+| `blocs/police_jap.bin`, `blocs/police_fr.bin` | Polices décompressées (essais). |
+| `blocs/bloc_*.bin` | Blocs extraits de la ROM pendant des essais (intro, graphismes) ; `bloc_005EA7_fr.bin` = version modifiée. |
+
+### Divers
+| Fichier | Rôle |
+|---|---|
+| `editeur_police.html` | Éditeur de police dans le navigateur (non testé). |

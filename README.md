@@ -23,13 +23,14 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - **Messages, bloc 2** (576 pointeurs, 490 messages : combat, objets, PNJ de la carte, menus,
   narration, Shenron) : structure décodée (table d'entrées à 8 contextes en `$07:8F16`), bloc déplacé
   en `$21:8000` et testé en jeu (texte japonais inchangé).
-- **Curseurs de menu** : flèche de la boutique d'Uranai Baba décalée d'une colonne pour ne plus
-  recouvrir le texte ; menu d'entraînement (Yamcha) identifié et géré par le build.
+- **Curseurs de menu** (patchés par le build et testés en jeu) :
+  - boutiques : premier menu (Achat / Vente), flèche décalée d'une colonne pour ne plus recouvrir le texte ;
+  - menu d'entraînement (Yamcha).
 
 **En cours / à faire**
 - Traduction du bloc 2 (`script/dialogues2_fr.txt`), en mesurant la largeur de chaque type de boîte.
 - Relecture globale et cohérence des noms.
-- Curseurs des autres menus à choix (Oui/Non, fusion).
+- Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.
 - Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum),
   menus, intro.
 - Distribution sous forme de patch IPS/BPS.

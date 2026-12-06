@@ -10,8 +10,9 @@ Usage : py build.py ROM.sfc TABLE.tbl SCRIPT.txt [-o out/DBZ-FR.sfc] [--ref scri
                     [--intro script/intro_fr.txt] [--police-intro blocs/police_intro_fr.bin] [--sans-intro]
                     [--sans-titre] [--sans-vwf]
                     [--cartes script/cartes_fr.txt] [--sans-cartes] [--garder-ancien-cartes]
+                    [--menus script/menus_fr.txt] [--sans-menus]
 
-Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, titre.py, vwf.py et cartes.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
+Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, titre.py, vwf.py, cartes.py et menus.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
 
 Etapes :
   1. verifie la ROM d'origine (1 048 576 octets, CRC32 ADE7B968) ;
@@ -56,6 +57,9 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      --sans-cartes : noms laisses en place.
      Ecran des cartes : cadres de la liste et en haut a droite elargis a 12 cases (portrait + Pt decales),
      description effacee sur 17 colonnes (cartes.py).
+ 15. MENUS (menus.py, 31 menus de texte, largeur fixe) : si script/menus_fr.txt existe (ou --menus), table + blocs
+     recopies en $22:9000 (0x111000), lecture patchee en $00:9C75 ; ancienne zone laissee en place. Un menu
+     identique a script/menus_jap.txt reste en japonais. Ignore si build en japonais. --sans-menus : menus d'origine.
 """
 import argparse
 import os
@@ -64,6 +68,7 @@ import zlib
 
 import bloc2
 import cartes
+import menus
 import intro
 import titre
 import vwf
@@ -115,6 +120,7 @@ CURSOR_ENTR_NEW = bytes.fromhex("A2 68 06")             # LDX #$0668 (valeur d'o
 CADRES_MENUS = [
     (0x160F2, bytes.fromhex("08 0B 84 04"), bytes([0x0C])),   # cadre $00 : menu principal (Discuter...), col. 2-13
     (0x160F6, bytes.fromhex("0A 0C 54 04"), bytes([0x15])),   # cadre $01 : sous-menu de « Menu », col. 10-30
+    (0x1611A, bytes.fromhex("08 08 44 05"), bytes([0x0B])),   # cadre $0A : menu en vol (Atterrir...), col. 2-12
 ]
 FONT_OFFSET = 0x40000        # bloc LZSS de la police (1bpp, 768 tuiles 8x8)
 FONT_DEFAULT = "font_decompresse_fr_v2.bin"
@@ -151,6 +157,8 @@ def main():
     ap.add_argument("--cartes", help="noms des cartes (défaut : script/cartes_fr.txt puis script/cartes_jap.txt)")
     ap.add_argument("--sans-cartes", action="store_true", help="noms des cartes laissés en place")
     ap.add_argument("--garder-ancien-cartes", action="store_true", help="n'efface pas l'ancienne zone des noms de cartes")
+    ap.add_argument("--menus", help="textes des menus (défaut : script/menus_fr.txt s'il existe)")
+    ap.add_argument("--sans-menus", action="store_true", help="menus japonais d'origine")
     a = ap.parse_args()
 
     rom = bytearray(open(a.rom, "rb").read())
@@ -390,6 +398,28 @@ def main():
             print(f"ÉCHEC noms des cartes ({c_path}) :\n{e}")
             sys.exit(1)
 
+    # Textes des menus : voir menus.py.
+    menus_verif = None
+    menus_msg = "Menus : japonais d'origine, inchangés."
+    m_path = a.menus or os.path.join("script", "menus_fr.txt")
+    m_ref = os.path.join("script", "menus_jap.txt")
+    if a.sans_menus:
+        menus_msg += " (--sans-menus)"
+    elif not os.path.exists(m_path):
+        menus_msg += f" ({m_path} introuvable)"
+    elif os.path.abspath(a.tbl) == os.path.abspath(a.jap_table):
+        menus_msg += " (build en japonais)"
+    else:
+        try:
+            if not os.path.exists(m_ref):
+                menus.ecrire_fichier(menus.lire_rom(rom), Table(a.jap_table), m_ref, menus.ENTETE_JAP)
+            menus_msg, m_avert, menus_verif = menus.appliquer(rom, m_path, Table(a.tbl), m_ref)
+            for x in m_avert:
+                print("Attention :", x)
+        except (ValueError, OSError) as e:
+            print(f"ÉCHEC menus ({m_path}) :\n{e}")
+            sys.exit(1)
+
     rom[0x7FD7] = 0x0B                                   # taille 2 Mo
     rom[0x7FDC:0x7FE0] = b"\x00\x00\x00\x00"
     chk = (sum(rom) + 0x1FE) & 0xFFFF                    # +0x1FE : octets complement + checksum
@@ -421,6 +451,8 @@ def main():
         ok = ok and vwf_verif(back)
     if cartes_verif is not None:
         ok = ok and cartes_verif(back)
+    if menus_verif is not None:
+        ok = ok and menus_verif(back)
     print(f"\nÉcrit : {a.out} ({len(back)} octets).")
     print(f"Table + textes : {len(data)} octets en ${NEW_BANK:02X}:8000, "
           f"reste {BANK_SIZE - len(data)} octets libres dans la banque.")
@@ -428,13 +460,14 @@ def main():
           + " ; cadre des dialogues élargi.")
     print("Curseur de la boutique d'Uranai Baba (Achat/Vente) décalé d'une colonne à gauche (LDX #$062E en $01:D607).")
     print(f"Curseur du menu d'entraînement (Yamcha) : LDX #${CURSOR_ENTR_NEW[1] | (CURSOR_ENTR_NEW[2] << 8):04X} en $01:D54C.")
-    print("Cadres des menus de la carte : menu principal 12 cases, sous-menu de « Menu » 21 cases.")
+    print("Cadres des menus de la carte : menu principal 12 cases, sous-menu de « Menu » 21 cases, menu en vol 11 cases.")
     print(bloc2_msg)
     print(font_msg)
     print(intro_msg)
     print(titre_msg)
     print(vwf_msg)
     print(cartes_msg)
+    print(menus_msg)
     if data == original:
         print("Le bloc construit est IDENTIQUE à celui de la ROM japonaise (aller-retour complet).")
     print("Relecture du fichier écrit : " + ("OK." if ok else "ÉCHEC."))

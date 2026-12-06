@@ -48,8 +48,9 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   (`script/cartes_fr.txt`). Écran des cartes : cadre de la liste élargi de 10 à 12 cases, et cadre de
   description effacé sur 17 colonnes au lieu de 16 (il restait des caractères fantômes avec la VWF) ; cadre
   en haut à droite élargi de 10 à 12 cases, portrait de la carte et case « xxPt » décalés de 2 colonnes. Testé en jeu.
-- **Cadres des menus de la carte** : menu principal élargi de 8 à 12 cases, sous-menu de la dernière option de
-  10 à 21 cases (largeurs prises sur un modèle de traduction des menus, textes encore à traduire).
+- **Menus** (31 menus de texte : carte, combat, sauvegarde, options…) : traduits (`script/menus_fr.txt`), table et
+  blocs déplacés en `$22:9000` (lecture patchée en `$00:9C75`), en largeur fixe. Cadres élargis : menu principal
+  8 → 12 cases, sous-menu de « Menu » 10 → 21, menu en vol 8 → 11. Pas de « ! » dans les menus (écrire `[!!]`).
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
@@ -84,6 +85,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `titre.py` | Écran-titre : export des graphismes en BMP, conversion BMP → tuiles, recompression, insertion, passage à 12 boules (appelé par `build.py`). |
 | `vwf.py` | Police à largeur variable des boîtes de dialogue : code 65816 ajouté en banque `$38`, police et largeurs (appelé par `build.py` ; `--sans-vwf` pour s'en passer). `py vwf.py largeurs` affiche la largeur de chaque caractère. |
 | `cartes.py` | Noms des cartes d'aide : extraction (`py cartes.py extraire ROM script\cartes_jap.txt`), contrôle (`py cartes.py verifier script\cartes_fr.txt`), déplacement en `$22:8000` et patchs de l'écran des cartes (appelé par `build.py`). |
+| `menus.py` | Textes des menus : extraction (`py menus.py extraire ROM script\menus_jap.txt`), contrôle (`py menus.py verifier script\menus_fr.txt`), déplacement en `$22:9000` (appelé par `build.py`). |
 | `bloc2.py` | Bloc de messages n°2 (combat, objets, PNJ de la carte, menus, narration) : extraction, contrôle, reconstruction et déplacement. |
 | `tbl.py` | Table de caractères : conversion octets ↔ texte (utilisé par tous les autres scripts). |
 | `lzss.py` | Compression / décompression LZSS du jeu (police). |
@@ -123,6 +125,8 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `dialogues2_jap.txt` | Messages du bloc 2 extraits de la ROM japonaise (référence). |
 | `cartes_jap.txt` | Noms des 40 cartes d'aide extraits de la ROM japonaise (référence). |
 | `cartes_fr.txt` | Noms des cartes en français (une ligne `NN=nom`, 10 caractères maximum). |
+| `menus_jap.txt` | Textes des 31 menus extraits de la ROM japonaise (référence). |
+| `menus_fr.txt` | Textes des menus en français (blocs `@Mnn ligne= col=` ... `@@`, une ligne = une ligne du menu). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
 | `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
 | `dialogues2_fr.txt` | Messages du bloc 2 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |

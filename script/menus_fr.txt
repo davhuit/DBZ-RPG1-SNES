@@ -1,0 +1,197 @@
+# Textes des menus en français (largeur fixe, pas de VWF). Voir menus.py pour le format.
+# Une ligne = une ligne du menu ; ne pas changer le nombre de lignes ni les lignes @M / @@.
+# Interdit : les caractères à dakuten et « ! » (code CC) : écrire [!!] à la place.
+# Un menu laissé identique au japonais reste en japonais dans la ROM.
+
+@M00 ligne=19 col=4
+Discuter
+Inspecter
+S'envoler
+Cartes
+Menu
+@@
+
+@M01 ligne=19 col=12
+Cartes de combat
+Statistiques
+Modifier l'ordre
+Vitesse des textes
+Sauvegarder
+@@
+
+@M02 ligne=23 col=4
+Atterir
+Cartes
+Options
+@@
+
+@M03 ligne=25 col=25
+Oui
+
+Non
+@@
+
+@M04 ligne=23 col=19
+ Vitesse
+Vite  Lent
+1 2 3 4 5
+@@
+
+@M05 ligne=16 col=13
+Confirmer le choix
+des personnages ?
+@@
+
+@M06 ligne=4 col=15
+La partie a été
+sauvegardée [!!]
+@@
+
+@M07 ligne=6 col=15
+ Combat
+ Extérieur
+ Aide
+@@
+
+@M08 ligne=13 col=22
+Utiliser
+Jeter
+@@
+
+@M09 ligne=2 col=4
+Extérieur
+Charger
+Non
+Groupe
+Zoom Visage
+Ecran de combat
+Sprites de combat
+Musiques
+Ecran Mode 7
+Introduction
+@@
+
+@M10 ligne=2 col=4
+Stéreo
+Musiques
+Bruitages
+@@
+
+@M12 ligne=0 col=0
+[L][V]
+
+[H][P]
+
+
+[K][I]
+[B][P]
+@@
+
+@M14 ligne=5 col=19
+Techs.
+@@
+
+@M43 ligne=9 col=21
+[K][I]
+[B][P]
+@@
+
+@M50 ligne=6 col=16
+Utilisation
+impossible [!!]
+@@
+
+@M51 ligne=6 col=16
+Impossible de
+la jeter [!!]
+@@
+
+@M52 ligne=12 col=19
+Cette carte
+ne sert à
+rien ici[!!]
+@@
+
+@M53 ligne=21 col=4
+Combattre
+Cartes
+S'enfuir
+Menu
+@@
+
+@M54 ligne=25 col=4
+Manuel
+Auto
+@@
+
+@M55 ligne=23 col=12
+Statistiques
+Modifier l'ordre
+Vitesse des textes
+@@
+
+@M65 ligne=12 col=19
+Cette carte
+ne sert à
+rien ici[!!]
+@@
+
+@M66 ligne=23 col=4
+Combattre
+Cartes
+Menu
+@@
+
+@M68 ligne=16 col=13
+Il est prêt [!!]
+Super Genkidama [!!]
+@@
+
+@M69 ligne=19 col=19
+Sauvegarder
+où ?
+  01
+  02
+  03
+@@
+
+@M73 ligne=25 col=15
+D'accord ?  Oui
+            Non
+@@
+
+@M74 ligne=21 col=4
+Discuter
+Inspecter
+Cartes
+Menu
+@@
+
+@M75 ligne=23 col=4
+Entraînement
+Arrêter
+Menu
+@@
+
+@M76 ligne=25 col=25
+Oui
+Non
+@@
+
+@M77 ligne=16 col=13
+Pas assez de [K][I]
+Arrêter ?   Oui
+            Non
+@@
+
+@M78 ligne=23 col=4
+Combattre
+S'enfuir
+Menu
+@@
+
+@M79 ligne=10 col=11
+Sauvegarde
+corrompue [!!]
+@@
+

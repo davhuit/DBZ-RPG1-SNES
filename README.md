@@ -43,6 +43,10 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   pixels selon le cadre de chaque message (cartes 17 cases, combat 18, carte du monde 25 ; 3 lignes par page, les
   pages trop hautes sont coupées avec [Pause]). Dans le bloc 2, un code locuteur est suivi d'un paramètre (« 0 »).
   Caractère « + » ajouté à la police (code 4C).
+- **Noms des cartes d'aide** (40 noms : Dieu, Kame Sennin, Bulma… boules à 1-7 étoiles) : table et noms déplacés
+  en `$22:8000` (les 2 lectures du code patchées), noms jusqu'à 10 caractères acceptés pour l'instant
+  (`script/cartes_fr.txt`). Écran des cartes : cadre de la liste élargi de 10 à 12 cases, et cadre de
+  description effacé sur 17 colonnes au lieu de 16 (il restait des caractères fantômes avec la VWF). Testé en jeu.
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
@@ -55,6 +59,8 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - Images définitives de l'écran-titre ; texte « PUSH START!! » et copyright (composés avec la police
   de l'intro, sans dessin à refaire).
 - Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum), menus.
+  Le code `[Carte]` des messages affiche en fait un nom pris dans 4 listes (cartes, ennemis, attaques…) :
+  à renommer en traitant ces listes.
 - Distribution sous forme de patch IPS/BPS.
 
 ## Utilisation
@@ -68,12 +74,13 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | Fichier | Rôle |
 |---|---|
 | `build.bat` | Lance le build en double-clic (script FR s'il existe, sinon JAP). |
-| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro et l'écran-titre, ajoute la VWF, recalcule le checksum et relit le résultat. |
+| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro et l'écran-titre, ajoute la VWF, déplace les noms des cartes en `$22:8000`, recalcule le checksum et relit le résultat. |
 | `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes en pixels (VWF ; `--sans-vwf` = en caractères), lignes par page, place disponible. |
 | `mise_en_page.py` | Redécoupe les lignes d'un script pour remplir les cadres en pixels (VWF), sans toucher aux [Pause], aux locuteurs ni aux menus à choix. `--essai` montre les changements sans rien écrire ; `--bloc2` pour le bloc 2 (cadre de chaque message). |
 | `intro.py` | Intro : extraction du texte japonais, contrôle du texte FR, police de l'intro, recompression et insertion (appelé par `build.py`). |
 | `titre.py` | Écran-titre : export des graphismes en BMP, conversion BMP → tuiles, recompression, insertion, passage à 12 boules (appelé par `build.py`). |
 | `vwf.py` | Police à largeur variable des boîtes de dialogue : code 65816 ajouté en banque `$38`, police et largeurs (appelé par `build.py` ; `--sans-vwf` pour s'en passer). `py vwf.py largeurs` affiche la largeur de chaque caractère. |
+| `cartes.py` | Noms des cartes d'aide : extraction (`py cartes.py extraire ROM script\cartes_jap.txt`), contrôle (`py cartes.py verifier script\cartes_fr.txt`), déplacement en `$22:8000` et patchs de l'écran des cartes (appelé par `build.py`). |
 | `bloc2.py` | Bloc de messages n°2 (combat, objets, PNJ de la carte, menus, narration) : extraction, contrôle, reconstruction et déplacement. |
 | `tbl.py` | Table de caractères : conversion octets ↔ texte (utilisé par tous les autres scripts). |
 | `lzss.py` | Compression / décompression LZSS du jeu (police). |
@@ -111,6 +118,8 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 |---|---|
 | `dialogues_jap.txt` | Dialogues du bloc 1 extraits de la ROM japonaise (référence). |
 | `dialogues2_jap.txt` | Messages du bloc 2 extraits de la ROM japonaise (référence). |
+| `cartes_jap.txt` | Noms des 40 cartes d'aide extraits de la ROM japonaise (référence). |
+| `cartes_fr.txt` | Noms des cartes en français (une ligne `NN=nom`, 10 caractères maximum). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
 | `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
 | `dialogues2_fr.txt` | Messages du bloc 2 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |

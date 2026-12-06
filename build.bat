@@ -2,6 +2,7 @@
 rem build.bat - Construit la ROM en une commande (double-clic ou "build.bat") -> out\DBZ-FR.sfc
 rem Cadre des dialogues elargi (21 glyphes par ligne, 5 lignes), police FR et intro (script\intro_fr.txt) appliques automatiquement.
 rem Utilise script\dialogues_fr.txt + table_fr.tbl s'ils existent, sinon le japonais (test de la chaine).
+rem Noms des cartes : script\cartes_fr.txt s'il existe (sinon noms japonais deplaces), 10 glyphes max.
 cd /d "%~dp0"
 
 rem --- Reglages ---------------------------------------------------------------

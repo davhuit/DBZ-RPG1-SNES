@@ -999,7 +999,8 @@ Attends-moi, Piccolo !!»
 êtes, mais je ne vous
 pardonnerai pas !!»[Pause][Ginyu]«Je vais vous montrer la
 vraie puissance de Ginyu !!
-[Carte] !! Interdiction
+[Carte] !!
+Interdiction
 d'intervenir !!»
 @@
 

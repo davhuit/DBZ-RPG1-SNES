@@ -9,8 +9,9 @@ Usage : py build.py ROM.sfc TABLE.tbl SCRIPT.txt [-o out/DBZ-FR.sfc] [--ref scri
                     [--sans-bloc2] [--garder-ancien2]
                     [--intro script/intro_fr.txt] [--police-intro blocs/police_intro_fr.bin] [--sans-intro]
                     [--sans-titre] [--sans-vwf]
+                    [--cartes script/cartes_fr.txt] [--sans-cartes] [--garder-ancien-cartes]
 
-Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, titre.py et vwf.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
+Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, titre.py, vwf.py et cartes.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
 
 Etapes :
   1. verifie la ROM d'origine (1 048 576 octets, CRC32 ADE7B968) ;
@@ -46,6 +47,12 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      VWF + largeurs en banque $38 (0x1C0000), 17 accroches dans le code du jeu. Largeurs calculees depuis la
      police FR (reglages a la main : blocs/largeurs_vwf.txt). Ignoree sans police FR ou en japonais.
      --sans-vwf : largeur fixe d'origine.
+ 14. NOMS DES CARTES (cartes.py, 40 noms, 10 glyphes max) : table + noms recopies en $22:8000 (0x110000),
+     banque et adresse patchees aux 2 lectures ($01:C51B ecran des cartes, $01:D152 code [Carte] des dialogues),
+     ancienne zone 0x130D9-0x13203 effacee (sauf --garder-ancien-cartes). Script = --cartes, sinon
+     script/cartes_fr.txt (ignore si build en japonais), sinon script/cartes_jap.txt (deplacement seul).
+     --sans-cartes : noms laisses en place.
+     Ecran des cartes : cadre de la liste elargi a 12 cases, description effacee sur 17 colonnes (cartes.py).
 """
 import argparse
 import os
@@ -53,6 +60,7 @@ import sys
 import zlib
 
 import bloc2
+import cartes
 import intro
 import titre
 import vwf
@@ -129,6 +137,9 @@ def main():
     ap.add_argument("--sans-intro", action="store_true", help="garde l'intro japonaise")
     ap.add_argument("--sans-titre", action="store_true", help="garde les graphismes japonais de l'écran-titre")
     ap.add_argument("--sans-vwf", action="store_true", help="pas de police à largeur variable (largeur fixe d'origine)")
+    ap.add_argument("--cartes", help="noms des cartes (défaut : script/cartes_fr.txt puis script/cartes_jap.txt)")
+    ap.add_argument("--sans-cartes", action="store_true", help="noms des cartes laissés en place")
+    ap.add_argument("--garder-ancien-cartes", action="store_true", help="n'efface pas l'ancienne zone des noms de cartes")
     a = ap.parse_args()
 
     rom = bytearray(open(a.rom, "rb").read())
@@ -339,6 +350,27 @@ def main():
             print(f"ÉCHEC VWF :\n{e}")
             sys.exit(1)
 
+    # Noms des cartes : voir cartes.py.
+    cartes_verif = None
+    cartes_msg = "Cartes : noms laissés en place (--sans-cartes)."
+    if not a.sans_cartes:
+        en_jap = os.path.abspath(a.tbl) == os.path.abspath(a.jap_table)
+        c_path, c_tbl = a.cartes, a.tbl
+        if c_path is None:
+            c_fr, c_jap = os.path.join("script", "cartes_fr.txt"), os.path.join("script", "cartes_jap.txt")
+            if os.path.exists(c_fr) and not en_jap:
+                c_path = c_fr
+            else:
+                if not os.path.exists(c_jap):
+                    cartes.extraire(rom, Table(a.jap_table), c_jap)
+                c_path, c_tbl = c_jap, a.jap_table
+        try:
+            cartes_msg, cartes_verif = cartes.appliquer(rom, c_path, Table(c_tbl),
+                                                         effacer=not a.garder_ancien_cartes)
+        except (ValueError, OSError) as e:
+            print(f"ÉCHEC noms des cartes ({c_path}) :\n{e}")
+            sys.exit(1)
+
     rom[0x7FD7] = 0x0B                                   # taille 2 Mo
     rom[0x7FDC:0x7FE0] = b"\x00\x00\x00\x00"
     chk = (sum(rom) + 0x1FE) & 0xFFFF                    # +0x1FE : octets complement + checksum
@@ -367,6 +399,8 @@ def main():
         ok = ok and titre_verif(back)
     if vwf_verif is not None:
         ok = ok and vwf_verif(back)
+    if cartes_verif is not None:
+        ok = ok and cartes_verif(back)
     print(f"\nÉcrit : {a.out} ({len(back)} octets).")
     print(f"Table + textes : {len(data)} octets en ${NEW_BANK:02X}:8000, "
           f"reste {BANK_SIZE - len(data)} octets libres dans la banque.")
@@ -379,6 +413,7 @@ def main():
     print(intro_msg)
     print(titre_msg)
     print(vwf_msg)
+    print(cartes_msg)
     if data == original:
         print("Le bloc construit est IDENTIQUE à celui de la ROM japonaise (aller-retour complet).")
     print("Relecture du fichier écrit : " + ("OK." if ok else "ÉCHEC."))

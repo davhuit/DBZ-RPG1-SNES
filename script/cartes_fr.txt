@@ -1,0 +1,84 @@
+# TRADUCTION AUTOMATIQUE, pour tester. Noms des cartes : une ligne NN=nom, 10 glyphes maximum.
+# Le japonais est rappelé en commentaire. [A] [B] = glyphes d'interface (Scaouters), à garder.
+# 26/31 (Gohan) et 28 (Goku) : copiés dans la ROM FR, les noms de personnages ne changent pas.
+
+# かみさま
+00=Dieu
+# かめせんにん
+01=K.Sennin
+# ブルマ
+02=Bulma
+# ミスターポポ
+03=Mr Popo
+# プーアル
+04=Puerh
+# カイオウさま
+05=Kaiô
+# さいちょうろう
+06=Grd.chef
+# じいちゃん
+07=Grd.Père
+# カリンさま
+08=Karin
+# ランチ
+09=Lunch
+# エンマだいおう
+10=EmmaDaio
+# うらないババ
+11=Baba
+# チチ
+12=Chichi
+# ウーロン
+13=Oolong
+# シェンロン
+14=Shenron
+# ポルンガ
+15=Polunga
+# スカウター[A]
+16=Scouter[A]
+# スカウター[B]
+17=Scouter[B]
+# ヤジロベー
+18=Yajirobe
+# ベジータ
+19=Vegeta
+# シッポとつき
+20=Lune
+# バブルス
+21=Bubbles
+# ぶくうじゅつ
+22=Envol
+# ドラゴンレーダ
+23=Radar
+# カエル
+24=Grenouille
+# ウミガメ
+25=Tortue
+# ゴハン
+26=Gohan
+# ランチ
+27=Lunch
+# ゴクウ
+28=Goku
+# ピッコロ
+29=Piccolo
+# サイバイマン
+30=Saibaman
+# ゴハン
+31=Gohan
+# カエル
+32=Grenouille
+# 1しんちゅう
+33=1étoile
+# 2しんちゅう
+34=2étoiles
+# 3しんちゅう
+35=3étoiles
+# 4しんちゅう
+36=4étoiles
+# 5しんちゅう
+37=5étoiles
+# 6しんちゅう
+38=6étoiles
+# 7しんちゅう
+39=7étoiles

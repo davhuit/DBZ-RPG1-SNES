@@ -14,6 +14,7 @@ set OUT=out\DBZ-FR.sfc
 
 if not exist script\dialogues_jap.txt py extract_dialogues.py "%ROM%" ma_table.tbl script\dialogues_jap.txt
 if not exist script\intro_jap.txt py intro.py extraire "%ROM%" script\intro_jap.txt
+if not exist blocs\titre_jaune_jap.bmp py titre.py extraire "%ROM%" blocs
 
 set SCRIPT=script\dialogues_jap.txt
 set TBL=ma_table.tbl

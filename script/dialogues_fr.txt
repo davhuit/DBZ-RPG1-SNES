@@ -1,3 +1,4 @@
+# TRADUCTION AUTOMATIQUE (Claude), UNIQUEMENT POUR TESTER L'AFFICHAGE.
 # Dialogues. Les lignes @M... et @@ sont structurelles : ne pas les modifier.
 # Chaque retour a la ligne du texte = un octet FF. [$XX] = octet brut.
 

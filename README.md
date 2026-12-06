@@ -26,6 +26,9 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - **Intro** (texte défilant après l'écran-titre) : texte et police de l'intro décodés, recompressés et
   réinsérés par le build ; cadrage comme le japonais (marge 6, 20 caractères par ligne, 32 lignes).
   Testée en jeu (texte de test).
+- **Écran-titre** : le titre jaune (超サイヤ伝説) et les boules roses en katakana sont extraits en BMP
+  modifiables, puis recompressés et réinsérés par le build (déplacés si trop gros). Les boules passent
+  de 10 à 12 (une de plus de chaque côté) pour écrire « DRAGONBALL Z ». Images actuelles = provisoires.
 - **Curseurs de menu** (patchés par le build et testés en jeu) :
   - boutiques : premier menu (Achat / Vente), flèche décalée d'une colonne pour ne plus recouvrir le texte ;
   - menu d'entraînement (Yamcha).
@@ -35,6 +38,8 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.
 - Traduction définitive du texte de l'intro (`script/intro_fr.txt`).
+- Images définitives de l'écran-titre ; texte « PUSH START!! » et copyright (composés avec la police
+  de l'intro, sans dessin à refaire).
 - Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum), menus.
 - Distribution sous forme de patch IPS/BPS.
 
@@ -49,9 +54,10 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | Fichier | Rôle |
 |---|---|
 | `build.bat` | Lance le build en double-clic (script FR s'il existe, sinon JAP). |
-| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro, recalcule le checksum et relit le résultat. |
+| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro et l'écran-titre, recalcule le checksum et relit le résultat. |
 | `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes, lignes par page, place disponible. |
 | `intro.py` | Intro : extraction du texte japonais, contrôle du texte FR, police de l'intro, recompression et insertion (appelé par `build.py`). |
+| `titre.py` | Écran-titre : export des graphismes en BMP, conversion BMP → tuiles, recompression, insertion, passage à 12 boules (appelé par `build.py`). |
 | `bloc2.py` | Bloc de messages n°2 (combat, objets, PNJ de la carte, menus, narration) : extraction, contrôle, reconstruction et déplacement. |
 | `tbl.py` | Table de caractères : conversion octets ↔ texte (utilisé par tous les autres scripts). |
 | `lzss.py` | Compression / décompression LZSS du jeu (police). |
@@ -91,7 +97,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `dialogues2_jap.txt` | Messages du bloc 2 extraits de la ROM japonaise (référence). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
 | `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
-| `dialogues_fr.txt` | Dialogues du bloc 1 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester la chaîne de build et l'affichage en jeu. Pas la traduction définitive.** |
+| `dialogues_fr.txt` | Dialogues du bloc 1 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage (indiqué en tête du fichier). Pas la traduction définitive.** |
 
 ### Police et données binaires
 | Fichier | Rôle |
@@ -100,6 +106,10 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `font.bin` | Police japonaise décompressée (référence). |
 | `blocs/police_intro_jap.bin` | Police de l'intro d'origine, décompressée (référence). |
 | `blocs/police_intro_fr.bin` | Police française de l'intro, décompressée et modifiable ; recompressée et insérée par le build. |
+| `blocs/titre_jaune_jap.bmp`, `blocs/titre_jaune_jap.bin` | Titre jaune 超サイヤ伝説 d'origine (image 160×40 et bloc décompressé, référence). |
+| `blocs/titre_jaune_fr.bmp` | Titre jaune en français (160×40), réinséré par le build. ⚠️ **Image provisoire, uniquement pour tester.** |
+| `blocs/titre_roses_jap.bmp`, `blocs/titre_roses_jap.bin` | Boules roses d'origine (10 boules, image 160×16 et bloc décompressé, référence). |
+| `blocs/titre_roses_fr.bmp` | Boules roses en français (12 boules, 192×16), réinsérées par le build. ⚠️ **Image provisoire, uniquement pour tester.** |
 | `blocs/police_jap.bin`, `blocs/police_fr.bin` | Polices décompressées (essais). |
 | `blocs/bloc_*.bin` | Blocs extraits de la ROM pendant des essais (intro, graphismes) ; `bloc_005EA7_fr.bin` = version modifiée. |
 

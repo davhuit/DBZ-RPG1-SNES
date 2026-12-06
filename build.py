@@ -8,8 +8,9 @@ Usage : py build.py ROM.sfc TABLE.tbl SCRIPT.txt [-o out/DBZ-FR.sfc] [--ref scri
                     [--script2 script/dialogues2_fr.txt] [--ref2 script/dialogues2_jap.txt]
                     [--sans-bloc2] [--garder-ancien2]
                     [--intro script/intro_fr.txt] [--police-intro blocs/police_intro_fr.bin] [--sans-intro]
+                    [--sans-titre]
 
-Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py et intro.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
+Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py et titre.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
 
 Etapes :
   1. verifie la ROM d'origine (1 048 576 octets, CRC32 ADE7B968) ;
@@ -36,6 +37,10 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      (police de l'intro decompressee, editable), celle-ci est prise telle quelle --, texte et police recompresses et reinseres
      a leur place d'origine (0x7130 / 0x5F39), ou en 0x1D0000 s'ils ne tiennent plus (pointeurs modifies).
      Ignore si le build est en japonais ou sans police FR. --sans-intro : intro japonaise conservee.
+ 12. ECRAN-TITRE (titre.py) : si blocs/titre_jaune_fr.bmp (超サイヤ伝説) ou blocs/titre_roses_fr.bmp
+     (boules roses) different du japonais, l'image est convertie en tuiles, recompressee et reinseree a sa
+     place d'origine (0x56400 / 0x674A) ou en 0x1E0000 si elle ne tient plus (pointeur modifie).
+     Images de depart : py titre.py extraire DBZ-RPG1-JAP.sfc blocs. --sans-titre : ecran-titre japonais.
 """
 import argparse
 import os
@@ -44,6 +49,7 @@ import zlib
 
 import bloc2
 import intro
+import titre
 from check import run_checks
 from extract_dialogues import END, N, PTR, parse_script, rebuild
 from lzss import compress, decompress
@@ -114,6 +120,7 @@ def main():
     ap.add_argument("--police-intro", help="police de l'intro decompressee (defaut : blocs/police_intro_fr.bin "
                     "s'il existe, sinon generee depuis la police FR)")
     ap.add_argument("--sans-intro", action="store_true", help="garde l'intro japonaise")
+    ap.add_argument("--sans-titre", action="store_true", help="garde les graphismes japonais de l'ecran-titre")
     a = ap.parse_args()
 
     rom = bytearray(open(a.rom, "rb").read())
@@ -293,6 +300,17 @@ def main():
             sys.exit(1)
         intro_msg = "\n".join(msgs_intro) + (f" ({pi_path})" if pi is not None else "")
 
+    # Ecran-titre (超サイヤ伝説 jaune, boules roses) : voir titre.py.
+    titre_verif = None
+    titre_msg = "Ecran-titre : japonais d'origine (--sans-titre)."
+    if not a.sans_titre:
+        try:
+            msgs_titre, titre_verif = titre.appliquer(rom, "blocs")
+        except (ValueError, OSError) as e:
+            print(f"ECHEC ecran-titre :\n{e}")
+            sys.exit(1)
+        titre_msg = "\n".join(msgs_titre)
+
     rom[0x7FD7] = 0x0B                                   # taille 2 Mo
     rom[0x7FDC:0x7FE0] = b"\x00\x00\x00\x00"
     chk = (sum(rom) + 0x1FE) & 0xFFFF                    # +0x1FE : octets complement + checksum
@@ -317,6 +335,8 @@ def main():
         ok = ok and decompress(back, FONT_OFFSET)[0] == font_data
     if intro_verif is not None:
         ok = ok and intro_verif(back)
+    if titre_verif is not None:
+        ok = ok and titre_verif(back)
     print(f"\nEcrit : {a.out} ({len(back)} octets).")
     print(f"Table + textes : {len(data)} octets en ${NEW_BANK:02X}:8000, "
           f"reste {BANK_SIZE - len(data)} octets libres dans la banque.")
@@ -327,6 +347,7 @@ def main():
     print(bloc2_msg)
     print(font_msg)
     print(intro_msg)
+    print(titre_msg)
     if data == original:
         print("Le bloc construit est IDENTIQUE a celui de la ROM japonaise (aller-retour complet).")
     print("Relecture du fichier ecrit : " + ("OK." if ok else "ECHEC."))

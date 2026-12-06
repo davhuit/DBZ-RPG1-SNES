@@ -254,6 +254,9 @@ def vwf(a, vwf_font, largeurs):
     a.org(0x01D07C)  # icônes $C8-$CC ($CC = !)
     a.JML("VWF_Icon")  # "Original DA 38 E9C8"
 
+    a.org(0x01D013)  # code FC = symbole [Z] (tuile $132), écrit à la position fixe (6/12 : décalé en VWF)
+    a.JML("VWF_ZIcon")  # "Original C220 A93225"
+
     a.org(0x01D03F)  # fin de texte : position de la flèche
     a.JSL("VWF_Cur1")  # "Original 8E2807 ADD101"
     a.NOP()
@@ -585,6 +588,34 @@ def vwf(a, vwf_font, largeurs):
     a.PLY()
     a.PLX()
     a.PLP()
+    a.JML(0x01D00B)
+
+    #----------------------------------------------------------------------
+    # Symbole [Z] (code FC, JML depuis $01D013) : en VWF, posé à la suite du texte
+    # (case suivante) comme les autres icônes, au lieu de sa position en largeur fixe.
+    #----------------------------------------------------------------------
+    a.label("VWF_ZIcon")
+    a.PHP()
+    a.REP(0x30)
+    a.LDA(ABS(0x1F00))
+    a.CMP(IMM16(0xC35A))
+    a.BEQ("ZIcon_On")
+    a.LDA(IMM16(0x2532))  # code d'origine
+    a.STA(LONGX(0x7E3000))
+    a.PLP()
+    a.INX()
+    a.JML(0x01D00B)
+    a.label("ZIcon_On")
+    a.PHX()
+    a.PHY()
+    a.JSR("VWF_LineCheck")
+    a.LDA(IMM16(0x2532))  # mot de tilemap d'origine du symbole
+    a.STA(ABS(0x1F0C))
+    a.JSR("VWF_Draw")
+    a.PLY()
+    a.PLX()
+    a.PLP()
+    a.INX()
     a.JML(0x01D00B)
 
     #----------------------------------------------------------------------
@@ -984,7 +1015,7 @@ ACCROCHES = {
     0x049B0C: bytes.fromhex("B700 8D2C21"), 0x00A44E: bytes.fromhex("A970 8D0921"),
     0x00A950: bytes.fromhex("A96E 8D0921"), 0x00B71C: bytes.fromhex("A969 8D0921"),
     0x00B91A: bytes.fromhex("A974 8D0921"), 0x058021: bytes.fromhex("A26973 8E0921"),
-    0x05F855: bytes.fromhex("A06870 8C0921"),
+    0x05F855: bytes.fromhex("A06870 8C0921"), 0x01D013: bytes.fromhex("C220 A93225"),
 }
 
 

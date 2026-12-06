@@ -37,7 +37,8 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   trois corrections : une accroche décalée d'un octet (`$05:F855`), la 1re ligne d'un message qui commence
   par un nom de locuteur, qui disparaissait, et le tampon des lettres réduit à `$7E:1800-1EFF` (le jeu range des
   données de combat en `$1700-17FF` : sur l'écran de duel, le cadre gauche était décalé et le niveau s'affichait
-  sur la bordure). Testée en jeu (dialogues, scènes, descriptions de cartes, messages
+  sur la bordure). Le symbole [Z] (code FC) est aussi posé à la suite du texte en VWF (il restait à sa position
+  en largeur fixe, au milieu de la phrase suivante). Testée en jeu (dialogues, scènes, descriptions de cartes, messages
   de combat). Les menus restent en largeur fixe (VWF impossible sans limite de mots : essai abandonné).
 - **Mise en page en pixels** : `check.py` mesure les lignes en pixels (limite 160 sur 21 cases) au lieu de
   compter les caractères ; `script/dialogues_fr.txt` a été redécoupé pour remplir les cadres (227 lignes de moins).

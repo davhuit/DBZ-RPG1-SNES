@@ -2698,12 +2698,13 @@ Gohan :
 @@
 
 @M484 0x3D6F6 ptr=562
-« Courage ! » Lunch vous
-encourage !
+« Courage ! » Lunch
+vous encourage !
 @@
 
 @M485 0x3D711 ptr=563
-Tu es prêt ! Je les affronte
+Je suis prêt !
+Je les affronte
 tous ensemble ![FD]
 @@
 
@@ -2712,9 +2713,9 @@ Bien ! Fuite réussie !
 @@
 
 @M487 0x3D74B ptr=565
-Raté ! Fuite impossible ! Les
-cartes perdent de la
-puissance !
+Fuite ratée !
+Les cartes perdent
+de la puissance !
 @@
 
 @M488 0x3D76F ptr=566

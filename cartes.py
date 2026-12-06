@@ -18,7 +18,9 @@ Format dans la ROM JAP (vérifié le 6/12/2026) :
       $01:D152  code [Carte] (FB) des dialogues, nom recopié en $7E:1600 + FF : banque 0xD153, adresse 0xD159-0xD15A
     (les autres listes de cette routine - ennemis, attaques, $02:B204 - règlent leur propre banque : non touchées).
   - écran des cartes (PATCHS_CADRES, vérifié en jeu le 6/12) : cadre de la liste élargi de 10 à 12 cases
-    ($01:B782 + table des cadres 0x1611E) ; description effacée sur 17 colonnes au lieu de 16 ($01:8EF9).
+    ($01:B782 + table des cadres 0x1611E) ; description effacée sur 17 colonnes au lieu de 16 ($01:8EF9) ;
+    cadre en haut à droite (n° $0D) élargi de 10 à 12 cases (0x16126), portrait de la carte (sprites, $01:8B6D),
+    case « xxPt » ($01:8B48) et trou sous le portrait ($01:A72F) décalés de 2 colonnes à droite.
 
 ROM FR : table + noms recopiés en $22:8000 (0x110000), les 2 banques et les 2 adresses sont patchées, les noms
 identiques sont partagés (Goku/Gohan copiés : les noms de personnages ne changent pas), l'ancienne zone
@@ -58,6 +60,12 @@ PATCHS_CADRES = [
     # cadre de description (en bas à droite) : le jeu efface 16 colonnes (12-27) avant d'écrire la description ;
     # en VWF les lignes vont jusqu'à la colonne 28 -> restes de l'ancienne description (caractères fantômes).
     (0x8EF9, bytes.fromhex("A9 10 22 67 BC 01"), bytes([0xA9, 0x11])),          # $01:8EF9 LDA #$10 -> 17 colonnes
+    # cadre en haut à droite (n° $0D, options de la carte) : largeur 10 -> 12 cases (colonnes 14-25, aligné sur le
+    # cadre des crédits en dessous) ; le portrait de la carte et la case « xxPt » suivent (+2 colonnes = +16 pixels)
+    (0x16126, bytes.fromhex("0A 08 1C 01"), bytes([0x0C])),                   # table, cadre $0D
+    (0xA72F, bytes.fromhex("A0 28 01 84 10"), bytes([0xA0, 0x2C])),             # $01:A72F trou sous le portrait (ligne 4, col 20 -> 22)
+    (0x8B48, bytes.fromhex("A0 28 02 84 10"), bytes([0xA0, 0x2C])),             # $01:8B48 case « xxPt » (ligne 8, col 20 -> 22)
+    (0x8B6D, bytes.fromhex("A0 30 B0 8C 02 0D"), bytes([0xA0, 0x30, 0xC0])),     # $01:8B6D portrait (sprites) X $B0 -> $C0
 ]
 
 
@@ -159,7 +167,8 @@ def appliquer(rom, path, tbl, effacer=True):
            f"(0x{DEST:X}), nom le plus long {longs} glyphes ; code patché en $01:C51B et $01:D152"
            + (" ; ancienne zone effacée." if effacer else ".")
            + "\nÉcran des cartes : cadre de la liste élargi à 12 cases ($01:B782), effacement de la description "
-             "sur 17 colonnes ($01:8EF9, plus de caractères fantômes).")
+             "sur 17 colonnes ($01:8EF9, plus de caractères fantômes), cadre en haut à droite élargi à 12 cases "
+             "avec portrait et case Pt décalés de 2 colonnes.")
     return msg, verif
 
 

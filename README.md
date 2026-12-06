@@ -46,7 +46,8 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - **Noms des cartes d'aide** (40 noms : Dieu, Kame Sennin, Bulma… boules à 1-7 étoiles) : table et noms déplacés
   en `$22:8000` (les 2 lectures du code patchées), noms jusqu'à 10 caractères acceptés pour l'instant
   (`script/cartes_fr.txt`). Écran des cartes : cadre de la liste élargi de 10 à 12 cases, et cadre de
-  description effacé sur 17 colonnes au lieu de 16 (il restait des caractères fantômes avec la VWF). Testé en jeu.
+  description effacé sur 17 colonnes au lieu de 16 (il restait des caractères fantômes avec la VWF) ; cadre
+  en haut à droite élargi de 10 à 12 cases, portrait de la carte et case « xxPt » décalés de 2 colonnes. Testé en jeu.
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 

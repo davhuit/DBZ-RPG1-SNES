@@ -1,4 +1,4 @@
-# TRADUCTION AUTOMATIQUE, pour tester. Noms des cartes : une ligne NN=nom, 10 glyphes maximum.
+# Noms des cartes : une ligne NN=nom, 10 glyphes maximum.
 # Le japonais est rappelé en commentaire. [A] [B] = glyphes d'interface (Scaouters), à garder.
 # 26/31 (Gohan) et 28 (Goku) : copiés dans la ROM FR, les noms de personnages ne changent pas.
 

@@ -52,7 +52,8 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      ancienne zone 0x130D9-0x13203 effacee (sauf --garder-ancien-cartes). Script = --cartes, sinon
      script/cartes_fr.txt (ignore si build en japonais), sinon script/cartes_jap.txt (deplacement seul).
      --sans-cartes : noms laisses en place.
-     Ecran des cartes : cadre de la liste elargi a 12 cases, description effacee sur 17 colonnes (cartes.py).
+     Ecran des cartes : cadres de la liste et en haut a droite elargis a 12 cases (portrait + Pt decales),
+     description effacee sur 17 colonnes (cartes.py).
 """
 import argparse
 import os

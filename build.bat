@@ -1,6 +1,6 @@
 @echo off
 rem build.bat - Construit la ROM en une commande (double-clic ou "build.bat") -> out\DBZ-FR.sfc
-rem Cadre des dialogues elargi (21 glyphes par ligne, 5 lignes) et police FR appliques automatiquement.
+rem Cadre des dialogues elargi (21 glyphes par ligne, 5 lignes), police FR et intro (script\intro_fr.txt) appliques automatiquement.
 rem Utilise script\dialogues_fr.txt + table_fr.tbl s'ils existent, sinon le japonais (test de la chaine).
 cd /d "%~dp0"
 
@@ -13,6 +13,7 @@ rem ----------------------------------------------------------------------------
 set OUT=out\DBZ-FR.sfc
 
 if not exist script\dialogues_jap.txt py extract_dialogues.py "%ROM%" ma_table.tbl script\dialogues_jap.txt
+if not exist script\intro_jap.txt py intro.py extraire "%ROM%" script\intro_jap.txt
 
 set SCRIPT=script\dialogues_jap.txt
 set TBL=ma_table.tbl

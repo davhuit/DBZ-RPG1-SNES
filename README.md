@@ -23,6 +23,9 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - **Messages, bloc 2** (576 pointeurs, 490 messages : combat, objets, PNJ de la carte, menus,
   narration, Shenron) : structure décodée (table d'entrées à 8 contextes en `$07:8F16`), bloc déplacé
   en `$21:8000` et testé en jeu (texte japonais inchangé).
+- **Intro** (texte défilant après l'écran-titre) : texte et police de l'intro décodés, recompressés et
+  réinsérés par le build ; cadrage comme le japonais (marge 6, 20 caractères par ligne, 32 lignes).
+  Testée en jeu (texte de test).
 - **Curseurs de menu** (patchés par le build et testés en jeu) :
   - boutiques : premier menu (Achat / Vente), flèche décalée d'une colonne pour ne plus recouvrir le texte ;
   - menu d'entraînement (Yamcha).
@@ -31,8 +34,8 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - Traduction du bloc 2 (`script/dialogues2_fr.txt`), en mesurant la largeur de chaque type de boîte.
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.
-- Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum),
-  menus, intro.
+- Traduction définitive du texte de l'intro (`script/intro_fr.txt`).
+- Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum), menus.
 - Distribution sous forme de patch IPS/BPS.
 
 ## Utilisation
@@ -46,8 +49,9 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | Fichier | Rôle |
 |---|---|
 | `build.bat` | Lance le build en double-clic (script FR s'il existe, sinon JAP). |
-| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), recalcule le checksum et relit le résultat. |
+| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro, recalcule le checksum et relit le résultat. |
 | `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes, lignes par page, place disponible. |
+| `intro.py` | Intro : extraction du texte japonais, contrôle du texte FR, police de l'intro, recompression et insertion (appelé par `build.py`). |
 | `bloc2.py` | Bloc de messages n°2 (combat, objets, PNJ de la carte, menus, narration) : extraction, contrôle, reconstruction et déplacement. |
 | `tbl.py` | Table de caractères : conversion octets ↔ texte (utilisé par tous les autres scripts). |
 | `lzss.py` | Compression / décompression LZSS du jeu (police). |
@@ -85,6 +89,8 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 |---|---|
 | `dialogues_jap.txt` | Dialogues du bloc 1 extraits de la ROM japonaise (référence). |
 | `dialogues2_jap.txt` | Messages du bloc 2 extraits de la ROM japonaise (référence). |
+| `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
+| `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
 | `dialogues_fr.txt` | Dialogues du bloc 1 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester la chaîne de build et l'affichage en jeu. Pas la traduction définitive.** |
 
 ### Police et données binaires
@@ -92,6 +98,8 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 |---|---|
 | `font_decompresse_fr_v2.bin` | Police FR décompressée (384 glyphes 8×16, 1 bpp), insérée par `build.py`. |
 | `font.bin` | Police japonaise décompressée (référence). |
+| `blocs/police_intro_jap.bin` | Police de l'intro d'origine, décompressée (référence). |
+| `blocs/police_intro_fr.bin` | Police française de l'intro, décompressée et modifiable ; recompressée et insérée par le build. |
 | `blocs/police_jap.bin`, `blocs/police_fr.bin` | Polices décompressées (essais). |
 | `blocs/bloc_*.bin` | Blocs extraits de la ROM pendant des essais (intro, graphismes) ; `bloc_005EA7_fr.bin` = version modifiée. |
 

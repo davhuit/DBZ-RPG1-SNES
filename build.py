@@ -7,8 +7,9 @@ Usage : py build.py ROM.sfc TABLE.tbl SCRIPT.txt [-o out/DBZ-FR.sfc] [--ref scri
                     [--jap-table ma_table.tbl]
                     [--script2 script/dialogues2_fr.txt] [--ref2 script/dialogues2_jap.txt]
                     [--sans-bloc2] [--garder-ancien2]
+                    [--intro script/intro_fr.txt] [--police-intro blocs/police_intro_fr.bin] [--sans-intro]
 
-Necessite tbl.py, extract_dialogues.py, check.py et bloc2.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
+Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py et intro.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
 
 Etapes :
   1. verifie la ROM d'origine (1 048 576 octets, CRC32 ADE7B968) ;
@@ -29,6 +30,12 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      sont reecrites ; l'ancien bloc 0x38F2E-0x3D79D est efface (sauf --garder-ancien2). Script = --script2,
      sinon script/dialogues2_fr.txt, sinon script/dialogues2_jap.txt (texte japonais identique : test de
      deplacement seul). --sans-bloc2 : bloc 2 laisse en place.
+ 11. INTRO (texte defilant apres l'ecran-titre) : si script/intro_fr.txt existe (ou --intro), il est encode
+     (32 lignes max, marge 6, 20 caracteres max par ligne), les lettres de la police FR sont copiees dans la
+     police de l'intro (0x5F39, tuiles de l'ecran-titre protegees) -- OU, si blocs/police_intro_fr.bin existe
+     (police de l'intro decompressee, editable), celle-ci est prise telle quelle --, texte et police recompresses et reinseres
+     a leur place d'origine (0x7130 / 0x5F39), ou en 0x1D0000 s'ils ne tiennent plus (pointeurs modifies).
+     Ignore si le build est en japonais ou sans police FR. --sans-intro : intro japonaise conservee.
 """
 import argparse
 import os
@@ -36,6 +43,7 @@ import sys
 import zlib
 
 import bloc2
+import intro
 from check import run_checks
 from extract_dialogues import END, N, PTR, parse_script, rebuild
 from lzss import compress, decompress
@@ -102,6 +110,10 @@ def main():
     ap.add_argument("--ref2", help="script japonais de reference du bloc 2 (defaut : script/dialogues2_jap.txt)")
     ap.add_argument("--sans-bloc2", action="store_true", help="ne deplace pas le bloc 2")
     ap.add_argument("--garder-ancien2", action="store_true", help="n'efface pas l'ancien bloc 2")
+    ap.add_argument("--intro", help="texte FR de l'intro (defaut : script/intro_fr.txt s'il existe)")
+    ap.add_argument("--police-intro", help="police de l'intro decompressee (defaut : blocs/police_intro_fr.bin "
+                    "s'il existe, sinon generee depuis la police FR)")
+    ap.add_argument("--sans-intro", action="store_true", help="garde l'intro japonaise")
     a = ap.parse_args()
 
     rom = bytearray(open(a.rom, "rb").read())
@@ -258,6 +270,29 @@ def main():
         sys.exit(1)
     rom[CURSOR_ENTR:CURSOR_ENTR + len(CURSOR_ENTR_NEW)] = CURSOR_ENTR_NEW
 
+    # Intro (texte defilant apres l'ecran-titre) : voir intro.py.
+    intro_verif = None
+    intro_msg = "Intro : japonaise d'origine, inchangee."
+    intro_path = a.intro or os.path.join("script", "intro_fr.txt")
+    if a.sans_intro:
+        intro_msg += " (--sans-intro)"
+    elif not os.path.exists(intro_path):
+        intro_msg += f" ({intro_path} introuvable)"
+    elif font_data is None:
+        intro_msg += " (pas de police FR)"
+    elif os.path.abspath(a.tbl) == os.path.abspath(a.jap_table):
+        intro_msg += " (build en japonais)"
+    else:
+        pi_path = a.police_intro or os.path.join("blocs", "police_intro_fr.bin")
+        try:
+            pi = open(pi_path, "rb").read() if os.path.exists(pi_path) else None
+            msgs_intro, intro_verif = intro.appliquer(rom, intro.lire_lignes(intro_path), a.tbl, font_data,
+                                                      police_intro=pi)
+        except (ValueError, OSError) as e:
+            print(f"ECHEC intro ({intro_path}) :\n{e}")
+            sys.exit(1)
+        intro_msg = "\n".join(msgs_intro) + (f" ({pi_path})" if pi is not None else "")
+
     rom[0x7FD7] = 0x0B                                   # taille 2 Mo
     rom[0x7FDC:0x7FE0] = b"\x00\x00\x00\x00"
     chk = (sum(rom) + 0x1FE) & 0xFFFF                    # +0x1FE : octets complement + checksum
@@ -280,6 +315,8 @@ def main():
     ok = ok and back[CURSOR_ENTR:CURSOR_ENTR + len(CURSOR_ENTR_NEW)] == CURSOR_ENTR_NEW
     if font_data is not None:
         ok = ok and decompress(back, FONT_OFFSET)[0] == font_data
+    if intro_verif is not None:
+        ok = ok and intro_verif(back)
     print(f"\nEcrit : {a.out} ({len(back)} octets).")
     print(f"Table + textes : {len(data)} octets en ${NEW_BANK:02X}:8000, "
           f"reste {BANK_SIZE - len(data)} octets libres dans la banque.")
@@ -289,6 +326,7 @@ def main():
     print(f"Curseur du menu d'entrainement (Yamcha) : LDX #${CURSOR_ENTR_NEW[1] | (CURSOR_ENTR_NEW[2] << 8):04X} en $01:D54C.")
     print(bloc2_msg)
     print(font_msg)
+    print(intro_msg)
     if data == original:
         print("Le bloc construit est IDENTIQUE a celui de la ROM japonaise (aller-retour complet).")
     print("Relecture du fichier ecrit : " + ("OK." if ok else "ECHEC."))

@@ -121,6 +121,11 @@ CADRES_MENUS = [
     (0x160F2, bytes.fromhex("08 0B 84 04"), bytes([0x0C])),   # cadre $00 : menu principal (Discuter...), col. 2-13
     (0x160F6, bytes.fromhex("0A 0C 54 04"), bytes([0x15])),   # cadre $01 : sous-menu de « Menu », col. 10-30
     (0x1611A, bytes.fromhex("08 08 44 05"), bytes([0x0B])),   # cadre $0A : menu en vol (Atterrir...), col. 2-12
+    (0x1610E, bytes.fromhex("0C 06 9C 00"), bytes([0x12, 0x06, 0x8E, 0x00])),   # cadre $07 : « partie sauvegardée », col. 7-24, centré entre les portraits (texte M06 en col. 8)
+    (0x161F2, bytes.fromhex("09 0C 62 04"), bytes([0x0E])),   # cadre $40 : choix du numéro de sauvegarde (M69), col. 17-30
+    # Positions des curseurs des menus : table $02:E232 (0x16232), 3 octets par menu (même numéro que le cadre) :
+    # nombre d'options, position u16 de la flèche dans la tilemap (2*(ligne*32+colonne)), 1 option toutes les 2 lignes.
+    (0x162F2, bytes.fromhex("03 E8 05"), bytes([0x03, 0xEC, 0x05])),   # menu $40 (M69) : flèche col. 20 -> 22 (01/02/03 centrés)
 ]
 FONT_OFFSET = 0x40000        # bloc LZSS de la police (1bpp, 768 tuiles 8x8)
 FONT_DEFAULT = "font_decompresse_fr_v2.bin"
@@ -460,7 +465,7 @@ def main():
           + " ; cadre des dialogues élargi.")
     print("Curseur de la boutique d'Uranai Baba (Achat/Vente) décalé d'une colonne à gauche (LDX #$062E en $01:D607).")
     print(f"Curseur du menu d'entraînement (Yamcha) : LDX #${CURSOR_ENTR_NEW[1] | (CURSOR_ENTR_NEW[2] << 8):04X} en $01:D54C.")
-    print("Cadres des menus de la carte : menu principal 12 cases, sous-menu de « Menu » 21 cases, menu en vol 11 cases.")
+    print("Cadres des menus de la carte : menu principal 12 cases, sous-menu de « Menu » 21 cases, menu en vol 11 cases, sauvegarde : message 18 cases, choix du numéro 14 cases.")
     print(bloc2_msg)
     print(font_msg)
     print(intro_msg)

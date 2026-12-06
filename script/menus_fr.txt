@@ -42,7 +42,7 @@ Confirmer le choix
 des personnages ?
 @@
 
-@M06 ligne=4 col=15
+@M06 ligne=4 col=8
 La partie a été
 sauvegardée [!!]
 @@
@@ -148,11 +148,11 @@ Super Genkidama [!!]
 @@
 
 @M69 ligne=19 col=19
-Sauvegarder
-où ?
-  01
-  02
-  03
+Choisissez
+un fichier.
+    01
+    02
+    03
 @@
 
 @M73 ligne=25 col=15

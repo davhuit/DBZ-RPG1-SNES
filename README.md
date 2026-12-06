@@ -50,7 +50,9 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   en haut à droite élargi de 10 à 12 cases, portrait de la carte et case « xxPt » décalés de 2 colonnes. Testé en jeu.
 - **Menus** (31 menus de texte : carte, combat, sauvegarde, options…) : traduits (`script/menus_fr.txt`), table et
   blocs déplacés en `$22:9000` (lecture patchée en `$00:9C75`), en largeur fixe. Cadres élargis : menu principal
-  8 → 12 cases, sous-menu de « Menu » 10 → 21, menu en vol 8 → 11. Pas de « ! » dans les menus (écrire `[!!]`).
+  8 → 12 cases, sous-menu de « Menu » 10 → 21, menu en vol 8 → 11 ; sauvegarde : message « partie sauvegardée »
+  12 → 18 cases (centré entre les portraits), choix du numéro 9 → 14 cases avec numéros centrés (flèche déplacée,
+  table des curseurs `$02:E232`). Pas de « ! » dans les menus (écrire `[!!]`).
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 

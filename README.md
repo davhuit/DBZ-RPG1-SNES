@@ -49,20 +49,22 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   en `$22:8000` (les 2 lectures du code patchées), noms jusqu'à 10 caractères acceptés pour l'instant
   (`script/cartes_fr.txt`). Écran des cartes : cadre de la liste élargi de 10 à 12 cases, et cadre de
   description effacé sur 17 colonnes au lieu de 16 (il restait des caractères fantômes avec la VWF) ; cadre
-  en haut à droite élargi de 10 à 12 cases, portrait de la carte et case « xxPt » décalés de 2 colonnes. Testé en jeu.
+  en haut à droite élargi de 10 à 12 cases, portrait de la carte (2 placements dans le code) et case « xxPt »
+  décalés de 2 colonnes ; « Utiliser / Jeter » déplacé (col. 15-25) pour ne plus passer sur les portraits. Testé en jeu.
 - **Menus** (31 menus de texte : carte, combat, sauvegarde, options…) : traduits (`script/menus_fr.txt`), table et
   blocs déplacés en `$22:9000` (lecture patchée en `$00:9C75`), en largeur fixe. Cadres élargis : menu principal
   8 → 12 cases, sous-menu de « Menu » 10 → 21, menu en vol 8 → 11 ; sauvegarde : message « partie sauvegardée »
   12 → 18 cases (centré entre les portraits), choix du numéro 9 → 14 cases avec numéros centrés (flèche déplacée,
-  table des curseurs `$02:E232`) ; confirmation « Confirmer ? Oui / Non » 16 → 17 cases. Combat : menu
-  (Défier / Cartes / Fuir / Menu) et « Manuel / Auto » élargis vers le bord gauche (8 pixels de marge),
-  boîte « Un ennemi apparaît !! » élargie d'une case à droite. Pas de « ! » dans les menus (écrire `[!!]`).
+  table des curseurs `$02:E232`) ; confirmation « Confirmer ? Oui / Non » 16 → 17 cases ; « Vitesse des textes »
+  13 → 14 cases (aligné sur le sous-menu). Combat : menu (Défier / Cartes / Fuir / Menu) et « Manuel / Auto »
+  élargis vers le bord gauche (8 pixels de marge), sous-menu « Menu » 9 → 21 cases, boîte « Un ennemi apparaît !! »
+  élargie d'une case à droite. Pas de « ! » dans les menus (écrire `[!!]`).
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
 **En cours / à faire**
-- Relecture du bloc 2 (`script/dialogues2_fr.txt`). En combat, la description de carte « Concentre ton ki
-  et attaque d'un coup ! » déborde de sa boîte (le mot « attaque » réapparaît au bord gauche de l'écran).
+- Relecture du bloc 2 (`script/dialogues2_fr.txt`). Attention aux petites boîtes de combat : la sous-table 7
+  (`CADRES2`, 23 cases) contient aussi des messages affichés dans une boîte de 13 cases (M488, M489 recoupés à la main).
 - Agrandir les cadres trop petits du bloc 2, puis mettre à jour `CADRES2` (`bloc2.py`) et relancer la mise en page.
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.

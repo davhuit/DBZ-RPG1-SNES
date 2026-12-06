@@ -3,7 +3,7 @@
 
 Usage : py check.py script/dialogues_fr.txt table_fr.tbl [--ref script/dialogues_jap.txt]
                     [--width 21] [--lines 5] [--max-bytes 32036] [--show 40]
-                    [--jap-table ma_table.tbl]
+                    [--jap-table ma_table.tbl] [--font font_decompresse_fr_v2.bin] [--sans-vwf]
 
 Necessite tbl.py et extract_dialogues.py dans le meme dossier. Code de retour 1 s'il y a des erreurs.
 Avec --ref et --jap-table, les messages encore identiques au japonais sont encodes avec la table japonaise
@@ -15,11 +15,20 @@ ERREURS (bloquantes) :
               avec --ref : memes indices, memes pointeurs, memes marques 'suite' que le japonais.
   octets    : caractere absent de la table ; lecture du texte encode comme le jeu (gauche->droite) :
               FF FF lu avant la fin (ligne vide, ou retour a la ligne juste avant la fin), FE isole.
-  mise en page : ligne plus large que --width glyphes (espaces de retrait compris, un code comme
-              [Son Goku A] ou [Valeur] = 1 glyphe), page de plus de --lines lignes, retour a la ligne
-              juste apres le nom du locuteur (il est deja implicite dans le code F4 xx).
+  mise en page : largeur des lignes EN PIXELS (VWF, voir largeur_px), page de plus de --lines lignes,
+              retour a la ligne juste apres le nom du locuteur (il est deja implicite dans le code F4 xx).
+              Avec --sans-vwf : ancien controle, ligne de plus de --width glyphes (un code = 1 glyphe).
   place     : avec --max-bytes, taille totale des textes (terminateurs compris) au-dessus de la limite.
-Limites par defaut : 21 glyphes x 5 lignes (cadre elargi par build.py, confirme en jeu par test_largeur.py).
+Limites par defaut : 21 cases x 5 lignes (cadre elargi par build.py, confirme en jeu par test_largeur.py).
+
+LARGEUR EN PIXELS (VWF, vwf.py) : la ligne commence a 1 pixel du bord ; chaque caractere avance de sa largeur
+(blocs/largeurs_vwf.txt, espace = 4) ; un caractere sans largeur VWF (icone...) prend une case entiere alignee.
+Deux regles du code VWF, sur 21 cases (168 pixels) :
+  - chaque lettre ecrit sa case ET la suivante : une lettre doit donc COMMENCER avant le pixel 160 (case 20),
+    sinon elle deborde sur le bord du cadre ;
+  - la fleche de fin de page se met dans la case qui suit le texte : la derniere ligne d'une page (avant
+    [Pause] ou la fin) doit FINIR avant le pixel 160.
+Codes de longueur variable comptes au plus large : [Valeur] = 4 chiffres, [Carte] et [Ennemi] = 8 lettres.
 """
 import argparse
 import sys
@@ -27,6 +36,11 @@ from collections import Counter
 
 from extract_dialogues import END, N, START, parse_script, untranslated
 from tbl import ESC, TERM, Table
+
+FONT_DEFAUT = "font_decompresse_fr_v2.bin"
+VARIABLES = {0xF8: [0x88] * 4,        # [Valeur] : 4 chiffres (8 = chiffre le plus large)
+             0xFA: [0x5C] * 8,        # [Ennemi] : 8 lettres (M = lettre la plus large)
+             0xFB: [0x5C] * 8}        # [Carte]  : 8 lettres
 
 ORIG_TEXT_BYTES = END - START + 1      # 20013 octets de textes (terminateurs compris) dans la ROM japonaise
 
@@ -73,6 +87,29 @@ def count_glyphs(tbl, line):
     return n
 
 
+def largeurs_vwf(font=FONT_DEFAUT):
+    """Largeurs VWF de chaque code (comme vwf.py) ; None si la police est introuvable."""
+    import os
+    import vwf
+    if not os.path.exists(font):
+        return None
+    return vwf.calculer_largeurs(open(font, "rb").read(), vwf.lire_reglages(os.path.join("blocs", "largeurs_vwf.txt")))
+
+
+def largeur_px(tbl, line, larg):
+    """Simule la VWF sur une ligne : renvoie (debut du dernier caractere, fin du texte) en pixels."""
+    x, debut = 1, 1
+    for b in tbl.encode(line):
+        for c in VARIABLES.get(b, [b]):
+            debut = x
+            w = larg[c]
+            if w:
+                x += w
+            else:                                   # case fixe : alignee sur la case suivante
+                x = ((x + 7) // 8 + 1) * 8
+    return debut, x - 1
+
+
 def split_pages(tbl, text):
     """Decoupe sur [Pause] et retire le nom du locuteur (F4 xx) en tete de page."""
     pause = tbl.dec.get(b"\xfe\xff", "[Pause]")
@@ -88,8 +125,9 @@ def split_pages(tbl, text):
     return pages
 
 
-def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=None):
-    """msgs / ref : listes (indice, pointeurs, texte, terminateur) telles que renvoyees par parse_script."""
+def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=None, larg=None):
+    """msgs / ref : listes (indice, pointeurs, texte, terminateur) telles que renvoyees par parse_script.
+    larg : largeurs VWF (largeurs_vwf()) -> controle en pixels ; None -> controle en glyphes (sans VWF)."""
     err, info = [], []
 
     # ---------------------------------------------------------------- structure
@@ -173,9 +211,22 @@ def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=
             if len(lines) > max_lines:
                 err.append(f"{tag} page {n} : {len(lines)} lignes (maximum {max_lines}).")
             for j, line in enumerate(lines, 1):
-                w = count_glyphs(tbl, line)
-                if w > width:
-                    err.append(f"{tag} page {n} ligne {j} : {w} glyphes (maximum {width}) : {line[:40]!r}")
+                if larg is None:
+                    w = count_glyphs(tbl, line)
+                    if w > width:
+                        err.append(f"{tag} page {n} ligne {j} : {w} glyphes (maximum {width}) : {line[:40]!r}")
+                    continue
+                try:
+                    debut, fin = largeur_px(tbl, line, larg)
+                except ValueError:
+                    continue                  # caractere absent : deja signale plus haut
+                limite = (width - 1) * 8      # 160 pour 21 cases
+                if debut >= limite:
+                    err.append(f"{tag} page {n} ligne {j} : {fin} pixels, la dernière lettre commence au pixel "
+                               f"{debut} (doit commencer avant {limite}) : {line[:40]!r}")
+                elif j == len(lines) and fin >= limite:
+                    err.append(f"{tag} page {n} ligne {j} : {fin} pixels, dernière ligne de la page : pas de place "
+                               f"pour la flèche (doit finir avant {limite}) : {line[:40]!r}")
 
     # ---------------------------------------------------------------- place
     info.append(f"Taille des textes : {total} octets (japonais : {ORIG_TEXT_BYTES}, {total - ORIG_TEXT_BYTES:+d}).")
@@ -196,6 +247,8 @@ def main():
     ap.add_argument("--max-bytes", type=lambda s: int(s, 0), default=None)
     ap.add_argument("--show", type=int, default=40, help="nombre maximal d'erreurs affichées")
     ap.add_argument("--jap-table", help="table japonaise pour les messages non traduits (avec --ref)")
+    ap.add_argument("--font", default=FONT_DEFAUT, help="police FR décompressée (largeurs VWF)")
+    ap.add_argument("--sans-vwf", action="store_true", help="contrôle en glyphes (largeur fixe, sans VWF)")
     a = ap.parse_args()
 
     tbl = Table(a.tbl)
@@ -209,8 +262,14 @@ def main():
         sys.exit(1)
 
     jtbl = Table(a.jap_table) if a.jap_table and ref is not None else None
-    err, info = run_checks(msgs, tbl, ref, a.width, a.lines, a.max_bytes, jtbl)
-    print(f"{len(msgs)} messages lus, limites : {a.width} glyphes x {a.lines} lignes.")
+    larg = None if a.sans_vwf else largeurs_vwf(a.font)
+    if larg is None and not a.sans_vwf:
+        print(f"Police {a.font} introuvable : contrôle en glyphes (sans VWF).")
+    err, info = run_checks(msgs, tbl, ref, a.width, a.lines, a.max_bytes, jtbl, larg)
+    if larg is None:
+        print(f"{len(msgs)} messages lus, limites : {a.width} glyphes x {a.lines} lignes.")
+    else:
+        print(f"{len(msgs)} messages lus, limites : {(a.width - 1) * 8} pixels ({a.width} cases, VWF) x {a.lines} lignes.")
     for line in info:
         print(line)
     for e in err[:a.show]:

@@ -35,12 +35,16 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - **Police à largeur variable (VWF)** dans les boîtes de dialogue (carte et scènes) : chaque lettre prend
   sa largeur réelle au lieu d'une case fixe de 8 pixels. Code repris de l'outil d'un ami (`dbz_fr.py`), avec
   deux corrections : une accroche décalée d'un octet (`$05:F855`) et la 1re ligne d'un message qui commence
-  par un nom de locuteur, qui disparaissait. Testée en jeu. Les menus restent en largeur fixe.
+  par un nom de locuteur, qui disparaissait. Testée en jeu (dialogues, scènes, descriptions de cartes, messages
+  de combat). Les menus restent en largeur fixe (VWF impossible sans limite de mots : essai abandonné).
+- **Mise en page en pixels** : `check.py` mesure les lignes en pixels (limite 160 sur 21 cases) au lieu de
+  compter les caractères ; `script/dialogues_fr.txt` a été redécoupé pour remplir les cadres (227 lignes de moins).
+- **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
+  (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
 **En cours / à faire**
 - Traduction du bloc 2 (`script/dialogues2_fr.txt`), en mesurant la largeur de chaque type de boîte.
-- VWF : faire compter `check.py` en pixels (les lignes peuvent maintenant contenir plus de lettres) ;
-  vérifier les messages affichés sur les écrans où la VWF ne s'active pas (écran des cartes, combat ?).
+- Bloc 2 : en combat, le code locuteur avale le caractère qui le suit (le « du début disparaît, même sans VWF).
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.
 - Traduction définitive du texte de l'intro (`script/intro_fr.txt`).
@@ -61,7 +65,8 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 |---|---|
 | `build.bat` | Lance le build en double-clic (script FR s'il existe, sinon JAP). |
 | `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro et l'écran-titre, ajoute la VWF, recalcule le checksum et relit le résultat. |
-| `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes, lignes par page, place disponible. |
+| `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes en pixels (VWF ; `--sans-vwf` = en caractères), lignes par page, place disponible. |
+| `mise_en_page.py` | Redécoupe les lignes d'un script pour remplir les cadres en pixels (VWF), sans toucher aux [Pause], aux locuteurs ni aux menus à choix. `--essai` montre les changements sans rien écrire. |
 | `intro.py` | Intro : extraction du texte japonais, contrôle du texte FR, police de l'intro, recompression et insertion (appelé par `build.py`). |
 | `titre.py` | Écran-titre : export des graphismes en BMP, conversion BMP → tuiles, recompression, insertion, passage à 12 boules (appelé par `build.py`). |
 | `vwf.py` | Police à largeur variable des boîtes de dialogue : code 65816 ajouté en banque `$38`, police et largeurs (appelé par `build.py` ; `--sans-vwf` pour s'en passer). `py vwf.py largeurs` affiche la largeur de chaque caractère. |

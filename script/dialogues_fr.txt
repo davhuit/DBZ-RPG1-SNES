@@ -3,33 +3,30 @@
 # Chaque retour a la ligne du texte = un octet FF. [$XX] = octet brut.
 
 @M000 0x302DC ptr=000
-[Kame Sennin]«Ho ho ! Vous deux,
-en équipe... Avec ça,
-vous pourriez bien
-l'emporter !»[Pause][Kame Sennin]«Allez, donnez-vous
-à fond ! Surtout, ne
-mourez pas !»
+[Kame Sennin]«Ho ho ! Vous deux, en
+équipe... Avec ça, vous
+pourriez bien
+l'emporter !»[Pause][Kame Sennin]«Allez, donnez-vous à
+fond ! Surtout, ne mourez
+pas !»
 @@
 
 @M001 0x3032F ptr=001
-[Bulma]«Gohan avait une
-Dragon Ball sur son
-chapeau, non ? Avec
-le Dragon Radar, on
+[Bulma]«Gohan avait une Dragon
+Ball sur son chapeau, non ?
+Avec le Dragon Radar, on
 peut la repérer ?»
 @@
 
 @M002 0x30370 ptr=002
-[Kulilin A]«Moi, je ne serais
-pas très utile à Goku
-et aux autres...»[Pause][Kulilin A]«Goku !
-Ne meurs pas !»
+[Kulilin A]«Moi, je ne serais pas très
+utile à Goku et aux
+autres...»[Pause][Kulilin A]«Goku ! Ne meurs pas !»
 @@
 
 @M003 0x303A2 ptr=003
-[Kulilin A]«Euh... enfin...
-Pic... Piccolo aussi,
-d'accord ?»[Pause][Kulilin A]«Tiens, prends ça !»
+[Kulilin A]«Euh... enfin... Pic... Piccolo
+aussi, d'accord ?»[Pause][Kulilin A]«Tiens, prends ça !»
 @@
 
 @M004 0x303CC ptr=004
@@ -38,165 +35,149 @@ d'accord ?»[Pause][Kulilin A]«Tiens, prends ça !»
 
 @M005 0x303D8 ptr=005
 [Son Goku A]«Oh ! Mister Popo !»[Pause][Mister Popo]«Son Goku ! Piccolo !
-Attention !»[Pause][Saibaman C]«Guii guii ! Gui gui
-gui gui...»[Pause][Piccolo A]«Sales monstres...
-Je vais vous réduire
-en miettes !!»
+Attention !»[Pause][Saibaman C]«Guii guii ! Gui gui gui gui...»[Pause][Piccolo A]«Sales monstres... Je vais
+vous réduire en
+miettes !!»
 @@
 
 @M006 0x3042F ptr=006
-[Mister Popo]«J'avais un message
-de Dieu, mais ces
-types m'ont capturé.
-Merci de votre aide.»[Pause][Mister Popo]«Dieu dit que Gohan
-possède un pouvoir
-énorme en lui.»
+[Mister Popo]«J'avais un message de
+Dieu, mais ces types m'ont
+capturé. Merci de votre
+aide.»[Pause][Mister Popo]«Dieu dit que Gohan
+possède un pouvoir énorme
+en lui.»
 @@
 
 @M007 0x3048D ptr=007
-[Mister Popo]«S'il l'utilise bien,
-il battra même ce
-Saiyan.»[Pause][Mister Popo]«Ah oui ! Dieu vous a
-donné ceci. Il sera
-utile contre les
-Saiyans.»
+[Mister Popo]«S'il l'utilise bien, il battra
+même ce Saiyan.»[Pause][Mister Popo]«Ah oui ! Dieu vous a donné
+ceci. Il sera utile contre
+les Saiyans.»
 @@
 
 @M008 0x304DE ptr=008
-[Son Goku A]«Bon, l'entraînement
-est fini ! Je vais me
-reposer le dernier
-jour.»[Pause][Son Goku A]«Et je dois me
-réhabituer à la
-gravité normale...»
+[Son Goku A]«Bon, l'entraînement est
+fini ! Je vais me reposer le
+dernier jour.»[Pause][Son Goku A]«Et je dois me réhabituer
+à la gravité normale...»
 @@
 
 @M009 0x30522 ptr=009
-[Son Goku A]«Waouh ! Mon corps
-est si léger ! C'est
-comme si j'étais
-absent ! Allez, c'est
-parti !»
+[Son Goku A]«Waouh ! Mon corps est si
+léger ! C'est comme si
+j'étais absent ! Allez,
+c'est parti !»
 @@
 
 @M010 0x30565 ptr=010
-[Kaio A]«Si tu t'y prends
-mal, tu arriveras
-trop tard au combat
-final et tes alliés
-seront anéantis...»[Pause][Kaio A]«Pour l'éviter, finis
-ton entraînement le
-plus vite possible.»[Pause][Kaio A]«Allons-y ! D'abord,
+[Kaio A]«Si tu t'y prends mal, tu
+arriveras trop tard au
+combat final et tes alliés
+seront anéantis...»[Pause][Kaio A]«Pour l'éviter, finis ton
+entraînement le plus vite
+possible.»[Pause][Kaio A]«Allons-y ! D'abord,
 l'entraînement à la
-gravité !
-Sois prêt !»
+gravité ! Sois prêt !»
 @@
 
 @M011 0x305D9 ptr=011,012
-[Son Goku A]«Qu... Quoi ?! Une
-énergie colossale
-approche !»[Pause][Piccolo A]«Ce... Ce n'est pas
-possible ?! Le Saiyan
-est déjà là ?!»
+[Son Goku A]«Qu... Quoi ?! Une énergie
+colossale approche !»[Pause][Piccolo A]«Ce... Ce n'est pas
+possible ?! Le Saiyan est
+déjà là ?!»
 @@
 
 @M012 0x30619 ptr=013,014
 [Dende B]«A l'aide...»[Pause][Son Gohan A]«Tu es sauvé ?! Tant
-mieux ! Viens avec
-moi ! Ici, on finira
-par te trouver !»
+mieux ! Viens avec moi !
+Ici, on finira par te
+trouver !»
 @@
 
 @M013 0x30660 ptr=015,016,017,018,019,020
-[Son Goku A]«Toi ?! Qu'est-ce que
-tu fais dans un
-endroit pareil ?»
+[Son Goku A]«Toi ?! Qu'est-ce que tu
+fais dans un endroit
+pareil ?»
 @@
 
 @M014 0x30682 ptr=021
-[Son Goku A]«Un combat, ce n'est
-pas qu'une question
-de force !»
+[Son Goku A]«Un combat, ce n'est pas
+qu'une question de
+force !»
 @@
 
 @M015 0x306A3 ptr=022
 [Son Goku A]«Waouh ! Il s'est
-transformé ! Mais
-que se passe-t-il ?!»
+transformé ! Mais que se
+passe-t-il ?!»
 @@
 
 @M016 0x306CB ptr=023,024,025,026,027,028,029,030,031,032,033,034,035,036,037,038,039,040,041,042,043
-[Puaru]«Les Saiyans ennemis
-sont super forts ?!
-Mieux vaut avoir
-beaucoup de cartes
-d'aide !!»[Pause][Puaru]«Je conseille Dieu,
-Mister Popo, le
-grand-père de Goku...
-et surtout Chichi !»[Pause][Puaru]«Surtout pour Goku,
-Chichi est vraiment
-une grande aide !!»
+[Puaru]«Les Saiyans ennemis sont
+super forts ?! Mieux vaut
+avoir beaucoup de cartes
+d'aide !!»[Pause][Puaru]«Je conseille Dieu, Mister
+Popo, le grand-père de
+Goku... et surtout
+Chichi !»[Pause][Puaru]«Surtout pour Goku,
+Chichi est vraiment une
+grande aide !!»
 @@
 
 @M017 0x3076D ptr=044
-[Puaru]«Ouiiin... ouiiin !
-Yamcha... Yamcha !!!»
+[Puaru]«Ouiiin... ouiiin ! Yamcha...
+Yamcha !!!»
 @@
 
 @M018 0x30793 ptr=045
-[Oolong]«Quoi ?! J'ai perdu
-la carte de Lunch en
-m'enfuyant. Zut ! Il
-me reste celles de
+[Oolong]«Quoi ?! J'ai perdu la carte
+de Lunch en m'enfuyant.
+Zut ! Il me reste celles de
 Bulma et de Chichi...»
 @@
 
 @M019 0x307DC ptr=046
 [Oolong]«Hein ? Yajirobe me
-réclame ?! Zut...»[Pause][Oolong]«Ah, tiens ! Si vous
-me donnez la carte de
-Lunch, je vous donne
-de quoi manger.»
+réclame ?! Zut...»[Pause][Oolong]«Ah, tiens ! Si vous me
+donnez la carte de Lunch,
+je vous donne de quoi
+manger.»
 @@
 
 @M020 0x30831 ptr=047
-[Oolong]«Super, Lunch !
-Hé hé... Tiens, voilà
-de quoi manger.
-Porte-le à Yajirobe.»
+[Oolong]«Super, Lunch ! Hé hé...
+Tiens, voilà de quoi
+manger. Porte-le à
+Yajirobe.»
 @@
 
 @M021 0x30865 ptr=048,049
 [Piccolo A]«Voilà, Gohan !
-Rappelle-toi : ne
-relâche pas ta
-garde !!»[Pause][Son Gohan A]«Oui !! Je sens deux
-énormes ki au
-sud-est !!»
+Rappelle-toi : ne relâche
+pas ta garde !!»[Pause][Son Gohan A]«Oui !! Je sens deux
+énormes ki au sud-est !!»
 @@
 
 @M022 0x308B4 ptr=050
-[Piccolo A]«On dirait. Mais il y
-a aussi 4 autres gros
-ki... Pff, quels drôles
-de types. Bon, on y
-va, Gohan !!»
+[Piccolo A]«On dirait. Mais il y a aussi
+4 autres gros ki... Pff,
+quels drôles de types.
+Bon, on y va, Gohan !!»
 @@
 
 @M023 0x30900 ptr=051
-[Son Gohan A]«Ah !! Ce ki est
-énorme, mais si
-familier... Il vient !
+[Son Gohan A]«Ah !! Ce ki est énorme,
+mais si familier... Il vient !
 Je savais qu'il
 viendrait !!»
 @@
 
 @M024 0x30936 ptr=052
-[Piccolo A]«Aucun doute, c'est
-Son Goku !!
-Il arrive !!!»[Pause][Piccolo A]«Je savais que tu
-viendrais !! Tu t'es
-fait attendre !!!»
+[Piccolo A]«Aucun doute, c'est Son
+Goku !! Il arrive !!!»[Pause][Piccolo A]«Je savais que tu
+viendrais !! Tu t'es fait
+attendre !!!»
 @@
 
 @M025 0x30982 ptr=053 suite
@@ -207,27 +188,25 @@ tout !!»[Pause]
 @@
 
 @M026 0x309AA ptr=054
-[Nappa]«Hé hé hé... C'est à
-Nappa de jouer ! Je
-vous tue ? Ou je joue
-avec vous ?!»[Pause][Nappa]«Bon, j'arrive !
-Petits insectes !!»
+[Nappa]«Hé hé hé... C'est à Nappa
+de jouer ! Je vous tue ?
+Ou je joue avec vous ?!»[Pause][Nappa]«Bon, j'arrive ! Petits
+insectes !!»
 @@
 
 @M027 0x309FC ptr=055
-[Vegeta A]«Nappa, bon à rien...
-Te faire battre par
-de tels déchets !»[Pause][Vegeta A]«Kukuku... Alors c'est
-moi, l'élite des
-élites, qui vais vous
-écraser tous !!»
+[Vegeta A]«Nappa, bon à rien... Te
+faire battre par de tels
+déchets !»[Pause][Vegeta A]«Kukuku... Alors c'est moi,
+l'élite des élites, qui vais
+vous écraser tous !!»
 @@
 
 @M028 0x30A5C ptr=056
-[Vegeta A]«Tiens, tiens...
-Quel comité d'accueil
-impressionnant...»[Pause][Nappa]«Quels gaillards !
-C'est vous, le comité
+[Vegeta A]«Tiens, tiens... Quel comité
+d'accueil
+impressionnant...»[Pause][Nappa]«Quels gaillards ! C'est
+vous, le comité
 d'accueil ?»
 @@
 
@@ -241,51 +220,47 @@ graines au sol !
 
 @M030 0x30AD8 ptr=058
 [Vegeta A]«Kakarot... ?! Tu es
-vraiment revenu à la
-vie ? Alors la rumeur
-sur les boules de
-Namek serait aussi...»[Pause][Vegeta A]«Elle n'est donc pas
-si fausse...!»
+vraiment revenu à la vie ?
+Alors la rumeur sur les
+boules de Namek serait
+aussi...»[Pause][Vegeta A]«Elle n'est donc pas si
+fausse...!»
 @@
 
 @M031 0x30B37 ptr=059
-[Vegeta A]«Kukuku... Kakarot !
-Tu n'es pas venu me
-faire croire que tu
-vaincras l'élite de
-l'univers ?»
+[Vegeta A]«Kukuku... Kakarot ! Tu
+n'es pas venu me faire
+croire que tu vaincras
+l'élite de l'univers ?»
 @@
 
 @M032 0x30B81 ptr=060
-[Vegeta A]«Kukuku... Je vais
-te montrer la force
-écrasante du super
-élite que je suis :
-Vegeta !!!»
+[Vegeta A]«Kukuku... Je vais te
+montrer la force
+écrasante du super élite
+que je suis : Vegeta !!!»
 @@
 
 @M033 0x30BB9 ptr=061
 [Vegeta A]«Tiens, Kakarot ! Ta
-puissance de combat a
-bien augmenté !!»[Pause][Son Goku A]«Un de mes amis est
-mort... Rentre sagement
-chez toi !!»
+puissance de combat a bien
+augmenté !!»[Pause][Son Goku A]«Un de mes amis est mort...
+Rentre sagement chez
+toi !!»
 @@
 
 @M034 0x30C0A ptr=062
-[Vegeta A]«Impossible. Traître,
-je vais te mettre en
-pièces de mes propres
-mains !!»[Pause][Son Goku A]«Je vois... Alors c'est
-moi qui m'occupe de
-toi ! Suis-moi !!!»
+[Vegeta A]«Impossible. Traître, je
+vais te mettre en pièces
+de mes propres mains !!»[Pause][Son Goku A]«Je vois... Alors c'est moi
+qui m'occupe de toi !
+Suis-moi !!!»
 @@
 
 @M035 0x30C5D ptr=063
-[Son Gohan A]«Même si c'est papa,
-il est tout seul...
-Je dois l'aider coûte
-que coûte !!!»
+[Son Gohan A]«Même si c'est papa, il est
+tout seul... Je dois l'aider
+coûte que coûte !!!»
 @@
 
 @M036 0x30C92 ptr=064
@@ -294,11 +269,11 @@ aussi !!»
 @@
 
 @M037 0x30CA9 ptr=065
-[Vegeta A]«Moi, l'élite de
-l'univers, vaincu par
-de tels déchets...!
-Je guérirai, puis je
-vous tuerai tous !»
+[Vegeta A]«Moi, l'élite de l'univers,
+vaincu par de tels
+déchets...! Je guérirai,
+puis je vous tuerai
+tous !»
 @@
 
 @M038 0x30CFF ptr=066
@@ -309,29 +284,28 @@ n'aiderai pas !»
 @@
 
 @M039 0x30D37 ptr=067
-[Yajirobe B]«Pff... j'ai faim.
-Oolong m'avait promis
-un plat rare...»[Pause][Yajirobe B]«Allez voir Oolong et
+[Yajirobe B]«Pff... j'ai faim. Oolong
+m'avait promis un plat
+rare...»[Pause][Yajirobe B]«Allez voir Oolong et
 dites-lui de se
 dépêcher !»
 @@
 
 @M040 0x30D90 ptr=068
-[Yajirobe B]«Quand j'aurai mangé,
-je vous aiderai un
-petit peu !!»
+[Yajirobe B]«Quand j'aurai mangé, je
+vous aiderai un petit
+peu !!»
 @@
 
 @M041 0x30DB5 ptr=069,070
 [Yajirobe B]«Super ! Donne-moi ça
-vite !»[Pause][Yajirobe B]«Hein... c'est ça ?
-Bon, tant pis. Tiens,
-prends ça.»
+vite !»[Pause][Yajirobe B]«Hein... c'est ça ? Bon, tant
+pis. Tiens, prends ça.»
 @@
 
 @M042 0x30DE7 ptr=071
-[Yajirobe B]«Tu l'apportes, oui ?
-J'ai faim, moi !!»
+[Yajirobe B]«Tu l'apportes, oui ? J'ai
+faim, moi !!»
 @@
 
 @M043 0x30E0F ptr=072
@@ -347,8 +321,8 @@ fait envie ?»[FD]
 @@
 
 @M045 0x30E72 ptr=074
-[Uranai Baba]«Celle-là coûte
-[Valeur] points.»
+[Uranai Baba]«Celle-là coûte [Valeur]
+points.»
 @@
 
 @M046 0x30E8E ptr=075
@@ -358,22 +332,21 @@ avide !!»
 @@
 
 @M047 0x30EAD ptr=076
-[Uranai Baba]«Tu as assez de
-crédits. Merci, à
-bientôt !»
+[Uranai Baba]«Tu as assez de crédits.
+Merci, à bientôt !»
 @@
 
 @M048 0x30ECD ptr=077
 [Uranai Baba]«Il te manque des
 crédits !! Convertis
-d'abord tes cartes
-en crédits !»
+d'abord tes cartes en
+crédits !»
 @@
 
 @M049 0x30EFE ptr=078
-[Uranai Baba]«Tu n'as aucune
-carte. Reviens quand
-tu en auras !»
+[Uranai Baba]«Tu n'as aucune carte.
+Reviens quand tu en
+auras !»
 @@
 
 @M050 0x30F23 ptr=079
@@ -384,191 +357,172 @@ tu en auras !»
 @@
 
 @M051 0x30F5A ptr=080
-[Uranai Baba]«Bien, alors fais
-attention en route !»
+[Uranai Baba]«Bien, alors fais attention
+en route !»
 @@
 
 @M052 0x30F70 ptr=081
-[Son Gohan A]«Ouf... on dirait qu'on
-a réussi à s'enfuir...
-Tant mieux ! Allons
-chercher les Dragon
-Balls !!»
+[Son Gohan A]«Ouf... on dirait qu'on a
+réussi à s'enfuir... Tant
+mieux ! Allons chercher les
+Dragon Balls !!»
 @@
 
 @M053 0x30FA7 ptr=082
-[Nappa]«Vous m'amuserez
-au moins un peu plus
-que les autres ?!»[Pause][Son Gohan A]«Espèce de... démon !
-Je vais t'écraser !!»
+[Nappa]«Vous m'amuserez au moins
+un peu plus que les
+autres ?!»[Pause][Son Gohan A]«Espèce de... démon ! Je
+vais t'écraser !!»
 @@
 
 @M054 0x30FEE ptr=083,084
-[Bulma]«Allez, tout le
-monde !! Reposez-vous
-bien !!»
+[Bulma]«Allez, tout le monde !!
+Reposez-vous bien !!»
 @@
 
 @M055 0x3100E ptr=085
-[Bulma]«Bon courage !
-Je compte sur
-vous !!»
+[Bulma]«Bon courage ! Je compte
+sur vous !!»
 @@
 
 @M056 0x3102C ptr=086
 [Kaio A]«Quoi ? Déjà à bout ?
-Quelle mollesse...
-Enfin, repose-toi
-un peu.»
+Quelle mollesse... Enfin,
+repose-toi un peu.»
 @@
 
 @M057 0x3105E ptr=087
-[Kaio A]«Allez, dehors !
-Vite, à ton
-entraînement
-du jour !!»
+[Kaio A]«Allez, dehors ! Vite, à ton
+entraînement du jour !!»
 @@
 
 @M058 0x31081 ptr=088
-[Piccolo A]«Je prends en charge
-le fils de Son Goku.»[Pause][Bulma]«Quoi ?! Mais non !
+[Piccolo A]«Je prends en charge le
+fils de Son Goku.»[Pause][Bulma]«Quoi ?! Mais non !
 Impossible !!»
 @@
 
 @M059 0x310B7 ptr=089
 [Piccolo A]«Ce gamin a un grand
 pouvoir. Entraîné, il
-pourrait bien tenir
-tête aux deux
-Saiyans !»
+pourrait bien tenir tête
+aux deux Saiyans !»
 @@
 
 @M060 0x310FD ptr=090
-[Kame Sennin]«Eh ! Piccolo !
-Attends ! Reviens !!»[Pause][Piccolo A]«Dans un an, je le
-ramène chez vous...
-Salut !!»
+[Kame Sennin]«Eh ! Piccolo ! Attends !
+Reviens !!»[Pause][Piccolo A]«Dans un an, je le ramène
+chez vous... Salut !!»
 @@
 
 @M061 0x31151 ptr=091
-[Bulma]«Ah, ah, ah...»[Pause][Kulilin A]«Il... il est parti,
-Maître Kame Sennin...»[Pause][Kame Sennin]«Si Chichi l'apprend,
-ça va barder...»
+[Bulma]«Ah, ah, ah...»[Pause][Kulilin A]«Il... il est parti, Maître
+Kame Sennin...»[Pause][Kame Sennin]«Si Chichi l'apprend, ça va
+barder...»
 @@
 
 @M062 0x311AD ptr=092
-[Nappa]«Raditz... Il est
-mort.»[Pause][Vegeta A]«Pitoyable... Se faire
-tuer par de tels
-minables...»[Pause][Nappa]«On fait quoi,
-Vegeta ?»
+[Nappa]«Raditz... Il est mort.»[Pause][Vegeta A]«Pitoyable... Se faire tuer
+par de tels minables...»[Pause][Nappa]«On fait quoi, Vegeta ?»
 @@
 
 @M063 0x311F7 ptr=093
-[Vegeta A]«On file sur Terre.
-Ces Dragon Balls
-m'intriguent.»[Pause][Nappa]«Elles exaucent tous
-les souhaits, non ?»
+[Vegeta A]«On file sur Terre. Ces
+Dragon Balls
+m'intriguent.»[Pause][Nappa]«Elles exaucent tous les
+souhaits, non ?»
 @@
 
 @M064 0x3124B ptr=094
 [Vegeta A]«On les prend, et on
 obtiendra la vie
 éternelle.»[Pause][Nappa]«Parfait, Vegeta !!»[Pause][Vegeta A]«Kukuku... Patientez,
-vermine
-de la Terre !!»
+vermine de la Terre !!»
 @@
 
 @M065 0x312AB ptr=095
-[Nappa]«Tiens. Pas mal,
-cet endroit.»[Pause][Vegeta A]«Cherche avec le
-scouter celui qui a
-battu Raditz. Ce doit
-être le plus fort.»
+[Nappa]«Tiens. Pas mal, cet
+endroit.»[Pause][Vegeta A]«Cherche avec le scouter
+celui qui a battu Raditz. Ce
+doit être le plus fort.»
 @@
 
 @M066 0x312FB ptr=096
 [Nappa]«Oh... C'est par là.»[Pause][Nappa]«On le tabasse et on
-l'interroge sur les
-Dragon Balls, non ?»[Pause][Vegeta A]«Exact. Allons-y !!»
+l'interroge sur les Dragon
+Balls, non ?»[Pause][Vegeta A]«Exact. Allons-y !!»
 @@
 
 @M067 0x3133B ptr=097
-[Son Gohan Colere]«Snif... Pourquoi tu
-m'as amené ici ?»[Pause][Piccolo A]«Ton entraînement :
-survivre ici 6 mois.
-Si tu y arrives, je
-te formerai.»
+[Son Gohan Colere]«Snif... Pourquoi tu m'as
+amené ici ?»[Pause][Piccolo A]«Ton entraînement :
+survivre ici 6 mois. Si tu y
+arrives, je te formerai.»
 @@
 
 @M068 0x31398 ptr=098
-[Son Gohan Colere]«Quoi ?! Tout seul ?
-Non ! Je vais mourir
-de solitude !»[Pause][Piccolo A]«Kukuku... Ne meurs pas
+[Son Gohan Colere]«Quoi ?! Tout seul ? Non !
+Je vais mourir de
+solitude !»[Pause][Piccolo A]«Kukuku... Ne meurs pas
 avant mon retour...
 Salut !»
 @@
 
 @M069 0x313E6 ptr=099
-[Son Gohan Colere]«Ouin ! Ouin !
-Attends !!
+[Son Gohan Colere]«Ouin ! Ouin ! Attends !!
 Ne me laisse pas !!!»
 @@
 
 @M070 0x3140A ptr=100,101
 [Piccolo A]«Ecoute, Gohan. Tu ne
-maîtrises pas encore
-très bien ton ki.»[Pause][Piccolo A]«Je vais t'entraîner
+maîtrises pas encore très
+bien ton ki.»[Pause][Piccolo A]«Je vais t'entraîner
 moi-même ! En me
 combattant, tu
-apprendras à
-maîtriser ton ki !!»
+apprendras à maîtriser
+ton ki !!»
 @@
 
 @M071 0x3146A ptr=102
-[Piccolo A]«Allez, viens !
-Essaie de me battre,
-Gohan !!!»
+[Piccolo A]«Allez, viens ! Essaie de me
+battre, Gohan !!!»
 @@
 
 @M072 0x3148B ptr=103
-[Piccolo A]«Bien, bravo Gohan !
-Tu es devenu un vrai
+[Piccolo A]«Bien, bravo Gohan ! Tu es
+devenu un vrai
 guerrier !!»[Pause][Son Gohan A]«Oui, Piccolo !!»
 @@
 
 @M073 0x314C1 ptr=104
 [Piccolo A]«Gohan, les Saiyans
 arrivent bientôt...
-Surtout, survis !!»[Pause][Son Gohan A]«Oui ! Mais au fond,
-tu es quelqu'un de
-bien, Piccolo.»[Pause][Piccolo A]«... Pff...»
+Surtout, survis !!»[Pause][Son Gohan A]«Oui ! Mais au fond, tu es
+quelqu'un de bien, Piccolo.»[Pause][Piccolo A]«... Pff...»
 @@
 
 @M074 0x3151B ptr=105
 [Kaio A]«Goku ! La force des
-Saiyans qui arrivent
-est hors du commun.
-Franchement, elle
-dépasse même Kaio !»[Pause][Kaio A]«Même après un rude
+Saiyans qui arrivent est
+hors du commun.
+Franchement, elle dépasse
+même Kaio !»[Pause][Kaio A]«Même après un rude
 entraînement, rien ne
 prouve que tu gagnes.
-Prépare-toi à tout !»[Pause][Kaio A]«Mais plus
-l'entraînement dure,
-plus ta résurrection
+Prépare-toi à tout !»[Pause][Kaio A]«Mais plus l'entraînement
+dure, plus ta résurrection
 sera tardive !!»
 @@
 
 @M075 0x315D4 ptr=106
-[Kaio A]«Encore trop lent.
-Va te réentraîner !!»
+[Kaio A]«Encore trop lent. Va te
+réentraîner !!»
 @@
 
 @M076 0x315F6 ptr=107
-[Kaio A]«Hm hm. Tes gestes
-sont bien plus vifs.»[Pause][Son Goku A]«Alors tu vas
-m'entraîner ?»[Pause][Kaio A]«Très bien ! Combat
-réel !
+[Kaio A]«Hm hm. Tes gestes sont
+bien plus vifs.»[Pause][Son Goku A]«Alors tu vas
+m'entraîner ?»[Pause][Kaio A]«Très bien ! Combat réel !
 Viens, Goku !!»
 @@
 
@@ -579,88 +533,79 @@ Viens, [Carte] !!»
 
 @M078 0x31675 ptr=111
 [Kaio A]«Goku ! Tu as même
-dépassé ma force !!»[Pause][Son Goku A]«C'est grâce à toi,
-Kaio !»[Pause][Kaio A]«Et maintenant !!
-Je t'enseigne deux
-techniques géniales :
-le Kaioken et la
+dépassé ma force !!»[Pause][Son Goku A]«C'est grâce à toi, Kaio !»[Pause][Kaio A]«Et maintenant !! Je
+t'enseigne deux techniques
+géniales : le Kaioken et la
 Genkidama !!!»
 @@
 
 @M079 0x316EE ptr=112
 [Son Goku A]«Des techniques
 spéciales ? Génial !!
-Apprends-les-moi !!»[Pause][Kaio A]«D'abord, un peu de
-thé, non ?»
+Apprends-les-moi !!»[Pause][Kaio A]«D'abord, un peu de thé,
+non ?»
 @@
 
 @M080 0x3172A ptr=113
-[Kaio A]«Sur Namek, Gohan et
-les autres sont en
-difficulté...»[Pause][Kaio A]«Tu dois te renforcer
-au maximum ici !!
-Commençons par
-l'entraînement à la
+[Kaio A]«Sur Namek, Gohan et les
+autres sont en
+difficulté...»[Pause][Kaio A]«Tu dois te renforcer au
+maximum ici !! Commençons
+par l'entraînement à la
 gravité !!»
 @@
 
 @M081 0x31787 ptr=114
-[Kaio A]«Bien ! C'est moi qui
-vais t'entraîner !
-Allez, viens !!»
+[Kaio A]«Bien ! C'est moi qui vais
+t'entraîner ! Allez,
+viens !!»
 @@
 
 @M082 0x317BD ptr=115
-[Kaio A]«Bien ! Tu maîtrises
-cette gravité ! Mais
-face à Freeza, ça ne
-suffit pas encore...!»
+[Kaio A]«Bien ! Tu maîtrises cette
+gravité ! Mais face à
+Freeza, ça ne suffit pas
+encore...!»
 @@
 
 @M083 0x31806 ptr=116
-[Kaio A]«Pour t'entraîner
-encore, voici des
-combats réels !»[Pause][Kaio A]«Emprunter ces gars à
-Enma fut pénible...
-Prêt ? Combats !!»
+[Kaio A]«Pour t'entraîner encore,
+voici des combats réels !»[Pause][Kaio A]«Emprunter ces gars à
+Enma fut pénible... Prêt ?
+Combats !!»
 @@
 
 @M084 0x3185D ptr=117
-[Kaio A]«Bien ! Bien joué !!
-Mais la route est
-encore longue !!
-L'entraînement sera
-dur. Prépare-toi !!!»
+[Kaio A]«Bien ! Bien joué !! Mais la
+route est encore longue !!
+L'entraînement sera dur.
+Prépare-toi !!!»
 @@
 
 @M085 0x31897 ptr=118
-[Vegeta A]«Argh... Moi, forcé
-de battre en
-retraite...!»
+[Vegeta A]«Argh... Moi, forcé de
+battre en retraite...!»
 @@
 
 @M086 0x318BD ptr=119
 [Vegeta A]«Souvenez-vous-en,
-vermine...! Quand je
-serai guéri, je
-vous tuerai tous !»
+vermine...! Quand je serai
+guéri, je vous tuerai
+tous !»
 @@
 
 @M087 0x318F5 ptr=120
-[Vegeta A]«Il n'y aura plus de
-miracle pour vous,
-kukuku... Ne l'oubliez
-pas, vermine !!
-Ha ha ha...!»
+[Vegeta A]«Il n'y aura plus de miracle
+pour vous, kukuku... Ne
+l'oubliez pas, vermine !! Ha
+ha ha...!»
 @@
 
 @M088 0x31932 ptr=121
-[Kaio A]«Ouf... Vegeta s'est
-enfui... Enfin, l'avoir
-repoussé est déjà
-beau.»[Pause][Kaio A]«Mais la racine du
-mal n'est pas encore
-coupée...»
+[Kaio A]«Ouf... Vegeta s'est enfui...
+Enfin, l'avoir repoussé est
+déjà beau.»[Pause][Kaio A]«Mais la racine du mal n'est
+pas encore coupée...»
 @@
 
 @M089 0x31990 ptr=122,123,124,125,126,127,128,129
@@ -669,143 +614,125 @@ coupée...»
 @@
 
 @M090 0x319AE ptr=130,131
-[Kulilin A]«Salut ! Longtemps
-qu'on s'est pas vus !
-Les autres sont là !
-Je sens de gros ki
-au sud...!!»
+[Kulilin A]«Salut ! Longtemps qu'on
+s'est pas vus ! Les autres
+sont là ! Je sens de gros
+ki au sud...!!»
 @@
 
 @M091 0x319EC ptr=132,133
-[Yamcha A]«Salut, les gars !
-Désolé du retard !
-Pas le temps de
+[Yamcha A]«Salut, les gars ! Désolé du
+retard ! Pas le temps de
 jouer. Allons-y !!»
 @@
 
 @M092 0x31A1F ptr=134
-[Ten Shin Han A]«Vous êtes là aussi...»[Pause][Chaozu A]«Moi aussi, je me
-suis entraîné !»
+[Ten Shin Han A]«Vous êtes là aussi...»[Pause][Chaozu A]«Moi aussi, je me suis
+entraîné !»
 @@
 
 @M093 0x31A53 ptr=135,136,137,138,139,140,141,142,143,144,145,146
-[Son Goku A]«On s'entraîne vite !
-En 6 jours, je dois
-dépasser Vegeta.
-Je donne tout !!»
+[Son Goku A]«On s'entraîne vite ! En 6
+jours, je dois dépasser
+Vegeta. Je donne tout !!»
 @@
 
 @M094 0x31A93 ptr=147,148
-[Kiwi]«Tiens, tiens... Vous
-nous apportez les
-Dragon Balls que nous
-collectons...!!»
+[Kiwi]«Tiens, tiens... Vous nous
+apportez les Dragon Balls
+que nous collectons...!!»
 @@
 
 @M095 0x31AD2 ptr=149,150
-[Son Gohan A]«Qu... qui est là ?»[Pause][Dende A]«Pi... pitié ! Ne me
-tuez pas !!»[Pause][Son Gohan A]«Tout va bien, n'aie
-pas peur !»
+[Son Gohan A]«Qu... qui est là ?»[Pause][Dende A]«Pi... pitié ! Ne me tuez
+pas !!»[Pause][Son Gohan A]«Tout va bien, n'aie pas
+peur !»
 @@
 
 @M096 0x31B0D ptr=151
 [Son Gohan A]«Tu es un Namekien,
-n'est-ce pas ? Ton
-nom ?»[Pause][Dende A]«... K... Karugo»[Pause][Son Gohan A]«Nous...»
-Gohan lui raconte
+n'est-ce pas ? Ton nom ?»[Pause][Dende A]«... K... Karugo»[Pause][Son Gohan A]«Nous...» Gohan lui raconte
 tout.
 @@
 
 @M097 0x31B5A ptr=152
-[Dende A]«Alors... Je vous
-donne les Dragon
-Balls si vous aidez
-les nôtres !»[Pause][Son Gohan A]«Tu sais où sont
-les Dragon Balls ?!»
+[Dende A]«Alors... Je vous donne les
+Dragon Balls si vous aidez
+les nôtres !»[Pause][Son Gohan A]«Tu sais où sont les
+Dragon Balls ?!»
 @@
 
 @M098 0x31BA7 ptr=153
-[Dende A]«Oui. Elles sont
-cachées dans une
-grotte proche.»[Pause][Son Gohan A]«Compris. Trouvons
-d'abord la boule !
-Puis allons dans les
-autres villages !»[Pause][Dende A]«La boule est dans la
+[Dende A]«Oui. Elles sont cachées
+dans une grotte proche.»[Pause][Son Gohan A]«Compris. Trouvons d'abord
+la boule ! Puis allons dans
+les autres villages !»[Pause][Dende A]«La boule est dans la
 grotte du sud.»
 @@
 
 @M099 0x31C07 ptr=154
 [Combattant Namek B]«Qui êtes-vous ?»[Pause][Son Gohan A]«Nous sommes amis !
-Pouvez-vous nous
-prêter votre
-Dragon Ball ?»[Pause][Combattant Namek C]«Quoi ? Une Dragon
+Pouvez-vous nous prêter
+votre Dragon Ball ?»[Pause][Combattant Namek C]«Quoi ? Une Dragon
 Ball ?!»
 @@
 
 @M100 0x31C5D ptr=155
 [Combattant Namek B]«C'est donc vous qui
-attaquez les villages
-et volez les Dragon
-Balls !!»
+attaquez les villages et
+volez les Dragon Balls !!»
 @@
 
 @M101 0x31C92 ptr=156
 [Combattant Namek B]«Encore vous ? Peu
-importe le nombre de
-fois, vous n'aurez
-pas les Dragon Balls
-!!»
+importe le nombre de fois,
+vous n'aurez pas les
+Dragon Balls !!»
 @@
 
 @M102 0x31CBD ptr=157
-[Dende B]«Tsumuri ! Maiima !!
-C'est terrible ! Il
-faut les soigner
-vite, sinon ils vont
+[Dende B]«Tsumuri ! Maiima !! C'est
+terrible ! Il faut les
+soigner vite, sinon ils vont
 mourir !!»
 @@
 
 @M103 0x31CEF ptr=158
-[Combattant Namek B]«[Carte] [Ennemi] ! Tu n'as rien
-?!»[Pause][Dende B]«Non, ces gens m'ont
+[Combattant Namek B]«[Carte] [Ennemi] !
+Tu n'as rien ?!»[Pause][Dende B]«Non, ces gens m'ont
 sauvé.»
 @@
 
 @M104 0x31D1D ptr=159
 [Combattant Namek C]«Qui êtes-vous ? Vous
-n'avez pas l'air de
-faire partie des
-troupes de Freeza...?»[Pause][Son Gohan A]«En fait...»
-Les guerriers Z
+n'avez pas l'air de faire
+partie des troupes de
+Freeza...?»[Pause][Son Gohan A]«En fait...» Les guerriers Z
 expliquent tout.[Pause][Combattant Namek C]«Je vois... Alors nous
-combattrons à vos
-côtés pour Namek !»
+combattrons à vos côtés
+pour Namek !»
 @@
 
 @M105 0x31D89 ptr=160
-[Combattant Namek C]«Et... gardez ceci,
-s'il vous plaît.»[Pause][Son Gohan A]«Une Dragon Ball !!
-Vous l'avez
-protégée...»[Pause][Combattant Namek C]«Ces brigands n'ont
-pas trouvé sa
-cachette,
+[Combattant Namek C]«Et... gardez ceci, s'il vous
+plaît.»[Pause][Son Gohan A]«Une Dragon Ball !! Vous
+l'avez protégée...»[Pause][Combattant Namek C]«Ces brigands n'ont pas
+trouvé sa cachette,
 semble-t-il...»
 @@
 
 @M106 0x31DF3 ptr=161
 [Freeza A]«Je suis Freeza. Je
-collectionne les
-Dragon Balls.»[Pause][Freeza A]«Où sont-elles ? Je
-crois qu'il y en a
-une ici aussi...»
+collectionne les Dragon
+Balls.»[Pause][Freeza A]«Où sont-elles ? Je crois
+qu'il y en a une ici aussi...»
 @@
 
 @M107 0x31E4D ptr=162
-[Combattant Namek D]«Je... je ne sais
-rien ! Je n'en ai
-pas...!»[Pause][Freeza A]«Les gens de cette
-planète sont têtus,
-quel dommage...»
+[Combattant Namek D]«Je... je ne sais rien ! Je
+n'en ai pas...!»[Pause][Freeza A]«Les gens de cette planète
+sont têtus, quel
+dommage...»
 @@
 
 @M108 0x31E86 ptr=163
@@ -815,34 +742,32 @@ aussi plus honnêtes...»[Pause][Dodoria]«Oui, Freeza !»
 
 @M109 0x31EBB ptr=164
 [Freeza A]«Alors ? Un peu plus
-sincère maintenant ?»[Pause][Combattant Namek D]«Jamais vous ne
-l'aurez de moi !»[Pause][Freeza A]«Je vois... Alors cet
-enfant mourra aussi...»
+sincère maintenant ?»[Pause][Combattant Namek D]«Jamais vous ne l'aurez de
+moi !»[Pause][Freeza A]«Je vois... Alors cet enfant
+mourra aussi...»
 @@
 
 @M110 0x31F19 ptr=165
 [Combattant Namek D]«Grr... Tant pis... Mais
-promettez de ne
-jamais toucher
-l'enfant !»[Pause][Freeza A]«Voilà, vous auriez
-dû le faire dès le
-début.»[Pause][Combattant Namek D]«Prenez ceci et
+promettez de ne jamais
+toucher l'enfant !»[Pause][Freeza A]«Voilà, vous auriez dû le
+faire dès le début.»[Pause][Combattant Namek D]«Prenez ceci et
 disparaissez !»
 @@
 
 @M111 0x31F7B ptr=166
-[Freeza A]«Alors, indiquez-moi
-aussi où sont les
-autres boules.»[Pause][Combattant Namek D]«Jamais ! Plutôt
+[Freeza A]«Alors, indiquez-moi aussi
+où sont les autres
+boules.»[Pause][Combattant Namek D]«Jamais ! Plutôt
 mourir !!»[Pause][Freeza A]«Comme vous voudrez,
 mourez donc.»
 @@
 
 @M112 0x31FD0 ptr=167
-[Combattant Namek D]«Argh !»[Pause][Dodoria]«Et le gamin ?»[Pause][Freeza A]«Je vous laisse
-faire, Dodoria.»[Pause][Dodoria]«Hé hé... Un gamin
-comme ça, c'est pas
-marrant à écraser !»
+[Combattant Namek D]«Argh !»[Pause][Dodoria]«Et le gamin ?»[Pause][Freeza A]«Je vous laisse faire,
+Dodoria.»[Pause][Dodoria]«Hé hé... Un gamin comme
+ça, c'est pas marrant à
+écraser !»
 @@
 
 @M113 0x32023 ptr=168
@@ -851,45 +776,41 @@ Attrapez-le !!!»[Pause][Dodoria]«Ouaaah !!!»
 @@
 
 @M114 0x3205D ptr=169
-[Son Gohan A]«Quelle horreur... Le
-village est anéanti.
-Qui a fait ça ? Hm ?
-Je sens un petit ki...
+[Son Gohan A]«Quelle horreur... Le village
+est anéanti. Qui a fait ça ?
+Hm ? Je sens un petit ki...
 Ah !»[Pause][Dende B]«Aaah !»
 @@
 
 @M115 0x3209C ptr=170
-[Son Gohan A]«N'aie pas peur, je
-ne suis pas ton
-ennemi. Tu es un
-Namekien, non ?»[Pause][Dende B]«Oui.»[Pause][Son Gohan A]«Ce n'est pas sûr
-ici... Viens avec
-nous.»
+[Son Gohan A]«N'aie pas peur, je ne suis
+pas ton ennemi. Tu es un
+Namekien, non ?»[Pause][Dende B]«Oui.»[Pause][Son Gohan A]«Ce n'est pas sûr ici...
+Viens avec nous.»
 @@
 
 @M116 0x320EC ptr=171
 [Combattant Namek E]«Partez... Je ne vous
-donnerai pas les
-Dragon Balls... Je sens
-en vous quelque chose
-de malfaisant...»[Pause][Freeza A]«Vous feriez mieux de
-coopérer. Vous ne
-voulez pas mourir,
-non ?»
+donnerai pas les Dragon
+Balls... Je sens en vous
+quelque chose de
+malfaisant...»[Pause][Freeza A]«Vous feriez mieux de
+coopérer. Vous ne voulez
+pas mourir, non ?»
 @@
 
 @M117 0x3214A ptr=172
-[Combattant Namek E]«Jamais, même si je
-dois mourir !!»[Pause][Freeza A]«Dommage... Soit. Cela
-prendra du temps,
-mais nous les
-chercherons. Zarbon.»[Pause][Zarbon]«Bien !»
+[Combattant Namek E]«Jamais, même si je dois
+mourir !!»[Pause][Freeza A]«Dommage... Soit. Cela
+prendra du temps, mais
+nous les chercherons.
+Zarbon.»[Pause][Zarbon]«Bien !»
 @@
 
 @M118 0x321A4 ptr=173
-[Freeza A]«Pour chercher les
-boules, éliminez ces
-Namekiens gênants !»[Pause][Zarbon]«Bien !»
+[Freeza A]«Pour chercher les boules,
+éliminez ces Namekiens
+gênants !»[Pause][Zarbon]«Bien !»
 @@
 
 @M119 0x321DB ptr=174
@@ -897,145 +818,125 @@ Namekiens gênants !»[Pause][Zarbon]«Bien !»
 @@
 
 @M120 0x321F0 ptr=175
-[Son Gohan A]«Bulma... Je t'ai
-vengée...»[Pause][Bulma]«Eh ! Ne me tue pas
-comme ça !»
+[Son Gohan A]«Bulma... Je t'ai vengée...»[Pause][Bulma]«Eh ! Ne me tue pas comme
+ça !»
 @@
 
 @M121 0x32225 ptr=176
-[Mister Popo]«Si le pouvoir de
-Gohan explose, ça
-aidera à vaincre les
-Saiyans. Goku !
-Piccolo ! Courage !»[Pause][Mister Popo]«Si Piccolo meurt,
-Dieu meurt aussi. Ne
-mourez surtout pas !»
+[Mister Popo]«Si le pouvoir de Gohan
+explose, ça aidera à
+vaincre les Saiyans. Goku !
+Piccolo ! Courage !»[Pause][Mister Popo]«Si Piccolo meurt, Dieu
+meurt aussi. Ne mourez
+surtout pas !»
 @@
 
 @M122 0x32286 ptr=177
-[Vegeta A]«Tiens, ça fait
-longtemps, Zarbon...»[Pause][Zarbon]«Vegeta !!»[Pause][Vegeta A]«Tu cherches les
-Dragon Balls ? Tu ne
-les auras pas !!»
+[Vegeta A]«Tiens, ça fait longtemps,
+Zarbon...»[Pause][Zarbon]«Vegeta !!»[Pause][Vegeta A]«Tu cherches les Dragon
+Balls ? Tu ne les auras
+pas !!»
 @@
 
 @M123 0x322D9 ptr=178
-[Zarbon]«Quoi ?! Vegeta, tu
-as les Dragon Balls
-?»[Pause][Vegeta A]«Avec la vie
-éternelle, je pourrai
-vaincre Freeza !»[Pause][Zarbon]«Imbécile !!!»
+[Zarbon]«Quoi ?! Vegeta, tu as les
+Dragon Balls ?»[Pause][Vegeta A]«Avec la vie éternelle, je
+pourrai vaincre Freeza !»[Pause][Zarbon]«Imbécile !!!»
 @@
 
 @M124 0x32330 ptr=179
-[Son Gohan A]«Je ne sens plus
-aucun ki de
-Namekien...»[Pause][Dende B]«S'il vous plaît,
-emmenez-moi chez
-l'Ancien Saichoro !»
+[Son Gohan A]«Je ne sens plus aucun ki
+de Namekien...»[Pause][Dende B]«S'il vous plaît,
+emmenez-moi chez l'Ancien
+Saichoro !»
 @@
 
 @M125 0x3237A ptr=180
-[Son Gohan A]«L'Ancien... ?»[Pause][Dende B]«Oui, l'Ancien vit
-ici depuis toujours.
-Père de tous les
-Namekiens, il a créé
-les Dragon Balls !!»
+[Son Gohan A]«L'Ancien... ?»[Pause][Dende B]«Oui, l'Ancien vit ici depuis
+toujours. Père de tous les
+Namekiens, il a créé les
+Dragon Balls !!»
 @@
 
 @M126 0x323D5 ptr=181
-[Bulma]«Quoi ?! Vous me
-laissez toute seule
-ici ?!»[Pause][Son Gohan A]«Ne t'inquiète pas,
-on ne te trouvera
-pas ! Allons-y, Dende
-!»[Pause][Dende B]«Oui !»
+[Bulma]«Quoi ?! Vous me laissez
+toute seule ici ?!»[Pause][Son Gohan A]«Ne t'inquiète pas, on ne te
+trouvera pas ! Allons-y,
+Dende !»[Pause][Dende B]«Oui !»
 @@
 
 @M127 0x32427 ptr=182
-[Combattant Namek B]«Désolé, je ne peux
-plus vous suivre. Les
-autres me
-inquiètent...»[Pause][Combattant Namek B]«Je dois reconstruire
-le village... Désolé !»
+[Combattant Namek B]«Désolé, je ne peux plus
+vous suivre. Les autres me
+inquiètent...»[Pause][Combattant Namek B]«Je dois reconstruire le
+village... Désolé !»
 @@
 
 @M128 0x3247D ptr=183
 [Vegeta A]«Quoi ?! Cinq énormes
-puissances de
-combat ! Non...
-Impossible ?»[Pause][Vegeta A]«Freeza !! Il a
-appelé la Force Ginyu
-!!»
+puissances de combat !
+Non... Impossible ?»[Pause][Vegeta A]«Freeza !! Il a appelé la
+Force Ginyu !!»
 @@
 
 @M129 0x324D7 ptr=184
 [Son Gohan A]«Bulma ! J'emporte la
 Dragon Ball !!»[Pause][Vegeta A]«Vite, vermine !!
-Maintenant, par là
-!!»[Pause][Bulma]«Hein ? Quoi ? Vegeta
-??»
+Maintenant, par là !!»[Pause][Bulma]«Hein ? Quoi ? Vegeta ??»
 @@
 
 @M130 0x3252A ptr=185
-[Son Gohan A]«Si... rapides ! Je ne
-les ai même pas
-sentis approcher...»[Pause][Ginyu]«Tiens ? C'est donc
-ça, une Dragon Ball ?
-Il en faut 7, non ?»
+[Son Gohan A]«Si... rapides ! Je ne les ai
+même pas sentis
+approcher...»[Pause][Ginyu]«Tiens ? C'est donc ça, une
+Dragon Ball ? Il en faut 7,
+non ?»
 @@
 
 @M131 0x32586 ptr=186
-[Reacum]«Bon, si on s'amusait
-un peu avec vous ?»[Pause][Guldo]«Pff, ça sera plié en
-un rien de temps...»
+[Reacum]«Bon, si on s'amusait un peu
+avec vous ?»[Pause][Guldo]«Pff, ça sera plié en un
+rien de temps...»
 @@
 
 @M132 0x325C5 ptr=187
-[Ginyu]«Elles sont toutes
-là, on dirait.»[Pause][Son Gohan A]«Jamais je ne te les
-donnerai !»[Pause][Ginyu]«Alors je les
-prendrai de force.»[Pause][Vegeta A]«Bon sang !...
+[Ginyu]«Elles sont toutes là, on
+dirait.»[Pause][Son Gohan A]«Jamais je ne te les
+donnerai !»[Pause][Ginyu]«Alors je les prendrai de
+force.»[Pause][Vegeta A]«Bon sang !...
 Détruis-les !!»
 @@
 
 @M133 0x3261D ptr=188
-[Vegeta A]«Tiens, Terrien... On
-dirait que nos
-objectifs sont les
-mêmes...!»[Pause][Son Gohan A]«V... Vegeta ! ...Ah ! Ce
-que tu tiens...!!»[Pause][Vegeta A]«Kukuku... Exact ! Une
-Dragon Ball !!! Avec
-les vôtres et la
-mienne cachée, ça
-fait 7...!!»[Pause][Son Gohan A]«Grr...! Maudit...!!»[Pause][Vegeta A]«Maintenant...
-remets-moi ces Dragon
-Balls...!!»
+[Vegeta A]«Tiens, Terrien... On dirait
+que nos objectifs sont les
+mêmes...!»[Pause][Son Gohan A]«V... Vegeta ! ...Ah ! Ce que
+tu tiens...!!»[Pause][Vegeta A]«Kukuku... Exact ! Une
+Dragon Ball !!! Avec les
+vôtres et la mienne
+cachée, ça fait 7...!!»[Pause][Son Gohan A]«Grr...! Maudit...!!»[Pause][Vegeta A]«Maintenant... remets-moi
+ces Dragon Balls...!!»
 @@
 
 @M134 0x326E8 ptr=189
-[Son Gohan A]«Hein ? Mais... comment
-?»[Pause][Ginyu]«Guldo peut arrêter
-le temps un court
-instant. Voilà
-comment on a eu vos
+[Son Gohan A]«Hein ? Mais... comment ?»[Pause][Ginyu]«Guldo peut arrêter le
+temps un court instant.
+Voilà comment on a eu vos
 boules.»
 @@
 
 @M135 0x32745 ptr=190
-[Ginyu]«Je vais porter les
-boules à Freeza.
-Vous, nettoyez-moi
-ces déchets !»[Pause][Son Gohan A]«Tout ça pour quoi ?
-On est venus si
-loin...»
+[Ginyu]«Je vais porter les boules
+à Freeza. Vous,
+nettoyez-moi ces
+déchets !»[Pause][Son Gohan A]«Tout ça pour quoi ? On
+est venus si loin...»
 @@
 
 @M136 0x327A3 ptr=191
 [Son Goku A]«On a pris cher...»[Pause][Son Gohan A]«Tout ira bien, papa...
-Vegeta, presque mort,
-a été soigné
-là-dedans.»
+Vegeta, presque mort, a
+été soigné là-dedans.»
 @@
 
 @M137 0x327EF ptr=192
@@ -1043,181 +944,158 @@ là-dedans.»
 @@
 
 @M138 0x32816 ptr=193
-[Saichoro]«Bienvenue... Merci
-d'avoir sauvé mes
-enfants, Terriens...»[Pause][Son Gohan A]«Euh... Saichoro...»
-Gohan explique la
-situation...
+[Saichoro]«Bienvenue... Merci d'avoir
+sauvé mes enfants,
+Terriens...»[Pause][Son Gohan A]«Euh... Saichoro...» Gohan
+explique la situation...
 @@
 
 @M139 0x32877 ptr=194
-[Saichoro]«Quoi... ? La Terre
-aussi a des Dragon
-Balls... ? Y avait-il
-des Namekiens ?»[Pause][Saichoro]«Pardon, Terrien...
-Permettez-moi de
-sonder votre passé...»
+[Saichoro]«Quoi... ? La Terre aussi a
+des Dragon Balls... ? Y
+avait-il des Namekiens ?»[Pause][Saichoro]«Pardon, Terrien...
+Permettez-moi de sonder
+votre passé...»
 @@
 
 @M140 0x328D1 ptr=195
 [Saichoro]«Je comprends... Votre
-courage est
-admirable. Je vous
-offre cette Dragon
+courage est admirable. Je
+vous offre cette Dragon
 Ball...»
 @@
 
 @M141 0x3291C ptr=196
-[Son Goku A]«Il faut retrouver
-les autres vite...
-Mince, il y a des
-types aux ki énormes
+[Son Goku A]«Il faut retrouver les
+autres vite... Mince, il y a
+des types aux ki énormes
 partout...»[Pause][Son Goku A]«C'est le moment de
-montrer le fruit de
-mon entraînement !!»
+montrer le fruit de mon
+entraînement !!»
 @@
 
 @M142 0x3296F ptr=197
-[Son Goku A]«Les gars, je
-m'occupe seul d'eux.
-Reculez.»[Pause][Ginyu]«Se faire humilier
-ainsi par la Force
-Ginyu... Heureusement
-que Freeza est
-sorti...»
+[Son Goku A]«Les gars, je m'occupe
+seul d'eux. Reculez.»[Pause][Ginyu]«Se faire humilier ainsi par
+la Force Ginyu...
+Heureusement que Freeza
+est sorti...»
 @@
 
 @M143 0x329C8 ptr=198
-[Son Gohan A]«Combien de temps
-papa mettra-t-il à
-guérir ? D'ici là, je
-dois trouver les
+[Son Gohan A]«Combien de temps papa
+mettra-t-il à guérir ?
+D'ici là, je dois trouver les
 Dragon Balls...»
 @@
 
 @M144 0x329F9 ptr=199
-[Son Gohan A]«Où l'ont-ils caché
-?!»[Pause][Dragon Radar]«C'est près d'ici...
-Par là... Attends-moi,
-Piccolo !!»
+[Son Gohan A]«Où l'ont-ils caché ?!»[Pause][Dragon Radar]«C'est près d'ici... Par là...
+Attends-moi, Piccolo !!»
 @@
 
 @M145 0x32A2E ptr=200
-[Ginyu]«Je ne sais pas qui
-vous êtes, mais je ne
-vous pardonnerai pas
-!!»[Pause][Ginyu]«Je vais vous montrer
-la vraie puissance de
-Ginyu !! [Carte] !!
-Interdiction
+[Ginyu]«Je ne sais pas qui vous
+êtes, mais je ne vous
+pardonnerai pas !!»[Pause][Ginyu]«Je vais vous montrer la
+vraie puissance de Ginyu !!
+[Carte] !! Interdiction
 d'intervenir !!»
 @@
 
 @M146 0x32A76 ptr=201
-[Kulilin A]«Sors, Shenron !!
-Et exauce mon
-souhait !!»[Pause][Kulilin A]«..............................???»
+[Kulilin A]«Sors, Shenron !! Et
+exauce mon souhait !!»[Pause][Kulilin A]«..............................???»
 @@
 
 @M147 0x32AAD ptr=202
-[Yamcha A]«Quoi ?! Qu'est-ce
-qui se passe ?!»
+[Yamcha A]«Quoi ?! Qu'est-ce qui se
+passe ?!»
 @@
 
 @M148 0x32AC4 ptr=203
-[Combattant Namek A]«Il est presque là.
-Ce Freeza...»[Pause][Saichoro]«Je me demande ce qui
-viendra d'abord : la
-mort par sa main ou
-la vieillesse...»
+[Combattant Namek A]«Il est presque là. Ce
+Freeza...»[Pause][Saichoro]«Je me demande ce qui
+viendra d'abord : la mort
+par sa main ou la
+vieillesse...»
 @@
 
 @M149 0x32B1F ptr=204
-[Saichoro]«Je compte sur toi,
-Nail... Gagne le plus
-de temps possible...»[Pause][Combattant Namek A]«Compris...»
+[Saichoro]«Je compte sur toi, Nail...
+Gagne le plus de temps
+possible...»[Pause][Combattant Namek A]«Compris...»
 @@
 
 @M150 0x32B52 ptr=205
-[Freeza A]«Je vois. Vous
-refusez donc de
-m'apprendre à
-formuler le souhait
-?»[Pause][Combattant Namek A]«Exactement... Nous ne
+[Freeza A]«Je vois. Vous refusez
+donc de m'apprendre à
+formuler le souhait ?»[Pause][Combattant Namek A]«Exactement... Nous ne
 l'apprendrons pas au
-mal !»[Pause][Freeza A]«Oh... Alors il ne me
-reste qu'à vous
-tuer.»
+mal !»[Pause][Freeza A]«Oh... Alors il ne me reste
+qu'à vous tuer.»
 @@
 
 @M151 0x32BB3 ptr=206
-[Combattant Namek A]«Sachez que si
-l'Ancien Saichoro,
-qui est ici, meurt,
-les Dragon Balls
-disparaîtront !»[Pause][Combattant Namek A]«Cela vous gênerait
-aussi. Combattons
-ailleurs !!»
+[Combattant Namek A]«Sachez que si l'Ancien
+Saichoro, qui est ici,
+meurt, les Dragon Balls
+disparaîtront !»[Pause][Combattant Namek A]«Cela vous gênerait aussi.
+Combattons ailleurs !!»
 @@
 
 @M152 0x32C16 ptr=207
-[Dende B]«Je vois. En fait, il
-faut le dire en
-langage namek, sinon
-le souhait ne se
-réalise pas.»[Pause][Son Gohan A]«Ah bon ! Alors,
-Dende, formule vite
-le souhait...»
+[Dende B]«Je vois. En fait, il faut le
+dire en langage namek,
+sinon le souhait ne se
+réalise pas.»[Pause][Son Gohan A]«Ah bon ! Alors, Dende,
+formule vite le souhait...»
 @@
 
 @M153 0x32C60 ptr=208
-[Kulilin A]«Attends... [Carte] n'est pas
-là, appeler Shenron
-ici serait risqué.
-Dende, éloignons-nous
-un peu !»
+[Kulilin A]«Attends... [Carte]
+n'est pas là, appeler
+Shenron ici serait risqué.
+Dende, éloignons-nous un
+peu !»
 @@
 
 @M154 0x32CA2 ptr=209
 [Piccolo A]«Voilà donc la terre
-natale...»[Pause][Piccolo A]«Où est Gohan ? ...!!
-Un énorme ki à
-l'ouest : Freeza !
-Gohan est tout près
-!»
+natale...»[Pause][Piccolo A]«Où est Gohan ? ...!! Un
+énorme ki à l'ouest :
+Freeza ! Gohan est tout
+près !»
 @@
 
 @M155 0x32D07 ptr=210
-[Son Gohan A]«Ah !! Piccolo !!»[Pause][Piccolo A]«Désolé du retard...
-Donc c'est Freeza. Il
-est sûrement
-monstrueux.»
+[Son Gohan A]«Ah !! Piccolo !!»[Pause][Piccolo A]«Désolé du retard... Donc
+c'est Freeza. Il est
+sûrement monstrueux.»
 @@
 
 @M156 0x32D4D ptr=211
-[Dende B]«Où sont-ils passés ?
-Ils ont disparu d'un
-coup !»
+[Dende B]«Où sont-ils passés ? Ils
+ont disparu d'un coup !»
 @@
 
 @M157 0x32D74 ptr=212
-[Piccolo A]«Hm ?! Je sens un ki
-faible tout près !»
+[Piccolo A]«Hm ?! Je sens un ki faible
+tout près !»
 @@
 
 @M158 0x32D93 ptr=213
-[Combattant Namek A]«Ne... ne vous occupez
-pas de moi...! Battez...
+[Combattant Namek A]«Ne... ne vous occupez pas
+de moi...! Battez...
 Freeza !! S'il vous...
 plaît...»
 @@
 
 @M159 0x32DC3 ptr=214
-[Son Gohan A]«Papa est en
-danger !! Suivons
-Freeza !!»
-Les guerriers Z
-suivent Freeza !!
+[Son Gohan A]«Papa est en danger !!
+Suivons Freeza !!» Les
+guerriers Z suivent
+Freeza !!
 @@
 
 @M160 0x32E0B ptr=215
@@ -1225,146 +1103,124 @@ suivent Freeza !!
 @@
 
 @M161 0x32E1B ptr=216
-[Combattant Namek B]«Je ne ferais que
-vous gêner. Je reste
-ici...»
+[Combattant Namek B]«Je ne ferais que vous
+gêner. Je reste ici...»
 @@
 
 @M162 0x32E43 ptr=217
 [Piccolo A]«Non... Ce n'est pas
-possible... C'est donc
-ça, la fusion ?!»[Pause][Piccolo A]«Je peux gagner !!
-Peu importe
-l'adversaire !!! J'ai
-atteint la puissance
+possible... C'est donc ça, la
+fusion ?!»[Pause][Piccolo A]«Je peux gagner !! Peu
+importe l'adversaire !!!
+J'ai atteint la puissance
 ultime !!!»
 @@
 
 @M163 0x32EA8 ptr=218
-[Dende B]«C'est ici. Il y a un
-chemin caché quelque
-part dans cette
-grotte...»[Pause][Dende B]«Au bout se trouve
-une tablette de
-pierre, a dit
-l'ancien du village
-!»
+[Dende B]«C'est ici. Il y a un chemin
+caché quelque part dans
+cette grotte...»[Pause][Dende B]«Au bout se trouve une
+tablette de pierre, a dit
+l'ancien du village !»
 @@
 
 @M164 0x32EED ptr=219
-[Son Gohan A]«Est-ce que ça ouvre
-le chemin ?»[Pause][Dende B]«Non, il y a trois
-bons boutons, a dit
-l'ancien. Il faut les
-presser tous les
+[Son Gohan A]«Est-ce que ça ouvre le
+chemin ?»[Pause][Dende B]«Non, il y a trois bons
+boutons, a dit l'ancien. Il
+faut les presser tous les
 trois, je pense.»
 @@
 
 @M165 0x32F4E ptr=220
-[Kulilin A]«Quel bruit
-sinistre...»
+[Kulilin A]«Quel bruit sinistre...»
 @@
 
 @M166 0x32F62 ptr=221
-[Dende B]«Ah !!»[Pause][Dende B]«Là ! Le mur de
-droite cache le
-chemin !»
+[Dende B]«Ah !!»[Pause][Dende B]«Là ! Le mur de droite
+cache le chemin !»
 @@
 
 @M167 0x32F93 ptr=222
 [Dende B]«Ah ! Le rocher
-s'entrouvre ! Le
-bouton de tout à
-l'heure était le bon
-!!»
+s'entrouvre ! Le bouton
+de tout à l'heure était le
+bon !!»
 @@
 
 @M168 0x32FC5 ptr=223
-[Dende B]«Hein ? Le rocher
-reste fermé... Le
-bouton était
-peut-être le mauvais
-?»
+[Dende B]«Hein ? Le rocher reste
+fermé... Le bouton était
+peut-être le mauvais ?»
 @@
 
 @M169 0x32FFE ptr=224
-[Son Gohan A]«On dirait un simple
-rocher sous tous les
-angles.»[Pause][Dende B]«Ce mur doit cacher
-un secret ! Fouillons
-toute la grotte !!»
+[Son Gohan A]«On dirait un simple rocher
+sous tous les angles.»[Pause][Dende B]«Ce mur doit cacher un
+secret ! Fouillons toute la
+grotte !!»
 @@
 
 @M170 0x33047 ptr=225
-[Son Gohan A]«Hein ? Il ne se
-passe rien ?»[Pause][Dende B]«Que... Je m'inquiète...»[Pause][Son Gohan A]«Bon, tant pis.
-Cherchons ailleurs !»
+[Son Gohan A]«Hein ? Il ne se passe
+rien ?»[Pause][Dende B]«Que... Je m'inquiète...»[Pause][Son Gohan A]«Bon, tant pis. Cherchons
+ailleurs !»
 @@
 
 @M171 0x33092 ptr=226
-[Son Gohan A]«Ahhh !! Je l'ai
-trouvée ! La tablette
-de pierre ! Youpi
-!!!»[Pause][Dende B]«Voyons... Pappalera
+[Son Gohan A]«Ahhh !! Je l'ai trouvée !
+La tablette de pierre !
+Youpi !!!»[Pause][Dende B]«Voyons... Pappalera
 Propara Puppirito
 Pirettarira Pora !»
 @@
 
 @M172 0x330ED ptr=227
-[Son Gohan A]«Un mot de passe ?
-Dende, tu le connais
-?»[Pause][Dende B]«Euh, non ! Mais...
-attendez...»[Pause][Dende B]«Ah, l'ancien du
-village disait que
-pour voir Saichoro,
-il faut un certain
-message...»[Pause][Son Gohan A]«Je vois ! Et où
-trouver ce message,
-Dende ?»
+[Son Gohan A]«Un mot de passe ? Dende,
+tu le connais ?»[Pause][Dende B]«Euh, non ! Mais...
+attendez...»[Pause][Dende B]«Ah, l'ancien du village
+disait que pour voir
+Saichoro, il faut un certain
+message...»[Pause][Son Gohan A]«Je vois ! Et où trouver
+ce message, Dende ?»
 @@
 
 @M173 0x331A9 ptr=228
-[Dende B]«Dans la grotte d'une
-île de pierre, à
-l'ouest de la mer du
-sud, il faut faire
-quelque chose.»[Pause][Son Gohan A]«Quoi donc ?»[Pause][Dende B]«Euh... Il faut trouver
-les bons boutons : un
-chemin caché apparaît
-et on trouve une
-tablette de pierre.»[Pause][Son Gohan A]«Le message est écrit
-sur la tablette ?
-Bon, en route vers le
-sud !»
+[Dende B]«Dans la grotte d'une île de
+pierre, à l'ouest de la mer
+du sud, il faut faire
+quelque chose.»[Pause][Son Gohan A]«Quoi donc ?»[Pause][Dende B]«Euh... Il faut trouver les
+bons boutons : un chemin
+caché apparaît et on
+trouve une tablette de
+pierre.»[Pause][Son Gohan A]«Le message est écrit sur
+la tablette ? Bon, en route
+vers le sud !»
 @@
 
 @M174 0x33268 ptr=229
 [Son Gohan A]«Dende, le mot de
-passe !!»[Pause][Dende B]«Oui !! Pappalera
-Propara Puppirito
-Pirettarira Pora !!»
+passe !!»[Pause][Dende B]«Oui !! Pappalera Propara
+Puppirito Pirettarira
+Pora !!»
 @@
 
 @M175 0x332A8 ptr=230
-[Son Gohan A]«Dende, qu'est-ce que
-ça veut dire ?»[Pause][Dende B]«Euh... Je suis celui
-qui connaît le vrai
-courage et la
-justice.»[Pause][Son Gohan A]«Hmm. Alors il faut
-qu'on soit à la
-hauteur !!»
+[Son Gohan A]«Dende, qu'est-ce que ça
+veut dire ?»[Pause][Dende B]«Euh... Je suis celui qui
+connaît le vrai courage et
+la justice.»[Pause][Son Gohan A]«Hmm. Alors il faut qu'on
+soit à la hauteur !!»
 @@
 
 @M176 0x33306 ptr=231
-[Son Gohan A]«Hein ? Il y a des
-signes gravés sur la
-tablette ? Voyons...»[Pause][Son Gohan A]«C'est du namek.
-Dende, lis-le.»[Pause][Dende B]«Oui... Euh...»[Pause][Dende B]«Accomplis de suite
-les 3 actes justes
-cachés dans la
-grotte.»[Pause][Dende B]«Alors l'esprit
-t'accordera ce qu'il
-désire. Voilà.»
+[Son Gohan A]«Hein ? Il y a des signes
+gravés sur la tablette ?
+Voyons...»[Pause][Son Gohan A]«C'est du namek. Dende,
+lis-le.»[Pause][Dende B]«Oui... Euh...»[Pause][Dende B]«Accomplis de suite les 3
+actes justes cachés dans
+la grotte.»[Pause][Dende B]«Alors l'esprit t'accordera
+ce qu'il désire. Voilà.»
 @@
 
 @M177 0x3339D ptr=232
@@ -1373,38 +1229,33 @@ désire. Voilà.»
 @@
 
 @M178 0x333B4 ptr=233
-[Freeza Forme 2]«Même moi, j'ai senti
-cette attaque. Je
-dois me soigner...»[Pause][Freeza Forme 2]«Mais à notre
-prochaine rencontre,
-vous connaîtrez la
-peur et le
+[Freeza Forme 2]«Même moi, j'ai senti cette
+attaque. Je dois me
+soigner...»[Pause][Freeza Forme 2]«Mais à notre prochaine
+rencontre, vous
+connaîtrez la peur et le
 désespoir.»
 @@
 
 @M179 0x33402 ptr=234
-[Combattant Namek B]«Ah ! Terrien !
-Heureux de te savoir
-sain et sauf...»
+[Combattant Namek B]«Ah ! Terrien ! Heureux de
+te savoir sain et sauf...»
 @@
 
 @M180 0x33423 ptr=235
-[Combattant Namek C]«Comme je le
-craignais...! Même Nail
-ne fait pas le
+[Combattant Namek C]«Comme je le craignais...!
+Même Nail ne fait pas le
 poids...»
 @@
 
 @M181 0x33445 ptr=236
-[Piccolo A]«C'est comme ça. Si
-vous tenez à la vie,
-dégagez !!»
+[Piccolo A]«C'est comme ça. Si vous
+tenez à la vie, dégagez !!»
 @@
 
 @M182 0x33465 ptr=237
-[Piccolo A]«Très bien.
-Je vais prendre votre
-puissance !!»
+[Piccolo A]«Très bien. Je vais prendre
+votre puissance !!»
 @@
 
 @M183 0x3348C ptr=238
@@ -1416,47 +1267,42 @@ miens !!»
 @@
 
 @M184 0x334E8 ptr=239,240
-[Freeza Forme 2]«Je vous attendais.
-Tout à l'heure, j'ai
-baissé ma garde, mais
-pas cette fois...»[Pause][Freeza Forme 2]«Je vais vous faire
-sentir le désespoir.»[Pause][Freeza Forme 2]«Soyez honorés. Vous
-êtes les premiers à
-voir cette
+[Freeza Forme 2]«Je vous attendais. Tout à
+l'heure, j'ai baissé ma
+garde, mais pas cette
+fois...»[Pause][Freeza Forme 2]«Je vais vous faire sentir
+le désespoir.»[Pause][Freeza Forme 2]«Soyez honorés. Vous êtes
+les premiers à voir cette
 transformation !!!»
 @@
 
 @M185 0x3354E ptr=241
-[Son Gohan A]«Pardon... On n'a rien
-pu faire... snif.»[Pause][Dende B]«Ce... ce n'était pas
-votre faute... Le
-coupable, c'est
+[Son Gohan A]«Pardon... On n'a rien pu
+faire... snif.»[Pause][Dende B]«Ce... ce n'était pas votre
+faute... Le coupable, c'est
 Freeza... snif...»
 @@
 
 @M186 0x335AD ptr=242
 [Combattant Namek C]«Hein ? Que s'est-il
-passé ?»[Pause][Combattant Namek B]«Oh ! Mes blessures
-sont guéries !»[Pause][Dende B]«Ouf, on est arrivés
-à temps !»[Pause][Combattant Namek C]«C'est donc vous...
+passé ?»[Pause][Combattant Namek B]«Oh ! Mes blessures sont
+guéries !»[Pause][Dende B]«Ouf, on est arrivés à
+temps !»[Pause][Combattant Namek C]«C'est donc vous...
 Laissez-nous aussi
-combattre ! Nous
-voulons venger les
-nôtres !!»
+combattre ! Nous voulons
+venger les nôtres !!»
 @@
 
 @M187 0x33611 ptr=243
-[Dende B]«Ah ! Nail !! Ils...
-ils sont deux ?!»[Pause][Son Gohan A]«On dirait Piccolo !»[Pause][Dende B]«Il se bat contre un
-imposteur !! Aidez-le
-!!»
+[Dende B]«Ah ! Nail !! Ils... ils sont
+deux ?!»[Pause][Son Gohan A]«On dirait Piccolo !»[Pause][Dende B]«Il se bat contre un
+imposteur !! Aidez-le !!»
 @@
 
 @M188 0x33669 ptr=244
-[Combattant Namek A]«Merci, Terriens.
-Saichoro m'a envoyé
-vous chercher, mais
-c'est vous qui m'avez
+[Combattant Namek A]«Merci, Terriens. Saichoro
+m'a envoyé vous chercher,
+mais c'est vous qui m'avez
 sauvé...»
 @@
 
@@ -1468,98 +1314,86 @@ Saichoro.»
 
 @M190 0x336E7 ptr=246
 [Combattant Namek A]«Voici la maison de
-Saichoro. Tenez-vous
-au milieu de la pièce
-pour monter à
-l'étage.»[Pause][Combattant Namek A]«... Entrez donc...»
+Saichoro. Tenez-vous au
+milieu de la pièce pour
+monter à l'étage.»[Pause][Combattant Namek A]«... Entrez donc...»
 @@
 
 @M191 0x3372C ptr=247
-[Combattant Namek A]«Terriens, pardon.
-Je dois rester pour
-protéger Saichoro...
-Je ne peux pas vous
-suivre...»
+[Combattant Namek A]«Terriens, pardon. Je dois
+rester pour protéger
+Saichoro... Je ne peux pas
+vous suivre...»
 @@
 
 @M192 0x3376F ptr=248
-[Son Gohan A]«C'est vrai... Tant
-pis. Si les soldats
-de Freeza venaient,
-Saichoro et tous les
-autres mourraient...»
+[Son Gohan A]«C'est vrai... Tant pis. Si
+les soldats de Freeza
+venaient, Saichoro et tous
+les autres mourraient...»
 @@
 
 @M193 0x337B7 ptr=249
 [Saichoro]«... ? Vous semblez
 posséder un pouvoir
 encore endormi...
-Laissez-moi
-l'éveiller.»[Pause][Son Gohan A]«Quoi ? Mais nous
+Laissez-moi l'éveiller.»[Pause][Son Gohan A]«Quoi ? Mais nous
 dépassons déjà nos
 limites...»
 @@
 
 @M194 0x33818 ptr=250
-[Kulilin A]«Waouh !!
-Incroyable !!»
+[Kulilin A]«Waouh !! Incroyable !!»
 @@
 
 @M195 0x33828 ptr=251
-[Combattant Namek A]«M-mais, Saichoro...»[Pause][Saichoro]«Peu importe. Ma vie
-n'est pas encore près
-de s'achever,
-je crois...»[Pause][Son Gohan A]«Alors on y va !!
-On ne perdra jamais
-contre eux !!»
+[Combattant Namek A]«M-mais, Saichoro...»[Pause][Saichoro]«Peu importe. Ma vie n'est
+pas encore près de
+s'achever, je crois...»[Pause][Son Gohan A]«Alors on y va !! On ne
+perdra jamais contre
+eux !!»
 @@
 
 @M196 0x3388E ptr=252
-[Combattant Namek A]«Voici Saichoro.
-Il est déjà au
-courant de presque
+[Combattant Namek A]«Voici Saichoro. Il est déjà
+au courant de presque
 tout.»
 @@
 
 @M197 0x338C5 ptr=253
 [Saichoro]«Je prie pour votre
-sécurité et la
-réalisation de votre
-voeu... Je vous confie
-l'avenir de Namek...»
+sécurité et la réalisation
+de votre voeu... Je vous
+confie l'avenir de Namek...»
 @@
 
 @M198 0x338FC ptr=254
 [Son Gohan A]«Trouvée !! La Dragon
-Ball !! Elles sont
-enfin toutes là !!»[Pause][Vegeta A]«Dépêchez-vous,
+Ball !! Elles sont enfin
+toutes là !!»[Pause][Vegeta A]«Dépêchez-vous,
 ordures !! Rendez-moi
 immortel !!»
 @@
 
 @M199 0x33944 ptr=255
-[Jeece]«Se faire battre par
-de tels déchets...
-Reacum et Guldo sont
-lamentables !»[Pause][Burta]«Notre Pose Spéciale
-de combat est fichue...
-Mourez pour vous
-faire pardonner !!»
+[Jeece]«Se faire battre par de
+tels déchets... Reacum et
+Guldo sont lamentables !»[Pause][Burta]«Notre Pose Spéciale de
+combat est fichue...
+Mourez pour vous faire
+pardonner !!»
 @@
 
 @M200 0x339A5 ptr=256
-[Son Gohan A]«Ouf... Ici, on est
-sûrement en
-sécurité !»
+[Son Gohan A]«Ouf... Ici, on est sûrement
+en sécurité !»
 @@
 
 @M201 0x339C8 ptr=257
-[Son Gohan A]«Quoi !? Il est
-si formidable !?
-Alors...»[Pause][Dende B]«Il a aussi une
-Dragon Ball !»[Pause][Son Gohan A]«Super !! Dende,
-allons-y tout de
-suite !! Bulma,
+[Son Gohan A]«Quoi !? Il est si
+formidable !? Alors...»[Pause][Dende B]«Il a aussi une Dragon
+Ball !»[Pause][Son Gohan A]«Super !! Dende, allons-y
+tout de suite !! Bulma,
 attendez-nous ici !!»
 @@
 
@@ -1572,18 +1406,17 @@ tuerai pas !!»[Pause][Son Gohan A]«Zut !! Suis-moi !!»
 @@
 
 @M203 0x33A8D ptr=259
-[Son Gohan A]«Quoi... Une Dragon
-Ball ici !?»[Pause][Dende B]«Ces brigands l'ont
-volée dans un village
-voisin pour la
-cacher...»[Pause][Son Gohan A]«Allons-y avant qu'on
-nous voie !!»
+[Son Gohan A]«Quoi... Une Dragon Ball
+ici !?»[Pause][Dende B]«Ces brigands l'ont volée
+dans un village voisin pour
+la cacher...»[Pause][Son Gohan A]«Allons-y avant qu'on nous
+voie !!»
 @@
 
 @M204 0x33AF0 ptr=260
 [Vegeta A]«Bien... A votre tour !
-Donnez-moi le reste
-des Dragon Balls...!!»[Pause][Son Gohan A]«Tss... Salaud...!!»
+Donnez-moi le reste des
+Dragon Balls...!!»[Pause][Son Gohan A]«Tss... Salaud...!!»
 @@
 
 @M205 0x33B39 ptr=261
@@ -1591,157 +1424,142 @@ des Dragon Balls...!!»[Pause][Son Gohan A]«Tss... Salaud...!!»
 @@
 
 @M206 0x33B49 ptr=262
-[Vegeta A]«Tss... Vous m'avez
-fait espérer pour
-rien, imbéciles...!
-Peu importe...»[Pause][Vegeta A]«Pendant que je me
-repose, trouvez un
-moyen. Ne songez pas
-à me doubler...!»
+[Vegeta A]«Tss... Vous m'avez fait
+espérer pour rien,
+imbéciles...! Peu importe...»[Pause][Vegeta A]«Pendant que je me
+repose, trouvez un moyen.
+Ne songez pas à me
+doubler...!»
 @@
 
 @M207 0x33BA7 ptr=263
-[Son Gohan A]«Que dois-je
-faire... ?»[Pause][Son Gohan A]«Je vais demander
-à Saichoro...»
+[Son Gohan A]«Que dois-je faire... ?»[Pause][Son Gohan A]«Je vais demander à
+Saichoro...»
 @@
 
 @M208 0x33BE0 ptr=264
-[Freeza A]«Je ne pensais pas
-que cela irait
-jusqu'à un combat...»[Pause][Freeza A]«Fort bien ! Puisque
-vous insistez,
-je vais vous montrer
-la force du plus
+[Freeza A]«Je ne pensais pas que cela
+irait jusqu'à un combat...»[Pause][Freeza A]«Fort bien ! Puisque vous
+insistez, je vais vous
+montrer la force du plus
 grand de l'univers !»
 @@
 
 @M209 0x33C44 ptr=265
 [Freeza A]«Je ne comprends pas
-pourquoi vous voulez
-un combat perdu
-d'avance... Allez,
-renoncez et parlez !»[Pause][Combattant Namek A]«Kukuku... Inutile !
-Dende est déjà en
-train de l'apprendre
-aux Terriens !!»
+pourquoi vous voulez un
+combat perdu d'avance...
+Allez, renoncez et
+parlez !»[Pause][Combattant Namek A]«Kukuku... Inutile ! Dende
+est déjà en train de
+l'apprendre aux
+Terriens !!»
 @@
 
 @M210 0x33CA8 ptr=266
-[Freeza A]«Quoi !? Tu gagnes
-du temps !? La Force
-Ginyu ne répond
-plus !? Impossible...»
+[Freeza A]«Quoi !? Tu gagnes du
+temps !? La Force Ginyu
+ne répond plus !?
+Impossible...»
 @@
 
 @M211 0x33CE0 ptr=267
-[Freeza A]«Maudits !! C'est moi
-qui exaucerai le
-souhait !! Pas vous,
-sales bêtes !! Jamais
+[Freeza A]«Maudits !! C'est moi qui
+exaucerai le souhait !! Pas
+vous, sales bêtes !! Jamais
 je ne pardonnerai !!»
 @@
 
 @M212 0x33D26 ptr=268
-[Freeza A]«Tu es le Copy Man
-de la garde !?»[Pause][Freeza A]«... ... ...»[Pause][Freeza A]«Quoi !? On m'a volé
-les Dragon Balls !!!
-Bande d'inutiles !!»
+[Freeza A]«Tu es le Copy Man de la
+garde !?»[Pause][Freeza A]«... ... ...»[Pause][Freeza A]«Quoi !? On m'a volé les
+Dragon Balls !!! Bande
+d'inutiles !!»
 @@
 
 @M213 0x33D7E ptr=269
-[Son Gohan A]«Allez ! Dende !!
-Appelle Shenron !!»
+[Son Gohan A]«Allez ! Dende !! Appelle
+Shenron !!»
 @@
 
 @M214 0x33D9D ptr=270
-[Son Gohan A]«?? Au fait, et
-Piccolo, qui devait
-arriver par warp ?»[Pause][Dende B]«Hein ? On ne lui a
-pas dit où. Il est
-quelque part sur
-cette planète !»[Pause][Son Gohan A]«Qu'est-ce que... !?
-Ce ki est...!?»
+[Son Gohan A]«?? Au fait, et Piccolo, qui
+devait arriver par
+warp ?»[Pause][Dende B]«Hein ? On ne lui a pas dit
+où. Il est quelque part sur
+cette planète !»[Pause][Son Gohan A]«Qu'est-ce que... !? Ce ki
+est...!?»
 @@
 
 @M215 0x33DFA ptr=271
-[Son Gohan A]«C'est Freeza !!... Et
-il va vers la maison
-de Saichoro...»[Pause][Dende B]«Quoi !? Non !!»[Pause][Son Gohan A]«Allons-y ! Saichoro
-est en danger !!»
+[Son Gohan A]«C'est Freeza !!... Et il va
+vers la maison de
+Saichoro...»[Pause][Dende B]«Quoi !? Non !!»[Pause][Son Gohan A]«Allons-y ! Saichoro est en
+danger !!»
 @@
 
 @M216 0x33E5B ptr=272
-[Piccolo A]«Il me ressemble
-trait pour trait...»[Pause][Combattant Namek A]«...! C'est donc ce
-Piccolo dont les
-Terriens parlaient...!»[Pause][Combattant Namek A]«Incroyable... Sa
-puissance est hors
-norme... Seul, il
-aurait même pu
-battre Freeza...!»
+[Piccolo A]«Il me ressemble trait pour
+trait...»[Pause][Combattant Namek A]«...! C'est donc ce Piccolo
+dont les Terriens
+parlaient...!»[Pause][Combattant Namek A]«Incroyable... Sa puissance
+est hors norme... Seul, il
+aurait même pu battre
+Freeza...!»
 @@
 
 @M217 0x33ED4 ptr=273
-[Piccolo A]«Si j'avais fusionné
-avec Dieu, j'aurais
-battu même Freeza ?
-... Tss !»[Pause][Combattant Namek A]«Fusionne avec moi !!
-Ta puissance sera
-multipliée plusieurs
-fois...!!»
+[Piccolo A]«Si j'avais fusionné avec
+Dieu, j'aurais battu même
+Freeza ? ... Tss !»[Pause][Combattant Namek A]«Fusionne avec moi !! Ta
+puissance sera multipliée
+plusieurs fois...!!»
 @@
 
 @M218 0x33F23 ptr=274
-[Piccolo A]«... Soit. Mais si
-quoi que ce soit me
-déplaît, je te jette
-dehors !!»[Pause][Combattant Namek A]«Quel culot... Mais
-bats Freeza à tout
-prix !! Compris !?...»
+[Piccolo A]«... Soit. Mais si quoi que ce
+soit me déplaît, je te
+jette dehors !!»[Pause][Combattant Namek A]«Quel culot... Mais bats
+Freeza à tout prix !!
+Compris !?...»
 @@
 
 @M219 0x33F8B ptr=275
-[Combattant Namek C]«On voudrait aider,
-mais l'écart de force
-est trop grand... Même
-avec vous, on ne
-servirait à rien !!»
+[Combattant Namek C]«On voudrait aider, mais
+l'écart de force est trop
+grand... Même avec vous, on
+ne servirait à rien !!»
 @@
 
 @M220 0x33FD1 ptr=276
-[Piccolo A]«Dende... Pardon.
-Je vais écraser
-ce sale Freeza,
-je te le promets !!»
+[Piccolo A]«Dende... Pardon. Je vais
+écraser ce sale Freeza, je
+te le promets !!»
 @@
 
 @M221 0x34003 ptr=277
-[Piccolo A]«... ... ...»[Pause][Piccolo A]«... Je peux gagner !!»[Pause][Piccolo A]«Je vais battre
-Freeza !! A l'instant
-même, j'ai dépassé
-mes limites !!»
+[Piccolo A]«... ... ...»[Pause][Piccolo A]«... Je peux gagner !!»[Pause][Piccolo A]«Je vais battre Freeza !!
+A l'instant même, j'ai
+dépassé mes limites !!»
 @@
 
 @M222 0x34055 ptr=278
-[Piccolo A]«Non, Dende... Tu vas
-me laisser seul avec
-les Namekiens ?»[Pause][Dende B]«Eh... euh... oui...»
+[Piccolo A]«Non, Dende... Tu vas me
+laisser seul avec les
+Namekiens ?»[Pause][Dende B]«Eh... euh... oui...»
 @@
 
 @M223 0x34098 ptr=279
-[Bulma]«Quoi ? Vous êtes
-déjà fatigués ?
-Pfff !»[Pause][Bulma]«Bon, tant pis ! Je
-vous prépare un bon
-repas !!»
+[Bulma]«Quoi ? Vous êtes déjà
+fatigués ? Pfff !»[Pause][Bulma]«Bon, tant pis ! Je vous
+prépare un bon repas !!»
 @@
 
 @M224 0x340DC ptr=280
-[Dodoria]«Je vous tiens !
-Mouches qui gênent
-Freeza... Dodoria va
-vous écraser !!»
+[Dodoria]«Je vous tiens ! Mouches
+qui gênent Freeza...
+Dodoria va vous
+écraser !!»
 @@
 
 @M225 0x3410E ptr=281
@@ -1749,33 +1567,31 @@ vous écraser !!»
 @@
 
 @M226 0x34123 ptr=282
-[Son Gohan A]«Une Dragon Ball !!
-Les villageois l'ont
-cachée...! Heureusement
-que Freeza ne l'a
-pas trouvée !»
+[Son Gohan A]«Une Dragon Ball !! Les
+villageois l'ont cachée...!
+Heureusement que Freeza
+ne l'a pas trouvée !»
 @@
 
 @M227 0x34164 ptr=283
 [Son Goku A]«Bon ! Je monte par
-l'échelle et je
-m'entraîne à fond
-avec la gravité !»[Pause][Son Goku A]«Ce drôle de robot
-peut même me soigner
-si je suis crevé !»
+l'échelle et je m'entraîne à
+fond avec la gravité !»[Pause][Son Goku A]«Ce drôle de robot peut
+même me soigner si je suis
+crevé !»
 @@
 
 @M228 0x341C0 ptr=284
 [Son Goku A]«C'est dur de ne pas
-pouvoir utiliser les
-cartes d'aide pendant
-l'entraînement...
-Bon, j'y vais !!»
+pouvoir utiliser les cartes
+d'aide pendant
+l'entraînement... Bon, j'y
+vais !!»
 @@
 
 @M229 0x341F9 ptr=285
-[Son Goku A]«Zut !... Pas encore !?
-Ma blessure ne guérit
+[Son Goku A]«Zut !... Pas encore !? Ma
+blessure ne guérit
 pas !?»[Pause][Son Goku A][!!][!!][!!][!!][!!][!!][!!][!!][!!][Pause][Son Goku A]«C'est guéri !!»
 @@
 
@@ -1785,114 +1601,102 @@ pas !?»[Pause][Son Goku A][!!][!!][!!][!!][!!][!!][!!][!!][!!][Pause][Son Goku 
 @@
 
 @M231 0x34244 ptr=287
-[Vegeta A]«Contre eux, même
-moi, je pourrais
-perdre !! Vous, là !
-Rendez-moi immortel.»[Pause][Vegeta A]«Sinon, on ne pourra
-jamais les battre !!»
+[Vegeta A]«Contre eux, même moi, je
+pourrais perdre !! Vous,
+là ! Rendez-moi immortel.»[Pause][Vegeta A]«Sinon, on ne pourra jamais
+les battre !!»
 @@
 
 @M232 0x342A4 ptr=288,289,290,291
-[Son Goku A]«Bon, on devrait
-bientôt arriver sur
-Namek ! Je vais
-donner un dernier
+[Son Goku A]«Bon, on devrait bientôt
+arriver sur Namek ! Je
+vais donner un dernier
 coup de collier !!»[Pause][Son Goku A]«Tiens bon Gohan !!!»
 @@
 
 @M233 0x342EF ptr=292,293
 [Kaio A]«Non ! Avec cette
-endurance, tu ne peux
-pas t'entraîner !!»
+endurance, tu ne peux pas
+t'entraîner !!»
 @@
 
 @M234 0x34310 ptr=294
-[Son Gohan A]«Tiens... C'est donc
-Namek... Ca ressemble
-un peu à l'endroit où
-Piccolo m'a
+[Son Gohan A]«Tiens... C'est donc Namek...
+Ca ressemble un peu à
+l'endroit où Piccolo m'a
 entraîné...»
 @@
 
 @M235 0x34353 ptr=295
-[Kulilin A]«Ah... C'est là qu'on
-a d'abord affronté
-les Saiyans, non ?
-Ton instinct se
-rappelait ta patrie.»
+[Kulilin A]«Ah... C'est là qu'on a
+d'abord affronté les
+Saiyans, non ? Ton instinct
+se rappelait ta patrie.»
 @@
 
 @M236 0x34387 ptr=296
 [Bulma]«Allez ! Cessez de
-bavarder et cherchez
-vite les Dragon
-Balls !!»
+bavarder et cherchez vite
+les Dragon Balls !!»
 @@
 
 @M237 0x343BA ptr=297
-[Yamcha A]«Hein !? Un truc
-arrive !? ... C'est... ?
-J'ai déjà vu ça
+[Yamcha A]«Hein !? Un truc arrive !?
+... C'est... ? J'ai déjà vu ça
 quelque part...»
 @@
 
 @M238 0x343EE ptr=298
-[Bulma]«Pourquoi !? Pourquoi
-deux vaisseaux de
-Saiyans arrivent !?»
+[Bulma]«Pourquoi !? Pourquoi deux
+vaisseaux de Saiyans
+arrivent !?»
 @@
 
 @M239 0x3441B ptr=299
-[Ten Shin Han A]«Saleté... De toute
-façon, ce sont des
-ennemis pour nous !»
+[Ten Shin Han A]«Saleté... De toute façon,
+ce sont des ennemis pour
+nous !»
 @@
 
 @M240 0x3443D ptr=300
-[Son Gohan A]«Si un type comme
-Vegeta s'empare des
-Dragon Balls, c'est
-fini...!!»[Pause][Son Gohan A]«Il faut à tout prix
-réunir les Dragon
-Balls avant lui...!»
+[Son Gohan A]«Si un type comme Vegeta
+s'empare des Dragon Balls,
+c'est fini...!!»[Pause][Son Gohan A]«Il faut à tout prix réunir
+les Dragon Balls avant
+lui...!»
 @@
 
 @M241 0x34494 ptr=301
-[Uranai Baba]«Oh, cette carte,
-je ne peux pas
-l'accepter. Apporte
-une carte avec
-du crédit.»
+[Uranai Baba]«Oh, cette carte, je ne
+peux pas l'accepter.
+Apporte une carte avec du
+crédit.»
 @@
 
 @M242 0x344D9 ptr=302,303
-[Dende B]«Impossible ! Selon
-l'esprit de Namek,
-seuls ceux qui
+[Dende B]«Impossible ! Selon l'esprit
+de Namek, seuls ceux qui
 cherchent le courage
 peuvent entrer ici !»
 @@
 
 @M243 0x3451D ptr=304
 [Combattant Namek A]«Pardon, Terriens...
-Blessé, je ne peux
-pas vous suivre. Je
-pars devant chez
-Saichoro.»
+Blessé, je ne peux pas
+vous suivre. Je pars
+devant chez Saichoro.»
 @@
 
 @M244 0x34564 ptr=305
-[Combattant Namek A]«Pardon, Terriens,
-mais je ne peux pas
-m'éloigner plus
+[Combattant Namek A]«Pardon, Terriens, mais je
+ne peux pas m'éloigner plus
 de Saichoro.»
 @@
 
 @M245 0x345A0 ptr=306
-[Piccolo A]«Tu as survécu,
-Gohan ! Désormais,
-tu t'entraînes avec
-moi ! D'abord, je
+[Piccolo A]«Tu as survécu, Gohan !
+Désormais, tu t'entraînes
+avec moi ! D'abord, je
 teste ta force !»
 @@
 
@@ -1901,11 +1705,10 @@ teste ta force !»
 @@
 
 @M247 0x345FC ptr=308
-[Piccolo A]«Mais tu ne contrôles
-pas encore ton ki.
-D'ici l'arrivée des
-Saiyans, je vais
-t'entraîner à fond !»
+[Piccolo A]«Mais tu ne contrôles pas
+encore ton ki. D'ici
+l'arrivée des Saiyans, je
+vais t'entraîner à fond !»
 @@
 
 @M248 0x34649 ptr=309,310
@@ -1913,74 +1716,69 @@ t'entraîner à fond !»
 @@
 
 @M249 0x3465D ptr=311
-[Dende B]«Ce sont des gens de
-la Terre, et ils
-m'ont sauvé !»
+[Dende B]«Ce sont des gens de la
+Terre, et ils m'ont
+sauvé !»
 @@
 
 @M250 0x34684 ptr=312
-[Combattant Namek E]«De... la Terre ?
-Hmm, en effet, ils
-diffèrent de ces
-brigands...»[Pause][Combattant Namek E]«Je sais que vous
-êtes pressés, mais
-pourriez-vous me
-rendre un service ?»
+[Combattant Namek E]«De... la Terre ? Hmm, en
+effet, ils diffèrent de ces
+brigands...»[Pause][Combattant Namek E]«Je sais que vous êtes
+pressés, mais
+pourriez-vous me rendre
+un service ?»
 @@
 
 @M251 0x346D6 ptr=313
 [Combattant Namek E]«Ces types peuvent
-localiser notre
-position grâce à une
-étrange machine.»[Pause][Combattant Namek E]«Il me semble qu'on
-les nomme Scaouters.
-Avec, nous pourrions
-savoir quand ils
-arrivent.»
+localiser notre position
+grâce à une étrange
+machine.»[Pause][Combattant Namek E]«Il me semble qu'on les
+nomme Scaouters. Avec,
+nous pourrions savoir
+quand ils arrivent.»
 @@
 
 @M252 0x34737 ptr=314
 [Combattant Namek E]«Pourriez-vous nous
 rapporter un Scaouter
-vert et un rouge,
-si possible ? Est-ce
-que vous le ferez ?»
+vert et un rouge, si
+possible ? Est-ce que vous
+le ferez ?»
 @@
 
 @M253 0x3477F ptr=315
-[Son Gohan A]«Oui ! Attendez ici.
-Je vous les rapporte
-au plus vite.»
+[Son Gohan A]«Oui ! Attendez ici. Je vous
+les rapporte au plus vite.»
 @@
 
 @M254 0x347A7 ptr=316
-[Combattant Namek E]«Oh, vous êtes celui
-de tout à l'heure...
-Avez-vous apporté
-ce Scaouter ?»
+[Combattant Namek E]«Oh, vous êtes celui de
+tout à l'heure... Avez-vous
+apporté ce Scaouter ?»
 @@
 
 @M255 0x347D4 ptr=317
-[Son Gohan A]«Euh... pas encore.»[Pause][Combattant Namek E]«Je vois... Je compte
-donc sur vous.»
+[Son Gohan A]«Euh... pas encore.»[Pause][Combattant Namek E]«Je vois... Je compte donc
+sur vous.»
 @@
 
 @M256 0x34809 ptr=318
-[Son Gohan A]«Oui ! Les voici !»[Pause][Combattant Namek E]«Oh, merci ! Avec ça,
-nous pourrons nous
-protéger d'eux !!»
+[Son Gohan A]«Oui ! Les voici !»[Pause][Combattant Namek E]«Oh, merci ! Avec ça, nous
+pourrons nous protéger
+d'eux !!»
 @@
 
 @M257 0x34842 ptr=319
-[Combattant Namek E]«Je vais chercher
-les survivants.»
+[Combattant Namek E]«Je vais chercher les
+survivants.»
 @@
 
 @M258 0x34860 ptr=320
-[Combattant Namek E]«Merci de vous être
-donné cette peine...
-En échange, prenez
-ceci. Cela vous
+[Combattant Namek E]«Merci de vous être donné
+cette peine... En échange,
+prenez ceci. Cela vous
 sera sûrement utile.»
 @@
 
@@ -1989,23 +1787,21 @@ sera sûrement utile.»
 @@
 
 @M260 0x348AA ptr=322
-[Dodoria]«Hein !? Toi, de tout
-à l'heure... Ah, votre
+[Dodoria]«Hein !? Toi, de tout à
+l'heure... Ah, votre
 vaisseau ! Dommage !
 Crève ici !!»
 @@
 
 @M261 0x348E4 ptr=323
-[Son Gohan A]«Il... ne se passe
-rien... ? Mais
-pourquoi !?»
+[Son Gohan A]«Il... ne se passe rien... ?
+Mais pourquoi !?»
 @@
 
 @M262 0x34909 ptr=324
 [Ten Shin Han A]«Pourquoi Shenron
-n'apparaît pas ?
-Ce n'est pas comme
-sur Terre ?»
+n'apparaît pas ? Ce n'est
+pas comme sur Terre ?»
 @@
 
 @M263 0x34941 ptr=325
@@ -2014,31 +1810,27 @@ sur Terre ?»
 
 @M264 0x3494D ptr=326
 [Son Gohan A]«Vegeta n'est pas
-forcément en train
-de dormir, vous
-savez !»
+forcément en train de
+dormir, vous savez !»
 @@
 
 @M265 0x34974 ptr=327
 [Piccolo A]«Sale... Il veut nous
-torturer à petit
-feu...!?»[Pause][Piccolo A]«On ne sait ni quand
-ni d'où il viendra !
-Faites attention !!»
+torturer à petit feu...!?»[Pause][Piccolo A]«On ne sait ni quand ni d'où
+il viendra ! Faites
+attention !!»
 @@
 
 @M266 0x349BE ptr=328
-[Son Gohan A]«Dende, c'était ce
-bouton ? ... J'ai
-entendu un drôle de
+[Son Gohan A]«Dende, c'était ce bouton ?
+... J'ai entendu un drôle de
 bruit, pourtant... ?»
 @@
 
 @M267 0x349ED ptr=329
-[Dende B]«Mais... Pourquoi
-me demander ça...
-Je ne peux pas
-savoir...»
+[Dende B]«Mais... Pourquoi me
+demander ça... Je ne peux
+pas savoir...»
 @@
 
 @M268 0x34A12 ptr=330
@@ -2061,33 +1853,31 @@ Incroyable !»
 @@
 
 @M272 0x34A6A ptr=334
-[Saichoro]«Dende... Cargo...
-restez ici. Nail, tu
-vas avec eux pour
-les aider...»
+[Saichoro]«Dende... Cargo... restez
+ici. Nail, tu vas avec eux
+pour les aider...»
 @@
 
 @M273 0x34AA4 ptr=335
-[Bulma]«Tu es sûr... !? Je ne
-veux plus vivre une
-horreur pareille !!»
+[Bulma]«Tu es sûr... !? Je ne veux
+plus vivre une horreur
+pareille !!»
 @@
 
 @M274 0x34ACB ptr=336
-[Kulilin A]«Ben dis donc... Tu as
-quand même bien fui.»
+[Kulilin A]«Ben dis donc... Tu as quand
+même bien fui.»
 @@
 
 @M275 0x34AE1 ptr=337
-[Kulilin A]«Je vois ! C'était
-le Copy Man
-transformé !»
+[Kulilin A]«Je vois ! C'était le Copy
+Man transformé !»
 @@
 
 @M276 0x34B07 ptr=338
 [Son Gohan A]«Bah, tant pis ! On a
-maintenant les 7
-Dragon Balls !!»
+maintenant les 7 Dragon
+Balls !!»
 @@
 
 @M277 0x34B2C ptr=339
@@ -2096,69 +1886,65 @@ peur...»
 @@
 
 @M278 0x34B42 ptr=340
-[Raditz A]«Et vous, qu'est-ce
-qui vous amène ? Ne
-me dites pas que vous
-croyez gagner à deux,
-quel calcul idiot !!»
+[Raditz A]«Et vous, qu'est-ce qui
+vous amène ? Ne me dites
+pas que vous croyez
+gagner à deux, quel calcul
+idiot !!»
 @@
 
 @M279 0x34B8B ptr=341
-[Piccolo A]«Cesse de bavasser.
-Tu ferais mieux
-de t'arrêter là...»
+[Piccolo A]«Cesse de bavasser. Tu
+ferais mieux de t'arrêter
+là...»
 @@
 
 @M280 0x34BAC ptr=342
-[Raditz A]«Tu fanfaronnes...
-Venir ici avec si peu
-de puissance !
-Tu ne connais pas
-tes limites !!!»
+[Raditz A]«Tu fanfaronnes... Venir
+ici avec si peu de
+puissance ! Tu ne connais
+pas tes limites !!!»
 @@
 
 @M281 0x34BF3 ptr=343
-[Piccolo A]«Apparemment, c'était
-un faux... Saleté... !
-Même faux, il est
-si fort... Qu-qu'est-ce
-qui se passe... ?»
+[Piccolo A]«Apparemment, c'était un
+faux... Saleté... ! Même
+faux, il est si fort...
+Qu-qu'est-ce qui se
+passe... ?»
 @@
 
 @M282 0x34C3A ptr=344
-[Son Goku A]«Sapristi... !! Tiens
-bon, Gohan ! Papa
-arrive tout de suite
-à ton secours !!»
+[Son Goku A]«Sapristi... !! Tiens bon,
+Gohan ! Papa arrive tout
+de suite à ton secours !!»
 @@
 
 @M283 0x34C6B ptr=345
-[Oolong]«Bon, moi, je me
-sauve ! Je ne veux
-pas encore mourir. Ne
-m'en voulez pas !!»
+[Oolong]«Bon, moi, je me sauve ! Je
+ne veux pas encore
+mourir. Ne m'en voulez
+pas !!»
 @@
 
 @M284 0x34C99 ptr=346
-[Vegeta A]«Mais ne te crois pas
-trop malin... Le
-gamin ne peut plus
-devenir un grand
+[Vegeta A]«Mais ne te crois pas trop
+malin... Le gamin ne peut
+plus devenir un grand
 singe...!! Kukuku...»
 @@
 
 @M285 0x34CCB ptr=347
-[Piccolo A]«Imbécile ! Tu veux
-me combattre avec
-si peu d'endurance !»[Pause][Piccolo A]«Va te tremper dans
-la source au fond !!»
+[Piccolo A]«Imbécile ! Tu veux me
+combattre avec si peu
+d'endurance !»[Pause][Piccolo A]«Va te tremper dans la
+source au fond !!»
 @@
 
 @M286 0x34D0F ptr=348
 [Combattant Namek C]«Nous prions pour que
-votre souhait soit
-exaucé... Alors...
-à bientôt...!»
+votre souhait soit exaucé...
+Alors... à bientôt...!»
 @@
 
 @M287 0x34D41 ptr=349,350,351,352
@@ -2168,37 +1954,33 @@ C'était Freeza ?»
 @@
 
 @M288 0x34D65 ptr=353
-[Son Gohan A]«Oui... mais il est
-trop fort... Je me suis
-battu à fond et
-il s'est enfui... !!»
+[Son Gohan A]«Oui... mais il est trop
+fort... Je me suis battu à
+fond et il s'est enfui... !!»
 @@
 
 @M289 0x34D97 ptr=354
-[Son Gohan A]«Mais... il faut
-absolument gagner !!
-Pour venger ceux qui
-ont été tués !!»
+[Son Gohan A]«Mais... il faut absolument
+gagner !! Pour venger
+ceux qui ont été tués !!»
 @@
 
 @M290 0x34DCC ptr=355
-[Combattant Namek B]«C'est un petit
-coup de pouce.
-Prenez ça, ça vous
+[Combattant Namek B]«C'est un petit coup de
+pouce. Prenez ça, ça vous
 sera sûrement utile.»
 @@
 
 @M291 0x34DFA ptr=356
-[Combattant Namek C]«Battez Freeza !!
-Vengez ceux qui ont
-été tués !!
+[Combattant Namek C]«Battez Freeza !! Vengez
+ceux qui ont été tués !!
 Je vous en prie...!»
 @@
 
 @M292 0x34E28 ptr=357
-[Combattant Namek C]«Toi... c'est Piccolo,
-c'est bien ça ?...
-Fusionne avec [Carte] !»
+[Combattant Namek C]«Toi... c'est Piccolo, c'est
+bien ça ?... Fusionne avec
+[Carte] !»
 @@
 
 @M293 0x34E4D ptr=358
@@ -2206,69 +1988,61 @@ Fusionne avec [Carte] !»
 [Carte], ta puissance
 augmentera encore !»[Pause][Combattant Namek B]«Tu pourras battre
 Freeza !... Venge tous
-ceux qui ont été
-tués !!»
+ceux qui ont été tués !!»
 @@
 
 @M294 0x34EA5 ptr=359
-[Combattant Namek C]«Un petit coup de
-pouce. Prenez ça !
-Ca vous sera sûrement
-utile !»
+[Combattant Namek C]«Un petit coup de pouce.
+Prenez ça ! Ca vous sera
+sûrement utile !»
 @@
 
 @M295 0x34ED4 ptr=360
-[Piccolo A]«C'est par là...
-Je sens un ki
-gigantesque...!»[Pause][Son Gohan A]«Aaah !! Il est
-retourné à son
-vaisseau ! Papa est
-en danger ! Il faut
-le rattraper vite !»
+[Piccolo A]«C'est par là... Je sens un
+ki gigantesque...!»[Pause][Son Gohan A]«Aaah !! Il est retourné à
+son vaisseau ! Papa est en
+danger ! Il faut le
+rattraper vite !»
 @@
 
 @M296 0x34F2E ptr=361
-[Son Gohan A]«... Je sens un énorme
-ki par là ! ...!
-Là-bas, le vaisseau
-de papa !!»[Pause][Son Gohan A]«Oh non ! Papa est
-en danger ! Vite,
+[Son Gohan A]«... Je sens un énorme ki
+par là ! ...! Là-bas, le
+vaisseau de papa !!»[Pause][Son Gohan A]«Oh non ! Papa est en
+danger ! Vite,
 rattrapons-les !!»
 @@
 
 @M297 0x34F87 ptr=362
 [Son Gohan A]«Il suffit de dire la
-formule, a dit Bulma...
-euh, voyons...»[Pause][Son Gohan A]«Sors, Shenron !!
-Et exauce
-mon souhait !!»[Pause][Son Gohan A]«... ... ...???»
+formule, a dit Bulma... euh,
+voyons...»[Pause][Son Gohan A]«Sors, Shenron !! Et
+exauce mon souhait !!»[Pause][Son Gohan A]«... ... ...???»
 @@
 
 @M298 0x34FE6 ptr=363
-[Son Gohan A]«Attends... Sans [Carte],
-appeler Shenron ici,
-c'est risqué. Bon,
-Dende ! Quittons un
+[Son Gohan A]«Attends... Sans
+[Carte], appeler
+Shenron ici, c'est risqué.
+Bon, Dende ! Quittons un
 peu ces lieux !»
 @@
 
 @M299 0x35028 ptr=364
 [Son Gohan A]«Bulma ! Vous êtes
-vivante !»[Pause][Bulma]«Plutôt, comment on
-fait si le vaisseau
-est cassé !? On ne
-peut plus rentrer !!»[Pause][Son Gohan A]«Eh... bref, c'est
-trop dangereux ici !
-Fuyons !!»
+vivante !»[Pause][Bulma]«Plutôt, comment on fait
+si le vaisseau est cassé !?
+On ne peut plus
+rentrer !!»[Pause][Son Gohan A]«Eh... bref, c'est trop
+dangereux ici ! Fuyons !!»
 @@
 
 @M300 0x3508E ptr=365
-[Son Goku A]«Salut... les gars...!
-Merci d'avoir tenu...
-Gohan... ça va !?»[Pause][Son Gohan A]«P-papa...!»[Pause][Son Goku A]«Hé ! Vous ne
-pourrez jamais me
-battre ! ... Mais bon,
-ça ne servira à rien
+[Son Goku A]«Salut... les gars...! Merci
+d'avoir tenu... Gohan... ça
+va !?»[Pause][Son Gohan A]«P-papa...!»[Pause][Son Goku A]«Hé ! Vous ne pourrez
+jamais me battre ! ... Mais
+bon, ça ne servira à rien
 de vous le dire...»
 @@
 

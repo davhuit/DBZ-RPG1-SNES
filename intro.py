@@ -35,8 +35,11 @@ PLACE_TEXTE = (0x7130, 0x3D4)
 PLACE_POLICE = (0x5F39, 0x811)
 ZONE_LIBRE = 0x1D0000
 MARGE = 6          # colonnes vides a gauche (comme le JAP)
+CODE_EXCL = 0x4B   # tuile de l'intro pour "!" (ancien katakana, libre ; CC est protege depuis le 6/12)
 MAX_CAR = 20       # caracteres max par ligne => ~6 colonnes vides de chaque cote
-PROTEGEES = {0x00, 0x3F, 0x40, 0x41, 0x8B} | set(range(0x80, 0x8A)) | set(range(0xDA, 0x100))
+# 01, 34, 90-D9 ajoutes le 6/12 : GAME START / CONTINUE de l'ecran-titre (haut des lettres 90-9E et B1-B4,
+# bas des lettres A0-AE et C1-C4, fond 01, 34) ; ecrases par erreur avant, menu illisible.
+PROTEGEES = ({0x00, 0x01, 0x34, 0x3F, 0x40, 0x41, 0x8B} | set(range(0x80, 0x8A)) | set(range(0x90, 0x100)))
 
 # Table japonaise de l'intro (pour l'extraction seulement)
 KANA_H = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
@@ -168,6 +171,8 @@ def table_intro_fr(tbl):
     for txt, code in tbl.items():
         if code not in PROTEGEES and txt not in t and txt != ' ':
             t[txt] = code
+    if '!' not in t:
+        t['!'] = CODE_EXCL         # le ! des dialogues (CC) est dans la zone protegee de l'ecran-titre
     return t
 
 
@@ -259,7 +264,7 @@ def generer_police(jap, table, police):
         if code in PROTEGEES or txt == ' ':
             continue
         # le code CC (!) est une icone dans la police : son dessin est en tuile 0x151
-        src = 0x151 * 16 if code == 0xCC else code * 16
+        src = 0x151 * 16 if txt == '!' else code * 16
         p0, p1 = police[src:src + 8], police[src + 8:src + 16]
         encre = bytes(b | (~a & 0xFF) for a, b in zip(p0, p1))
         pol[code * 16:code * 16 + 16] = encre + encre

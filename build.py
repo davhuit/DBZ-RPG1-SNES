@@ -14,7 +14,8 @@ Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, t
 
 Etapes :
   1. verifie la ROM d'origine (1 048 576 octets, CRC32 ADE7B968) ;
-  2. lance check.py sur le script (arret s'il y a des erreurs, sauf --skip-check) ;
+  2. lance check.py sur le script (arret s'il y a des erreurs, sauf --skip-check) ; largeur des lignes en
+     pixels (VWF), en glyphes avec --sans-vwf ;
   3. encode les messages, recalcule les 366 pointeurs, met table + textes en $20:8000 (0x100000) ;
   4. change l'octet de banque de l'entree 2 (0x38F1E) de $06 a $20 ;
   5. etend la ROM a 2 Mo, met a jour la taille dans l'en-tete et recalcule le checksum ;
@@ -55,7 +56,7 @@ import bloc2
 import intro
 import titre
 import vwf
-from check import run_checks
+from check import largeurs_vwf, run_checks
 from extract_dialogues import END, N, PTR, parse_script, rebuild
 from lzss import compress, decompress
 from tbl import Table
@@ -156,7 +157,8 @@ def main():
         jtbl = Table(a.jap_table)
 
     if not a.skip_check:
-        err, info = run_checks(msgs, tbl, ref, a.width, a.lines, a.max_bytes, jtbl)
+        larg = None if a.sans_vwf else largeurs_vwf(a.font)        # controle en pixels si VWF
+        err, info = run_checks(msgs, tbl, ref, a.width, a.lines, a.max_bytes, jtbl, larg)
         for line in info:
             print(line)
         if err:

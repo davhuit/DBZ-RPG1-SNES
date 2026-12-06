@@ -62,7 +62,7 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - Traduction définitive du texte de l'intro (`script/intro_fr.txt`).
 - Images définitives de l'écran-titre ; texte « PUSH START!! » et copyright (composés avec la police
   de l'intro, sans dessin à refaire).
-- Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum), menus.
+- Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum).
   Le code `[Carte]` des messages affiche en fait un nom pris dans 4 listes (cartes, ennemis, attaques…) :
   à renommer en traitant ces listes.
 - Distribution sous forme de patch IPS/BPS.

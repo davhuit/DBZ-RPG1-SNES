@@ -2718,12 +2718,14 @@ puissance !
 @@
 
 @M488 0x3D76F ptr=566
-Concentre ton ki et attaque
+Concentre ton
+ki et attaque
 d'un coup !
 @@
 
 @M489 0x3D786 ptr=567
-Tu n'as pas encore de carte
+Tu n'as pas
+encore de carte
 d'aide
 @@
 

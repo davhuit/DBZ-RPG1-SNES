@@ -135,6 +135,12 @@ CADRES_MENUS = [
     (0x162D7, bytes.fromhex("03 C6 05"), bytes([0x03, 0xC4, 0x05])),            # curseur $37 : col. 3 -> 2
     (0x1617E, bytes.fromhex("08 06 C4 05"), bytes([0x09, 0x06, 0xC2, 0x05])),   # cadre $23 (Manuel / Auto, M54) : col. 1-9
     (0x1629B, bytes.fromhex("02 46 06"), bytes([0x02, 0x44, 0x06])),            # curseur $23 : col. 3 -> 2
+    (0x16182, bytes.fromhex("09 08 54 05"), bytes([0x15])),                     # cadre $24 (sous-menu « Menu » en combat, M55) : 9 -> 21 cases, col. 10-30
+    (0x16106, bytes.fromhex("0D 08 62 05"), bytes([0x0E])),                     # cadre $05 (vitesse des textes, M04, carte et combat) : 13 -> 14 cases, col. 17-30 (aligné sur le sous-menu)
+    # Écran des cartes, « Utiliser / Jeter » (M08, texte col. 17) : cadre $0E déplacé et élargi (col. 15-25 au lieu de
+    # 20-26, 11 cases), flèche (curseur $0E) col. 21 -> 16 ; le texte ne passe plus sur les portraits de l'équipe.
+    (0x1612A, bytes.fromhex("07 06 E8 02"), bytes([0x0B, 0x06, 0xDE, 0x02])),   # cadre $0E : col. 15-25
+    (0x1625C, bytes.fromhex("02 6A 03"), bytes([0x02, 0x60, 0x03])),            # curseur $0E : col. 21 -> 16
     # Confirmation « Confirmer ? Oui / Non » (M73, texte en col. 14) : cadre $45 élargi de 16 à 17 cases et décalé d'une
     # colonne à gauche (col. 13-29, aligné sur les cases au-dessus). La flèche (LDX #$0672 en $03:E90F, hors table des
     # curseurs) garde sa position d'origine, col. 25 : juste devant Oui / Non (col. 12 du texte).

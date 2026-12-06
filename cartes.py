@@ -19,7 +19,7 @@ Format dans la ROM JAP (vérifié le 6/12/2026) :
     (les autres listes de cette routine - ennemis, attaques, $02:B204 - règlent leur propre banque : non touchées).
   - écran des cartes (PATCHS_CADRES, vérifié en jeu le 6/12) : cadre de la liste élargi de 10 à 12 cases
     ($01:B782 + table des cadres 0x1611E) ; description effacée sur 17 colonnes au lieu de 16 ($01:8EF9) ;
-    cadre en haut à droite (n° $0D) élargi de 10 à 12 cases (0x16126), portrait de la carte (sprites, $01:8B6D),
+    cadre en haut à droite (n° $0D) élargi de 10 à 12 cases (0x16126), portrait de la carte (sprites, $01:8B6D et $01:A769),
     case « xxPt » ($01:8B48) et trou sous le portrait ($01:A72F) décalés de 2 colonnes à droite.
 
 ROM FR : table + noms recopiés en $22:8000 (0x110000), les 2 banques et les 2 adresses sont patchées, les noms
@@ -66,6 +66,7 @@ PATCHS_CADRES = [
     (0xA72F, bytes.fromhex("A0 28 01 84 10"), bytes([0xA0, 0x2C])),             # $01:A72F trou sous le portrait (ligne 4, col 20 -> 22)
     (0x8B48, bytes.fromhex("A0 28 02 84 10"), bytes([0xA0, 0x2C])),             # $01:8B48 case « xxPt » (ligne 8, col 20 -> 22)
     (0x8B6D, bytes.fromhex("A0 30 B0 8C 02 0D"), bytes([0xA0, 0x30, 0xC0])),     # $01:8B6D portrait (sprites) X $B0 -> $C0
+    (0xA769, bytes.fromhex("A0 30 B0 8C 02 0D"), bytes([0xA0, 0x30, 0xC0])),     # $01:A769 portrait replacé à l'ouverture de « Utiliser / Jeter » (même X)
 ]
 
 

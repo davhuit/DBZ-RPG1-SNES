@@ -34,8 +34,10 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   - menu d'entraînement (Yamcha).
 - **Police à largeur variable (VWF)** dans les boîtes de dialogue (carte et scènes) : chaque lettre prend
   sa largeur réelle au lieu d'une case fixe de 8 pixels. Code repris de l'outil d'un ami (`dbz_fr.py`), avec
-  deux corrections : une accroche décalée d'un octet (`$05:F855`) et la 1re ligne d'un message qui commence
-  par un nom de locuteur, qui disparaissait. Testée en jeu (dialogues, scènes, descriptions de cartes, messages
+  trois corrections : une accroche décalée d'un octet (`$05:F855`), la 1re ligne d'un message qui commence
+  par un nom de locuteur, qui disparaissait, et le tampon des lettres réduit à `$7E:1800-1EFF` (le jeu range des
+  données de combat en `$1700-17FF` : sur l'écran de duel, le cadre gauche était décalé et le niveau s'affichait
+  sur la bordure). Testée en jeu (dialogues, scènes, descriptions de cartes, messages
   de combat). Les menus restent en largeur fixe (VWF impossible sans limite de mots : essai abandonné).
 - **Mise en page en pixels** : `check.py` mesure les lignes en pixels (limite 160 sur 21 cases) au lieu de
   compter les caractères ; `script/dialogues_fr.txt` a été redécoupé pour remplir les cadres (227 lignes de moins).
@@ -52,12 +54,15 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   blocs déplacés en `$22:9000` (lecture patchée en `$00:9C75`), en largeur fixe. Cadres élargis : menu principal
   8 → 12 cases, sous-menu de « Menu » 10 → 21, menu en vol 8 → 11 ; sauvegarde : message « partie sauvegardée »
   12 → 18 cases (centré entre les portraits), choix du numéro 9 → 14 cases avec numéros centrés (flèche déplacée,
-  table des curseurs `$02:E232`). Pas de « ! » dans les menus (écrire `[!!]`).
+  table des curseurs `$02:E232`) ; confirmation « Confirmer ? Oui / Non » 16 → 17 cases. Combat : menu
+  (Défier / Cartes / Fuir / Menu) et « Manuel / Auto » élargis vers le bord gauche (8 pixels de marge),
+  boîte « Un ennemi apparaît !! » élargie d'une case à droite. Pas de « ! » dans les menus (écrire `[!!]`).
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
 **En cours / à faire**
-- Relecture du bloc 2 (`script/dialogues2_fr.txt`).
+- Relecture du bloc 2 (`script/dialogues2_fr.txt`). En combat, la description de carte « Concentre ton ki
+  et attaque d'un coup ! » déborde de sa boîte (le mot « attaque » réapparaît au bord gauche de l'écran).
 - Agrandir les cadres trop petits du bloc 2, puis mettre à jour `CADRES2` (`bloc2.py`) et relancer la mise en page.
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.

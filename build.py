@@ -126,6 +126,23 @@ CADRES_MENUS = [
     # Positions des curseurs des menus : table $02:E232 (0x16232), 3 octets par menu (même numéro que le cadre) :
     # nombre d'options, position u16 de la flèche dans la tilemap (2*(ligne*32+colonne)), 1 option toutes les 2 lignes.
     (0x162F2, bytes.fromhex("03 E8 05"), bytes([0x03, 0xEC, 0x05])),   # menu $40 (M69) : flèche col. 20 -> 22 (01/02/03 centrés)
+    # Menu de combat (Combattre / Cartes / S'enfuir / Menu, M53 ; variantes à 3 options M66, M78) : cadres $22 et $37
+    # élargis d'une colonne vers la gauche (col. 1-9 : 8 pixels du bord pour l'overscan, bord droit contre les cartes
+    # comme le japonais), flèches et textes (col=3) décalés d'une colonne : 6 cases de texte au lieu de 5.
+    (0x1617A, bytes.fromhex("08 0A C4 04"), bytes([0x09, 0x0A, 0xC2, 0x04])),   # cadre $22 (4 options), col. 1-9 (bord droit inchangé, touche les cartes)
+    (0x161CE, bytes.fromhex("08 08 44 05"), bytes([0x09, 0x08, 0x42, 0x05])),   # cadre $37 (3 options), col. 1-9 (bord droit inchangé)
+    (0x16298, bytes.fromhex("04 46 05"), bytes([0x04, 0x44, 0x05])),            # curseur $22 : col. 3 -> 2
+    (0x162D7, bytes.fromhex("03 C6 05"), bytes([0x03, 0xC4, 0x05])),            # curseur $37 : col. 3 -> 2
+    (0x1617E, bytes.fromhex("08 06 C4 05"), bytes([0x09, 0x06, 0xC2, 0x05])),   # cadre $23 (Manuel / Auto, M54) : col. 1-9
+    (0x1629B, bytes.fromhex("02 46 06"), bytes([0x02, 0x44, 0x06])),            # curseur $23 : col. 3 -> 2
+    # Confirmation « Confirmer ? Oui / Non » (M73, texte en col. 14) : cadre $45 élargi de 16 à 17 cases et décalé d'une
+    # colonne à gauche (col. 13-29, aligné sur les cases au-dessus). La flèche (LDX #$0672 en $03:E90F, hors table des
+    # curseurs) garde sa position d'origine, col. 25 : juste devant Oui / Non (col. 12 du texte).
+    (0x16206, bytes.fromhex("10 06 DC 05"), bytes([0x11, 0x06, 0xDA, 0x05])),   # cadre $45 : 17 cases, col. 13-29
+    # Boîte « Un ennemi apparaît !! » au début du combat : cadre $20 (col. 6-25) élargi d'une colonne à droite (21 cases,
+    # col. 6-26) pour que la flèche ne touche plus la bordure. Texte des combats inchangé (col. 8, comme le japonais).
+    # Les cadres $1D, $1E, $39, $48 (même taille) servent aux dialogues avec portraits et au duel : NON modifiés.
+    (0x16172, bytes.fromhex("14 08 8C 05"), bytes([0x15])),                    # cadre $20 : col. 6-26
 ]
 FONT_OFFSET = 0x40000        # bloc LZSS de la police (1bpp, 768 tuiles 8x8)
 FONT_DEFAULT = "font_decompresse_fr_v2.bin"
@@ -465,7 +482,7 @@ def main():
           + " ; cadre des dialogues élargi.")
     print("Curseur de la boutique d'Uranai Baba (Achat/Vente) décalé d'une colonne à gauche (LDX #$062E en $01:D607).")
     print(f"Curseur du menu d'entraînement (Yamcha) : LDX #${CURSOR_ENTR_NEW[1] | (CURSOR_ENTR_NEW[2] << 8):04X} en $01:D54C.")
-    print("Cadres des menus de la carte : menu principal 12 cases, sous-menu de « Menu » 21 cases, menu en vol 11 cases, sauvegarde : message 18 cases, choix du numéro 14 cases.")
+    print("Cadres des menus de la carte : menu principal 12 cases, sous-menu de « Menu » 21 cases, menu en vol 11 cases, sauvegarde : message 18 cases, choix du numéro 14 cases ; menu de combat élargi vers le bord gauche, confirmation (M73) 17 cases, messages de combat 22 cases.")
     print(bloc2_msg)
     print(font_msg)
     print(intro_msg)

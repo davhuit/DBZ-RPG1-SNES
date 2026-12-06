@@ -112,14 +112,14 @@ ne sert à
 rien ici[!!]
 @@
 
-@M53 ligne=21 col=4
-Combattre
+@M53 ligne=21 col=3
+Défier
 Cartes
-S'enfuir
+Fuir
 Menu
 @@
 
-@M54 ligne=25 col=4
+@M54 ligne=25 col=3
 Manuel
 Auto
 @@
@@ -136,8 +136,8 @@ ne sert à
 rien ici[!!]
 @@
 
-@M66 ligne=23 col=4
-Combattre
+@M66 ligne=23 col=3
+Défier
 Cartes
 Menu
 @@
@@ -155,8 +155,8 @@ un fichier.
     03
 @@
 
-@M73 ligne=25 col=15
-D'accord ?  Oui
+@M73 ligne=25 col=14
+Confirmer ? Oui
             Non
 @@
 
@@ -184,9 +184,9 @@ Arrêter ?   Oui
             Non
 @@
 
-@M78 ligne=23 col=4
-Combattre
-S'enfuir
+@M78 ligne=23 col=3
+Défier
+Fuir
 Menu
 @@
 

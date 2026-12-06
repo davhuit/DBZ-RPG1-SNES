@@ -10,7 +10,8 @@ Repris de dbz_fr.py (outil d'un ami) : mini-assembleur 65816 + routine VWF, avec
   - l'intro n'est pas concernee (elle a sa propre police, voir intro.py).
 
 Principe (resume) : le texte est sur BG3 (2bpp), 1 caractere = 1 tuile. La VWF dessine les lettres au pixel
-pres dans 128 tuiles reservees (copie en WRAM $7E:1700-$7E:1EFF) et les envoie en VRAM par la file DMA du jeu
+pres dans 128 tuiles reservees, dont seules les 112 dernieres servent (copie en WRAM $7E:1800-$7E:1EFF ; $1700-$17FF
+est utilise par le jeu en combat) et les envoie en VRAM par la file DMA du jeu
 ($0800). Carte et menus : tilemap BG3 deplacee de $2C00 en $6C00 (mot), tuiles VWF $180-$1FF.
 Scenes en mode 7 : tuiles VWF $200-$27F. Ailleurs : VWF desactivee (largeur fixe d'origine).
 Code ajoute en banque $38 (PC 0x1C0000). RAM : $7E:1700-$7E:1F2D ($1F2A/$1F2C ajoutes par vwf.py : derniere ligne / position vues).
@@ -27,6 +28,10 @@ CADRES = set(range(0x32, 0x37)) | set(range(0x3B, 0x3E))   # morceaux de cadre :
 ESPACE = 0x01
 LARGEUR_ESPACE = 4
 TUILE_CC = 0x151         # le "!" (code CC) est dessine en tuile 0x151 de la police
+# CORRECTION (6/12) : le jeu range des donnees de combat en $7E:1700-$17FF (debut du tampon des tuiles VWF) ; les messages
+# de combat les ecrasaient (ecran de duel : cadre gauche decale d'une ligne, niveau affiche sur la bordure). La VWF
+# n'utilise donc plus que les tuiles 16 a 127 (tampon $7E:1800-$1EFF, tuiles VRAM $190-$1FF / $210-$27F).
+TUILE_MIN = 0x10
 
 
 def lorom(adresse):
@@ -400,8 +405,9 @@ def vwf(a, vwf_font, largeurs):
     a.label("Cfg_Reset")
     a.LDA(IMM16(0xC35A))
     a.STA(LONG(0x7E1F00))
-    a.LDA(IMM16(0x0000))
+    a.LDA(IMM16(TUILE_MIN))
     a.STA(LONG(0x7E1F08))
+    a.LDA(IMM16(0x0000))
     a.STA(LONG(0x7E1F14))
     a.STA(LONG(0x7E1F0A))  # entrée DMA en attente : aucune
     a.LDA(IMM16(0xFFFF))
@@ -663,7 +669,7 @@ def vwf(a, vwf_font, largeurs):
     a.CMP(IMM16(0x0065))  # plus assez de place -> on recommence à 0
     a.BCC("Line_Slot")
     a.label("Line_First")
-    a.LDA(IMM16(0x0000))
+    a.LDA(IMM16(TUILE_MIN))
     a.label("Line_Slot")
     a.STA(ABS(0x1F06))
     a.STA(ABS(0x1F08))

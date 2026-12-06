@@ -39,12 +39,16 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   de combat). Les menus restent en largeur fixe (VWF impossible sans limite de mots : essai abandonné).
 - **Mise en page en pixels** : `check.py` mesure les lignes en pixels (limite 160 sur 21 cases) au lieu de
   compter les caractères ; `script/dialogues_fr.txt` a été redécoupé pour remplir les cadres (227 lignes de moins).
+- **Bloc 2 en français** (`script/dialogues2_fr.txt`, traduction automatique de test) : contrôlé et mis en page en
+  pixels selon le cadre de chaque message (cartes 17 cases, combat 18, carte du monde 25 ; 3 lignes par page, les
+  pages trop hautes sont coupées avec [Pause]). Dans le bloc 2, un code locuteur est suivi d'un paramètre (« 0 »).
+  Caractère « + » ajouté à la police (code 4C).
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
 **En cours / à faire**
-- Traduction du bloc 2 (`script/dialogues2_fr.txt`), en mesurant la largeur de chaque type de boîte.
-- Bloc 2 : en combat, le code locuteur avale le caractère qui le suit (le « du début disparaît, même sans VWF).
+- Relecture du bloc 2 (`script/dialogues2_fr.txt`).
+- Agrandir les cadres trop petits du bloc 2, puis mettre à jour `CADRES2` (`bloc2.py`) et relancer la mise en page.
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.
 - Traduction définitive du texte de l'intro (`script/intro_fr.txt`).
@@ -66,7 +70,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `build.bat` | Lance le build en double-clic (script FR s'il existe, sinon JAP). |
 | `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro et l'écran-titre, ajoute la VWF, recalcule le checksum et relit le résultat. |
 | `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes en pixels (VWF ; `--sans-vwf` = en caractères), lignes par page, place disponible. |
-| `mise_en_page.py` | Redécoupe les lignes d'un script pour remplir les cadres en pixels (VWF), sans toucher aux [Pause], aux locuteurs ni aux menus à choix. `--essai` montre les changements sans rien écrire. |
+| `mise_en_page.py` | Redécoupe les lignes d'un script pour remplir les cadres en pixels (VWF), sans toucher aux [Pause], aux locuteurs ni aux menus à choix. `--essai` montre les changements sans rien écrire ; `--bloc2` pour le bloc 2 (cadre de chaque message). |
 | `intro.py` | Intro : extraction du texte japonais, contrôle du texte FR, police de l'intro, recompression et insertion (appelé par `build.py`). |
 | `titre.py` | Écran-titre : export des graphismes en BMP, conversion BMP → tuiles, recompression, insertion, passage à 12 boules (appelé par `build.py`). |
 | `vwf.py` | Police à largeur variable des boîtes de dialogue : code 65816 ajouté en banque `$38`, police et largeurs (appelé par `build.py` ; `--sans-vwf` pour s'en passer). `py vwf.py largeurs` affiche la largeur de chaque caractère. |
@@ -109,6 +113,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `dialogues2_jap.txt` | Messages du bloc 2 extraits de la ROM japonaise (référence). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
 | `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
+| `dialogues2_fr.txt` | Messages du bloc 2 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
 | `dialogues_fr.txt` | Dialogues du bloc 1 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage (indiqué en tête du fichier). Pas la traduction définitive.** |
 
 ### Police et données binaires

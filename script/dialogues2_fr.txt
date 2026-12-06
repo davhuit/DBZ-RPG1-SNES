@@ -1,0 +1,2729 @@
+# TRADUCTION AUTOMATIQUE (Claude), UNIQUEMENT POUR TESTER L'AFFICHAGE.
+# Bloc 2 : combat, objets, PNJ de la carte, menus, narration. Les lignes @M... et @@ sont structurelles : ne pas les modifier.
+# Chaque retour a la ligne du texte = un octet FF. [$XX] = octet brut.
+
+@M000 0x393AE ptr=000,568,569,570,571,572,573,574,575
+Rend tous les [H][P]
+d'un allié !
+@@
+
+@M001 0x393CC ptr=001
+Rend beaucoup de [H][P]
+à un allié !
+@@
+
+@M002 0x393E8 ptr=002
+Rend un peu de [H][P] à
+un allié !
+@@
+
+@M003 0x39404 ptr=003
+Rend tous les [K][I] d'un
+allié !
+@@
+
+@M004 0x39422 ptr=004
+Rend un peu de [K][I] à
+un allié !
+@@
+
+@M005 0x3943E ptr=005
+Augmente un peu les
+[B][P] d'un allié !
+@@
+
+@M006 0x39459 ptr=006
+Augmente nettement
+les [B][P] d'un allié !
+@@
+
+@M007 0x39474 ptr=007
+Bloque totalement
+l'attaque d'un ennemi
+pendant 1 tour !
+@@
+
+@M008 0x3949D ptr=008
+Rend tous les [H][P] et
+[K][I] d'un allié !
+@@
+
+@M009 0x394C8 ptr=009
+Permet à un allié
+d'attaquer tous les
+ennemis en 1 tour !
+@@
+
+@M010 0x394F0 ptr=010
+Une carte de combat
+passe à [Z] étoiles !
+@@
+
+@M011 0x39512 ptr=011
+Une carte de combat
+passe à [Z] kanji !
+@@
+
+@M012 0x3953C ptr=012
+L'école d'une carte
+de combat passe en
+attaque spéciale !
+@@
+
+@M013 0x3956C ptr=013
+Remplace toutes les
+cartes de combat
+par de nouvelles !
+@@
+
+@M014 0x39592 ptr=014
+Rend tous les [H][P] et
+[K][I] de l'équipe !
+@@
+
+@M015 0x395BB ptr=015
+Exauce 3 voeux !
+@@
+
+@M016 0x395D7 ptr=016
+Repère les ennemis
+en premier et évalue
+leurs capacités !
+@@
+
+@M017 0x39604 ptr=017
+Repère les ennemis
+en premier et évalue
+forces et cartes !
+@@
+
+@M018 0x39636 ptr=018
+Yajirobe attaque un
+ennemi !
+@@
+
+@M019 0x39656 ptr=019
+Vegeta combat à vos
+côtés !
+@@
+
+@M020 0x39674 ptr=020
+Gohan peut devenir
+un Oozaru !
+@@
+
+@M021 0x39691 ptr=021
+Moins de rencontres
+avec les ennemis !
+@@
+
+@M022 0x396A3 ptr=022
+Warp vers un lieu de
+soin, le départ ou[Pause]l'entrée d'une
+grotte
+@@
+
+@M023 0x396CF ptr=023
+Aide à trouver les
+Dragon Balls !
+@@
+
+@M024 0x396EA ptr=024
+Cette grenouille
+prend la place d'un
+allié !
+@@
+
+@M025 0x39708 ptr=025
+Inverse l'attaque et
+la défense de toutes
+les cartes !
+@@
+
+@M026 0x3972E ptr=026
+Gohan va libérer une
+force inconnue pour
+vous aider !
+@@
+
+@M027 0x3974D ptr=027,028
+Une carte passe à
+l'école Ki avec [Z]
+étoiles et kanji !
+@@
+
+@M028 0x3977D ptr=029
+Affaiblit les cartes
+d'un ennemi !
+@@
+
+@M029 0x3979E ptr=030
+Un Saïbaman combat
+à vos côtés !
+@@
+
+@M030 0x397BE ptr=031
+Le potentiel immense
+de Gohan explose !
+@@
+
+@M031 0x397E8 ptr=032
+Qui voudrait manger
+un truc pareil ?
+@@
+
+@M032 0x39806 ptr=040
+Dende a alors soigné
+un des guerriers
+[Z].[FD]
+@@
+
+@M033 0x39825 ptr=033,034,035,036,037,038,039
+Avec les 7, un voeu
+sera exaucé !
+@@
+
+@M034 0x39842 ptr=041
+Dende est
+effrayé[!!][FD]
+@@
+
+@M035 0x39851 ptr=042
+[Carte] attaque
+[Ennemi] ![FD]
+@@
+
+@M036 0x39861 ptr=043
+[Ennemi] subit [Valeur]
+dégâts ![FD]
+@@
+
+@M037 0x39874 ptr=044
+[Ennemi] est
+vaincu ![FD]
+@@
+
+@M038 0x3988A ptr=045
+[Ennemi] ne subit
+aucun dégât ![FD]
+@@
+
+@M039 0x398A0 ptr=046
+[Ennemi] esquive
+l'attaque ![FD]
+@@
+
+@M040 0x398B6 ptr=047
+[Carte] attaque
+encore [Ennemi] ![FD]
+@@
+
+@M041 0x398CA ptr=048
+Onde de choc de
+[Carte] ![FD]
+@@
+
+@M042 0x398D7 ptr=049
+[Ennemi] annule
+l'attaque d'un cri ![FD]
+@@
+
+@M043 0x398F2 ptr=050
+Onde d'énergie de
+[Carte] ![FD]
+@@
+
+@M044 0x398FF ptr=051
+Rafale d'énergie de
+[Carte] ![FD]
+@@
+
+@M045 0x39915 ptr=052
+Taiyoken de
+[Carte] ![FD]
+@@
+
+@M046 0x39922 ptr=053
+[Ennemi] est
+aveuglé ![FD]
+@@
+
+@M047 0x39938 ptr=054
+Aucun effet sur
+[Ennemi] ![FD]
+@@
+
+@M048 0x3994F ptr=055
+Kamehameha de
+[Carte] ![FD]
+@@
+
+@M049 0x3995B ptr=056
+Kaioken x[Valeur] de
+[Carte] ![FD]
+@@
+
+@M050 0x3996F ptr=057
+Kamehameha Kaioken
+x[Valeur] de
+[Carte] ![FD]
+@@
+
+@M051 0x39989 ptr=058
+Genki-Dama de
+[Carte] ![FD]
+@@
+
+@M052 0x39996 ptr=059
+Forte onde d'énergie
+de [Carte] ![FD]
+@@
+
+@M053 0x399AC ptr=060
+Masenko de
+[Carte] ![FD]
+@@
+
+@M054 0x399B9 ptr=061
+Makoho de
+[Carte] ![FD]
+@@
+
+@M055 0x399C5 ptr=062
+Makoho en rafale de
+[Carte] ![FD]
+@@
+
+@M056 0x399D5 ptr=063
+Makoho explosif de
+[Carte] ![FD]
+@@
+
+@M057 0x399E5 ptr=064
+Makankosappo de
+[Carte] ![FD]
+@@
+
+@M058 0x399F5 ptr=065
+Onde diffuse de
+[Carte] ![FD]
+@@
+
+@M059 0x39A0B ptr=066
+Kienzan de
+[Carte] ![FD]
+@@
+
+@M060 0x39A17 ptr=067
+Kienzan en rafale de
+[Carte] ![FD]
+@@
+
+@M061 0x39A2D ptr=068
+Kikoho de
+[Carte] ![FD]
+@@
+
+@M062 0x39A39 ptr=069
+Shishinken de
+[Carte] ![FD]
+@@
+
+@M063 0x39A46 ptr=070
+Shishinken Kikoho de
+[Carte] ![FD]
+@@
+
+@M064 0x39A5C ptr=071
+Soukidan de
+[Carte] ![FD]
+@@
+
+@M065 0x39A68 ptr=072
+Soukidan géant de
+[Carte] ![FD]
+@@
+
+@M066 0x39A78 ptr=073
+Dodonpa de
+[Carte] ![FD]
+@@
+
+@M067 0x39A83 ptr=074
+Pouvoirs psychiques
+de [Carte] ![FD]
+@@
+
+@M068 0x39A99 ptr=075
+[Ennemi] ne peut
+plus attaquer ![FD]
+@@
+
+@M069 0x39AAF ptr=076
+Attaque psychique de
+[Carte] ![FD]
+@@
+
+@M070 0x39AC5 ptr=077
+Onde explosive de
+[Carte] ![FD]
+@@
+
+@M071 0x39AD2 ptr=078
+Galick Ho de
+[Carte] ![FD]
+@@
+
+@M072 0x39AE1 ptr=079
+Power Ball de
+[Carte] ![FD]
+@@
+
+@M073 0x39AEF ptr=080
+Incroyable !
+[Carte] devient un
+Oozaru ![FD]
+@@
+
+@M074 0x39B13 ptr=081
+Jet d'acide de
+[Carte] ![FD]
+@@
+
+@M075 0x39B20 ptr=082
+Attaque désespérée
+de [Carte] ![FD]
+@@
+
+@M076 0x39B36 ptr=083
+[Carte]
+s'autodétruit ![FD]
+@@
+
+@M077 0x39B42 ptr=084
+Boule d'énergie de
+[Carte] ![FD]
+@@
+
+@M078 0x39B58 ptr=085
+Boules d'énergie en
+rafale de
+[Carte] ![FD]
+@@
+
+@M079 0x39B6E ptr=086
+Double attaque de
+[Carte] ![FD]
+@@
+
+@M080 0x39B84 ptr=087
+Canon d'énergie de
+[Carte] ![FD]
+@@
+
+@M081 0x39B9A ptr=088
+Arrêt du temps de
+[Carte] ![FD]
+@@
+
+@M082 0x39BB0 ptr=089
+Paralysie de
+[Carte] ![FD]
+@@
+
+@M083 0x39BC6 ptr=090
+[Ennemi] ne peut
+plus bouger ![FD]
+@@
+
+@M084 0x39BDC ptr=091
+Psychokinésie de
+[Carte] ![FD]
+@@
+
+@M085 0x39BF2 ptr=092
+Triple attaque de
+[Carte] ![FD]
+@@
+
+@M086 0x39C08 ptr=093
+Eraser Gun de
+[Carte] ![FD]
+@@
+
+@M087 0x39C17 ptr=094
+Ultra Fighting Attack
+de [Carte] ![FD]
+@@
+
+@M088 0x39C32 ptr=095
+Mach Attack de
+[Carte] ![FD]
+@@
+
+@M089 0x39C42 ptr=096
+Burta et Jeece :
+Purple Comet
+Crash ![FD]
+@@
+
+@M090 0x39C5E ptr=097
+Crusher Ball de
+[Carte] ![FD]
+@@
+
+@M091 0x39C6E ptr=098
+Power Up de
+[Carte] ![FD]
+@@
+
+@M092 0x39C7B ptr=099
+Body Change de
+[Carte] ![FD]
+@@
+
+@M093 0x39C8A ptr=100
+[Carte] et
+[Ennemi] changent
+de corps ![FD]
+@@
+
+@M094 0x39CA3 ptr=101
+[inconnu F9] poursuit
+toujours ![FD]
+@@
+
+@M095 0x39CB9 ptr=102
+Forte boule d'énergie
+de [Carte] ![FD]
+@@
+
+@M096 0x39CCF ptr=103
+Transformation de
+[Carte] ![FD]
+@@
+
+@M097 0x39CDB ptr=104
+Freeza achève sa
+transformation
+finale ![FD]
+@@
+
+@M098 0x39CF9 ptr=105
+[Ennemi] renvoie
+l'attaque ![FD]
+@@
+
+@M099 0x39D15 ptr=106
+[Ennemi] reprend sa
+forme d'origine ![FD]
+@@
+
+@M100 0x39D2F ptr=107
+Freeza Cutter !![FD]
+@@
+
+@M101 0x39D3D ptr=108
+Gohan charge en
+pleurant et criant ![FD]
+@@
+
+@M102 0x39D5E ptr=109
+Attaque à corps
+perdu de Goku !![FD]
+@@
+
+@M103 0x39D71 ptr=110
+Goku ceinture Raditz
+par derrière !!
+Raditz est bloqué !![FD]
+@@
+
+@M104 0x39D9F ptr=111
+« Lâche-moi !! Tu ne
+t'en tireras pas... »[FD]
+@@
+
+@M105 0x39DBF ptr=112
+« Hé hé... Je vais
+mourir avec toi... ! »[FD]
+@@
+
+@M106 0x39DE2 ptr=113
+Raditz est agrippé
+par Goku et ne peut
+plus bouger !![FD]
+@@
+
+@M107 0x39E06 ptr=114
+Goku subit aussi [Valeur]
+dégâts ![FD]
+@@
+
+@M108 0x39E1A ptr=115
+Goku est à bout de
+forces !![FD]
+@@
+
+@M109 0x39E2A ptr=116
+Raditz et Goku
+tombent ensemble !![FD]
+@@
+
+@M110 0x39E49 ptr=117
+« Gh... !!! Mau...
+maudit... !!! »[FD]
+@@
+
+@M111 0x39E64 ptr=118
+« ...Hé hé... !! »[FD]
+@@
+
+@M112 0x39E72 ptr=119
+[Carte] se change
+en [Ennemi] !![FD]
+@@
+
+@M113 0x39E8B ptr=120
+Boule de lumière de
+[Carte] ![FD]
+@@
+
+@M114 0x39E98 ptr=121
+Protection de
+[Carte] ![FD]
+@@
+
+@M115 0x39EA5 ptr=122
+La défense de
+[Carte]
+augmente ![FD]
+@@
+
+@M116 0x39EBB ptr=123
+Mach Separate Cross
+de [Carte] ![FD]
+@@
+
+@M117 0x39ED1 ptr=124
+Le Vacuum de
+[Carte] ![FD]
+@@
+
+@M118 0x39EDE ptr=125
+[Ennemi] perd [Valeur]
+[K][I] ![FD]
+@@
+
+@M119 0x39EF6 ptr=126
+[Carte] absorbe
+[Valeur] [H][P] de
+[Ennemi] ![FD]
+@@
+
+@M120 0x39F0B ptr=127
+[Carte] ne peut
+pas attaquer ![FD]
+@@
+
+@M121 0x39F21 ptr=128
+Rayon psychique de
+[Carte] ![FD]
+@@
+
+@M122 0x39F2E ptr=129
+Contre-attaque de
+[Carte] ![FD]
+@@
+
+@M123 0x39F3B ptr=130
+!!!!!!!!
+@@
+
+@M124 0x39F45 ptr=131
+Un ennemi apparaît !!
+@@
+
+@M125 0x39F52 ptr=132
+Mais l'ennemi est
+distrait ! Vous
+pouvez encore fuir[!!]
+@@
+
+@M126 0x39F72 ptr=133
+Le Scaouter affiche
+la force de l'ennemi ![FD]
+@@
+
+@M127 0x39F90 ptr=134
+Le Scaouter ne peut
+pas mesurer ![FD]
+@@
+
+@M128 0x39FA3 ptr=135
+[Carte] enchaîne
+et attaque
+[Ennemi] ![FD]
+@@
+
+@M129 0x39FB8 ptr=136,273
+[Carte] prend la
+fuite ![FD]
+@@
+
+@M130 0x39FC5 ptr=137
+[Carte] a vaincu
+l'ennemi !!
+@@
+
+@M131 0x39FDE ptr=138
+L'équipe de [Carte]
+a vaincu l'ennemi !!
+@@
+
+@M132 0x39FF9 ptr=139
+[Valeur] [E][X][P] gagnés !
+@@
+
+@M133 0x3A00E ptr=140,141,142
+Vous obtenez la carte
+d'aide [Carte] !
+@@
+
+@M134 0x3A023 ptr=143
+[Carte] passe au
+[L][V][Valeur] !
+@@
+
+@M135 0x3A036 ptr=144
+« Je le retiens !
+Piccolo, je compte sur
+toi !! »[FD]
+@@
+
+@M136 0x3A05A ptr=145
+[Ennemi] est
+battu !!
+@@
+
+@M137 0x3A066 ptr=146
+[Raditz A]0« Tiens... des amis ?[Pause][Raditz A]0Comment
+m'avez-vous trouvé
+ici ? »
+@@
+
+@M138 0x3A092 ptr=147
+[Son Goku A][00]« Où est Gohan ?!
+Il n'a rien, hein ? »
+@@
+
+@M139 0x3A0B3 ptr=148
+[Raditz A]0« Il criait trop, je
+l'ai enfermé dans
+mon vaisseau. »
+@@
+
+@M140 0x3A0D4 ptr=149
+[Raditz A]0« Que veux-tu ? Tu
+nous rejoins ? »
+@@
+
+@M141 0x3A0F7 ptr=150
+[Son Goku A][00]« Qui voudrait
+être ton allié[!!] »
+@@
+
+@M142 0x3A118 ptr=151
+[Piccolo A][00]« Quitte la Terre
+tranquillement...[!!] »
+@@
+
+@M143 0x3A137 ptr=152
+[Son Goku A][00]« Rends-moi
+Gohan, puis
+disparais !! »
+@@
+
+@M144 0x3A156 ptr=153
+[Raditz A]0« Tu résistes,
+Kakarot ? Quel
+imbécile tu fais ! »
+@@
+
+@M145 0x3A17B ptr=154
+[Raditz A]0« Déshonneur des
+Saiyans ! Meurs !!! »
+@@
+
+@M146 0x3A1A1 ptr=155
+[Raditz A]0« Hmpf... C'est tout
+ce que vaut ta
+force de combat ? »
+@@
+
+@M147 0x3A1C5 ptr=156
+[Son Goku A][00]« Qu'est-ce qui te
+fait rire ? »
+@@
+
+@M148 0x3A1D7 ptr=157
+[Raditz A]0« Les deux autres
+Saiyans sont plus
+forts que moi ! »
+@@
+
+@M149 0x3A1FC ptr=158
+[Raditz A]0« Dans un an, ils
+arriveront sur
+cette planète ! »
+@@
+
+@M150 0x3A21D ptr=159
+[Son Goku A][00]« ! Mince alors... »
+@@
+
+@M151 0x3A230 ptr=160
+[Piccolo A][00]« Dans un an, deux
+guerriers encore
+plus forts... Zut ! »
+@@
+
+@M152 0x3A255 ptr=161
+[Raditz A]0« Hein ?! Le
+Scaouter réagit ! [B][P]
+710 ?! Lui ?! »
+@@
+
+@M153 0x3A27C ptr=162
+[Son Gohan Colere][00]« Papa ! Papa ! Au
+secours ! Aide ! »
+@@
+
+@M154 0x3A2A1 ptr=163
+[Piccolo A][00]« Ne m'en veux
+pas, Son Goku »[Pause][Piccolo A][00]« Les Dragon Balls
+te ressusciteront
+de toute façon... »
+@@
+
+@M155 0x3A2D9 ptr=164
+[Raditz A]0« Quoi ?!
+Ressusciter ?! »
+@@
+
+@M156 0x3A2EE ptr=165
+[Son Goku A][00]« Les Dragon Balls
+exaucent tous les
+voeux !! »
+@@
+
+@M157 0x3A315 ptr=166
+[Son Goku A][00]« Vas-y !!
+Piccolo !! »
+@@
+
+@M158 0x3A333 ptr=167
+[Raditz A]0« Tu traînes,
+Kakarot ! Vite, ou
+je tue ce gamin[!!] »
+@@
+
+@M159 0x3A35A ptr=168
+[Son Goku A][00]« Pas question !
+Jamais je ne serai
+ton allié !! »
+@@
+
+@M160 0x3A37F ptr=169
+« Papa !!! »
+@@
+
+@M161 0x3A38C ptr=170
+« Désolé du retard,
+Gohan !! Papa est
+revenu ! »
+@@
+
+@M162 0x3A3AD ptr=171
+[Piccolo A][00]« Goku ! Les
+Saiyans sont là ![Pause][Piccolo A]Pas de temps à
+perdre ! »
+@@
+
+@M163 0x3A3D4 ptr=172
+[Son Goku A][00]« Allons-y ! Tous !
+Courage ! »
+@@
+
+@M164 0x3A3E9 ptr=173
+« Kakarot... ?! Tu es
+vraiment revenu à la
+vie ! »
+@@
+
+@M165 0x3A40A ptr=174
+« Alors les boules de
+Namek dont on
+parle... »
+@@
+
+@M166 0x3A42E ptr=175
+« Ce n'est donc pas un
+mensonge... ! »
+@@
+
+@M167 0x3A44B ptr=176
+« Hé hé... Mais
+Kakarot ! Tu viens
+nous battre ? »[Pause]« Quelle blague
+stupide... »
+@@
+
+@M168 0x3A48C ptr=177
+« Quelle énergie !
+Puissante, mais si
+familière... !! »
+@@
+
+@M169 0x3A4AA ptr=178
+« Aucun doute, c'est
+Goku ! »[Pause]« Je savais que tu
+viendrais ! Enfin !! »
+@@
+
+@M170 0x3A4DF ptr=179
+« Tu as battu les
+Saïbaman ? Pas mal ! »
+@@
+
+@M171 0x3A500 ptr=180
+« Où est Kakarot ? »[Pause]« Ressuscité grâce
+aux Dragon Balls ? »
+@@
+
+@M172 0x3A52E ptr=181
+« A moi, Nappa ! Je
+vous tue vite ? »
+@@
+
+@M173 0x3A54F ptr=182
+« Ou je joue un peu
+avec vous ? Hé hé !
+C'est parti ! »
+@@
+
+@M174 0x3A572 ptr=183
+« Papa ! Piccolo...
+Piccolo est mort ! »
+@@
+
+@M175 0x3A595 ptr=184
+« Pardon... Trop
+tard ! Vous me le
+paierez !! »
+@@
+
+@M176 0x3A5B7 ptr=185
+Des monstres
+sortent du sol ? «[Pause]Voyons[!!] Un contre
+un, ça vous dit[!!] »
+@@
+
+@M177 0x3A5E7 ptr=186
+« Ces déchets... !
+Alors j'emmène le
+gamin de Kakarot[!!] »[FD]
+@@
+
+@M178 0x3A618 ptr=187
+« ...Moi, protéger un
+gamin... Quelle honte...
+Ne meurs pas... »[FD]
+@@
+
+@M179 0x3A63C ptr=188
+« Pi... Piccolo[!!] »[FD]
+@@
+
+@M180 0x3A64D ptr=189
+[Kiwi]0« V-Vegeta... Ces
+types sont tes
+amis ! »
+@@
+
+@M181 0x3A66E ptr=190
+[Vegeta A][00]« Ne me mets pas
+avec ces déchets ![Pause][Vegeta A]Je dois d'abord te
+tuer[!!] »
+@@
+
+@M182 0x3A6A0 ptr=191
+Le ki de [Carte]
+monte !! Il attaque
+[Ennemi] !![FD]
+@@
+
+@M183 0x3A6C4 ptr=192
+[Carte] s'enflamme
+et affronte tout le[Pause]monde ! Attaque
+[Ennemi] ![FD]
+@@
+
+@M184 0x3A6EC ptr=193
+[Carte] affronte
+tout le monde !![Pause]Attaque
+[Ennemi] !![FD]
+@@
+
+@M185 0x3A70C ptr=194
+Rayon Dracula de
+[Carte] !![FD]
+@@
+
+@M186 0x3A71C ptr=195
+Le ki de [Carte]
+monte sans cesse !![FD]
+@@
+
+@M187 0x3A735 ptr=196
+[Carte] gagne
+encore en puissance
+et attaque tous !![FD]
+@@
+
+@M188 0x3A75E ptr=197
+[Carte] monte en
+puissance et attaque
+tout le monde !![FD]
+@@
+
+@M189 0x3A788 ptr=198
+Le ki de [Carte]
+monte de façon
+incroyable !![FD]
+@@
+
+@M190 0x3A7AB ptr=199
+[Carte] à pleine
+puissance attaque
+tout le monde !![FD]
+@@
+
+@M191 0x3A7D3 ptr=200
+« Vous êtes devenus
+forts. Mister Popo ne[Pause]peut plus vous
+battre »
+@@
+
+@M192 0x3A7F5 ptr=201
+« ...Oui. Mais, Popo, il ne
+me reste qu'un an à
+vivre... »
+@@
+
+@M193 0x3A825 ptr=202
+« Quoi ?! Mais... Non...
+Pas possible ?! »
+@@
+
+@M194 0x3A842 ptr=203
+« C'est cela... Piccolo
+sera tué[!!] »
+@@
+
+@M195 0x3A85A ptr=204
+« [Carte] ! Annule
+la gravité en [Valeur]
+tours[!!] »
+@@
+
+@M196 0x3A875 ptr=205
+Choisis une carte
+pour mettre les [H][P] de
+la gravité à 0 !
+@@
+
+@M197 0x3A892 ptr=206
+Entraînement de
+[Carte] ! Résiste à
+la gravité[!!][FD]
+@@
+
+@M198 0x3A8AE ptr=207
+La gravité écrase
+[Ennemi] d'un
+coup[!!][FD]
+@@
+
+@M199 0x3A8C9 ptr=208
+[Carte] a vaincu
+une gravité de [Valeur]
+fois[!!!]
+@@
+
+@M200 0x3A8EA ptr=209
+[Ennemi] n'a pas
+supporté la gravité
+de [Valeur] fois[!!!]
+@@
+
+@M201 0x3A90B ptr=210
+Temps écoulé ! La
+gravité n'a pas été
+vaincue[!!]
+@@
+
+@M202 0x3A92C ptr=211
+« Impossible ! Mon
+corps ne suit pas[!!] »[FD]
+@@
+
+@M203 0x3A945 ptr=212
+« Encore trop mou
+dans mes gestes... »[FD]
+@@
+
+@M204 0x3A95D ptr=213
+« Pas terrible... »[FD]
+@@
+
+@M205 0x3A96F ptr=214
+« Bien ! Je suis en
+bonne forme[!!] »[FD]
+@@
+
+@M206 0x3A986 ptr=215
+« Mais maîtriser cette
+gravité, c'est loin... »
+@@
+
+@M207 0x3A9A7 ptr=216,217,218,219,220,221,222
+Entraînement réel
+avec Maître Kaïo[!!]
+@@
+
+@M208 0x3A9BF ptr=223
+Dieu est mort en même
+temps que Piccolo[!!]
+@@
+
+@M209 0x3A9DD ptr=224
+Goku rassemble son
+énergie[!!][FD]
+@@
+
+@M210 0x3A9F0 ptr=225
+Super Genki-Dama de
+Goku[!!][!!][FD]
+@@
+
+@M211 0x3AA02 ptr=226
+« Hé hé... Affronter
+encore une vermine
+comme toi... [!!] »
+@@
+
+@M212 0x3AA28 ptr=227
+« Raditz ! Nappa ?!
+Que se passe-t-il ?! »
+@@
+
+@M213 0x3AA43 ptr=228
+« Piccolo ! Ecrase-les
+tous ensemble[!!] »
+@@
+
+@M214 0x3AA61 ptr=229
+Les autres guerriers
+[Z] combattent les
+Saiyans[!!]
+@@
+
+@M215 0x3AA7C ptr=230
+[Valeur] de la carte de
+combat passe à [inconnu F7][!!]
+@@
+
+@M216 0x3AA98 ptr=231
+Bien[!!] Le [K][I] max monte
+de [Valeur] points[!!]
+@@
+
+@M217 0x3AAB7 ptr=232
+Entraînement,
+commençons[!!]
+@@
+
+@M218 0x3AAC5 ptr=233
+Entraînement en
+cours ! Pas de carte
+d'aide[!!]
+@@
+
+@M219 0x3AAE4 ptr=234
+Entraînement réussi[!!]
+[Valeur] [B][P] gagnés[!!]
+@@
+
+@M220 0x3AAFE ptr=235
+Entraînement raté !
+@@
+
+@M221 0x3AB0A ptr=236
+Mais les [B][P] ne peuvent
+plus monter !
+@@
+
+@M222 0x3AB24 ptr=237,238
+Tous les combats
+sont gagnés ! Prime
+de [inconnu F7][!!]
+@@
+
+@M223 0x3AB41 ptr=239
+Mais dans cet état,
+c'est dangereux pour
+le corps et l'esprit[!!]
+@@
+
+@M224 0x3AB6F ptr=240,241,242,243,244
+Mais le [K][I] a baissé de
+[Valeur] points !
+@@
+
+@M225 0x3AB8A ptr=245
+Choisis une carte
+pour réduire les [H][P] de
+la gravité ![Pause]Mets les [H][P] à 0 pour
+la vaincre !
+@@
+
+@M226 0x3ABC1 ptr=246
+Choisis « Arrêter »
+pour quitter à tout
+moment ![Pause]Mais sans carte
+d'aide ! Dur dur !
+@@
+
+@M227 0x3ABFA ptr=247
+Les étoiles ou
+chiffres de ta carte[Pause]tournent : appuie au
+bon moment !
+@@
+
+@M228 0x3AC29 ptr=248
+Les étoiles ou
+chiffres changent
+selon tes appuis ![Pause]Vise tous [Z][!!]
+@@
+
+@M229 0x3AC55 ptr=249
+Choisis la carte pour
+le défi avec le
+curseur !
+@@
+
+@M230 0x3AC7F ptr=250
+Etoiles ou chiffres ?
+            Etoiles
+            Chiffres
+@@
+
+@M231 0x3ACB0 ptr=251
+Un entraînement pour
+monter un peu le [K][I]
+maximum !
+@@
+
+@M232 0x3ACCE ptr=252
+Réussite ou échec,
+le [K][I] baisse. Ok ?
+   Oui    Non
+@@
+
+@M233 0x3AD02 ptr=253
+Martèle le bouton et
+accumule la force ! Tu
+as 5 secondes[!!]
+@@
+
+@M234 0x3AD31 ptr=254
+Libère la force et
+brise le rocher !
+@@
+
+@M235 0x3AD50 ptr=255
+Plus tu le brises, plus
+le [K][I] max monte !
+Prêt ?
+@@
+
+@M236 0x3AD7D ptr=256
+Pleine puissance[!!]
+Libération totale[!!][FD]
+@@
+
+@M237 0x3AD98 ptr=257
+« Commençons par
+[Valeur] fois »
+@@
+
+@M238 0x3ADB3 ptr=258
+« Bien ! Maintenant
+[Valeur] fois »
+@@
+
+@M239 0x3ADCA ptr=259
+« Plus haut, je n'ose
+pas. Je recommence »
+@@
+
+@M240 0x3ADEB ptr=260
+« Un peu de répit ? »
+@@
+
+@M241 0x3ADFC ptr=261
+« Hé hé... Un jeu ! Qui
+sera le premier ? »
+@@
+
+@M242 0x3AE1C ptr=262
+[Carte]     Gohan
+@@
+
+@M243 0x3AE27 ptr=263
+« Bien, j'y vais[!!] »
+@@
+
+@M244 0x3AE35 ptr=264
+« J'y vais[!!] »
+@@
+
+@M245 0x3AE42 ptr=265
+« Un seul ne suffit
+pas. Tous ensemble[!!] »
+@@
+
+@M246 0x3AE5E ptr=266
+« Eh bien, meurs[!!!] »[FD]
+@@
+
+@M247 0x3AE71 ptr=267
+« Arrête[!!!] »[FD]
+@@
+
+@M248 0x3AE7C ptr=268
+« Quel progrès... Mais
+tu as réveillé ma vraie
+force »
+@@
+
+@M249 0x3AEB0 ptr=269
+« Im... Impossible[!!]
+Zarbon... [!!]
+Aaaaah[!!][!!] »[FD]
+@@
+
+@M250 0x3AED8 ptr=270
+« Hé hé... Je te mène à
+Freeza, tu diras où[Pause]sont les Dragon
+Balls »
+@@
+
+@M251 0x3AF07 ptr=271
+« [!!] Quelle force...
+Zut ! Zarbon m'a
+vu ! »
+@@
+
+@M252 0x3AF2A ptr=272
+[Zarbon]0« Cette fois tu me
+diras où sont les
+Dragon Balls[!!] »
+@@
+
+@M253 0x3AF4F ptr=274
+Vegeta ne veut pas
+se battre !![FD]
+@@
+
+@M254 0x3AF62 ptr=275
+Vegeta utilise
+[Ennemi] comme
+bouclier !![FD]
+@@
+
+@M255 0x3AF77 ptr=276
+Attaque éclair de
+Vegeta !![FD]
+@@
+
+@M256 0x3AF8A ptr=277
+Kienzan à poursuite
+de [Carte] ![FD]
+@@
+
+@M257 0x3AF9A ptr=278
+Mais l'ennemi a peur et
+s'est enfui !![FD]
+@@
+
+@M258 0x3AFB8 ptr=279
+« Tu ne fuiras pas ! »
+Vegeta le poursuit ![FD]
+@@
+
+@M259 0x3AFD4 ptr=280
+Gohan, effrayé, ne
+peut pas
+attaquer !![FD]
+@@
+
+@M260 0x3AFF1 ptr=281
+Le pouvoir caché de
+Gohan explose !![FD]
+@@
+
+@M261 0x3B00A ptr=282
+« Im... Impossible...
+Nous, l'élite... la Ginyu
+Force... »
+@@
+
+@M262 0x3B03C ptr=283
+[Vegeta A][00]« Tu m'as soigné
+et rendu plus
+fort ! »
+@@
+
+@M263 0x3B062 ptr=284
+[Son Gohan A][00]« Non... Non...
+Freeza... Raaah[!!][!!] »
+@@
+
+@M264 0x3B088 ptr=285
+[Vegeta A]0« Vous... Comment
+avez- vous osé me
+berner ! »[Pause][Vegeta A]0« Mon rêve
+d'immortalité est
+détruit... [!!] »
+@@
+
+@M265 0x3B0D2 ptr=286
+[Freeza A]0« Vous m'avez eu,
+messieurs »[Pause][Freeza A]0« Mon rêve
+d'immortalité est
+brisé... »
+@@
+
+@M266 0x3B108 ptr=287
+[Freeza A]0« Vous êtes les
+premiers à me
+ridiculiser ! »
+@@
+
+@M267 0x3B12D ptr=288
+[Freeza A]0« Je... Jamais...
+Jamais je ne
+pardonne[!!] »[Pause][Freeza A]0« Je vais vous tuer à
+petit feu !
+Préparez-vous[!!!] »
+@@
+
+@M268 0x3B171 ptr=289
+Duel contre
+[Carte] !
+@@
+
+@M269 0x3B17D ptr=290
+« Pas mal du tout... Si
+vous voulez mourir... »[Pause]« Regardez bien ma
+superbe
+métamorphose[!!] »
+@@
+
+@M270 0x3B1C0 ptr=291
+[Freeza Forme 2]0« Hé hé...
+Attention ! »[Pause][Freeza Forme 2]0« Maintenant, je ne
+serai plus aussi
+doux... !! »
+@@
+
+@M271 0x3B1FA ptr=292
+« Hé hé... On dit que
+vous avez eu Dodoria.
+Alors... »
+@@
+
+@M272 0x3B224 ptr=293
+« Que des gamins !
+Pitoyable, ça nous
+fait honte[!!] »
+@@
+
+@M273 0x3B255 ptr=294
+« Qui est-ce ? Oh, un
+Namekien ! Parfait »
+@@
+
+@M274 0x3B273 ptr=295
+« Je suis bloqué ici. Tu
+vas me guider. »
+@@
+
+@M275 0x3B29C ptr=296
+« Si je sais ce qui est
+là, je rapporte à
+Freeza... Disparais[!!] »
+@@
+
+@M276 0x3B2D1 ptr=297
+[Son Gohan A][00]« Pi... Piccolo[!!!] »[Pause][Piccolo A][00]« Désolé d'être en
+retard... Alors, c'est[Pause][Piccolo A]Freeza ? Un
+monstre »
+@@
+
+@M277 0x3B308 ptr=298
+« Alors, vous vous
+êtes amusés ? »[Pause]« ... Passons aux
+choses sérieuses[!!] »
+@@
+
+@M278 0x3B33D ptr=299
+[Freeza Forme 3 A]0« M'acculer ainsi
+sous cette forme... »[Pause][Freeza Forme 3 A]0« Voici ma puissance
+ultime. Admirez ! »
+@@
+
+@M279 0x3B387 ptr=300
+« Voyez ma vraie
+forme et ma
+puissance ultime[!!] »
+@@
+
+@M280 0x3B3BB ptr=301
+« Cette fois, plus de
+résurrection... »
+@@
+
+@M281 0x3B3D1 ptr=302
+« Dende est mort ! »[Pause]« Il l'a vu soigner
+Dende[!!] »
+@@
+
+@M282 0x3B402 ptr=303
+[Son Goku A][00]« Désolé du
+retard »[Pause][Son Goku A][00]« Grâce à ça, mes
+blessures sont
+soignées »
+@@
+
+@M283 0x3B438 ptr=304
+[Son Goku A][00]« Tu es Freeza... »[Pause][Son Goku A][00]« Plus gamin que
+je ne pensais... »
+@@
+
+@M284 0x3B46D ptr=305
+J'ai tué un Namekien...
+Ils ne nous aideront
+plus... .
+@@
+
+@M285 0x3B49B ptr=306
+La quête des Dragon
+Balls est finie... !
+@@
+
+@M286 0x3B4B7 ptr=307
+« Vous avez tenu...
+Gohan ! Ca va ? »
+@@
+
+@M287 0x3B4DB ptr=308
+« Pfff ! Un cafard de
+plus, qu'importe[!!][!!] »
+@@
+
+@M288 0x3B504 ptr=309
+« Désolé... Vous ne
+pouvez pas me
+battre[!!] »
+@@
+
+@M289 0x3B52B ptr=310
+[Son Gohan A][00]« Le corps de
+papa... [!!] »
+@@
+
+@M290 0x3B540 ptr=311
+[Ginyu][00]« ...!? Que se
+passe-t-il ? Je
+suis... devant moi ? »
+@@
+
+@M291 0x3B567 ptr=312
+[Son Goku A][00]« Hé hé hé... On a
+échangé... [!!] »[Pause][Son Goku A][00]« Nos deux
+corps[!!] »
+@@
+
+@M292 0x3B59C ptr=313
+Goku ne peut plus se
+battre[!!] Combattez
+sans lui[!!]
+@@
+
+@M293 0x3B5BC ptr=314
+[Vegeta A]0« Je n'ai plus aucune
+chance contre
+Freeza... »[Pause][Vegeta A]0« !? Ce ki, c'est
+Freeza ? »
+@@
+
+@M294 0x3B5F5 ptr=315
+[Vegeta A]0« C'est loin... Vous !
+Je vous tuerai plus
+tard. »[Pause][Vegeta A]0« Mais d'abord,
+suivez-moi ! »
+@@
+
+@M295 0x3B62E ptr=316
+[Vegeta A]0« Nous allons
+attaquer Freeza
+par surprise ! »[Pause][Vegeta A]0« Il ne s'attendra
+pas à ce que je
+l'attaque »
+@@
+
+@M296 0x3B66E ptr=317
+[Son Gohan A][00]« Où sont Saichoro
+et Cargo ? »[Pause][Son Gohan A][00]« Ne me dites pas
+que vous les avez
+tués ?[!!] »
+@@
+
+@M297 0x3B6A2 ptr=318
+[Freeza A]0« Saichoro était
+déjà mort. »[Pause][Freeza A]0« Quant au gamin, je
+l'ai réduit en
+miettes »
+@@
+
+@M298 0x3B6E3 ptr=319
+[Vegeta A][00]« ...On peut
+gagner ! A tous
+ensemble[!!] »
+@@
+
+@M299 0x3B706 ptr=320
+[Freeza A]0« ...? Que
+voulez-vous ? Ce
+regard... »[Pause][Freeza A]0« Quelle
+exaspération, ces
+vermines[!!!] »
+@@
+
+@M300 0x3B747 ptr=321
+[Son Gohan A][00]« Gr... Zut... ! »[Pause][Son Gohan A][00]« !? Quelque chose
+arrive ! »[Pause][Son Gohan A][00]« C'est rapide[!!] »
+@@
+
+@M301 0x3B777 ptr=322
+[Freeza Forme 3 A]0« C'est tout ?
+Vraiment
+ennuyeux... ! »[Pause][Freeza Forme 3 A]0« Je vais rendre cela
+plus amusant pour
+vous ! »
+@@
+
+@M302 0x3B7BA ptr=323
+Freeza se jette
+soudain sur
+[Ennemi][!!][FD]
+@@
+
+@M303 0x3B7D4 ptr=324
+« Ce... Ce n'est pas...
+[!!] ? Non ! Ce n'est
+plus pareil[!!] »[FD]
+@@
+
+@M304 0x3B7F2 ptr=325
+« Incroyable... ! Une
+force monte en
+moi[!!][!!] »
+@@
+
+@M305 0x3B810 ptr=326
+[Freeza Forme 4 A]0« ! ...Tu es insolent,
+toi... [!!] »
+@@
+
+@M306 0x3B833 ptr=327
+« Freeza... C'est toi
+qui l'as tué... »
+@@
+
+@M307 0x3B84E ptr=328
+« [Carte]
+[Ennemi]... »
+@@
+
+@M308 0x3B858 ptr=329
+« Je ne te
+pardonnerai pas[!!]
+Jamais[!!][!!] »
+@@
+
+@M309 0x3B872 ptr=330
+« Freeezaaaaa[!!][!!] »
+@@
+
+@M310 0x3B884 ptr=331
+« Je suis le Super
+Saiyan Son Goku[!!][!!] »
+@@
+
+@M311 0x3B8A5 ptr=332
+« Vegeta ! C'est moi
+qui te battrai[!!][!!] »
+@@
+
+@M312 0x3B8BE ptr=333
+[Kiwi]0« Vous cherchez les
+Dragon Balls ? Je les
+prends[!!] »
+@@
+
+@M313 0x3B8E3 ptr=334
+[Freeza Forme 3 A]0« Je vais devoir être
+sérieux, alors ? »[Pause][Freeza Forme 3 A]0« Allons dans un lieu
+digne de la peur
+suprême »[Pause][Freeza Forme 3 A]0« Fuir est inutile !
+Je ferai sauter la
+planète »
+@@
+
+@M314 0x3B948 ptr=335,336
+Freeza est parti à
+une vitesse folle !!
+@@
+
+@M315 0x3B968 ptr=337,338,339,340,341,342,343,344,345,346,347,348,349
+[Freeza A]0« Vous m'avez eu,
+messieurs... »[Pause][Freeza A]0« C'est la première
+fois... »
+@@
+
+@M316 0x3B992 ptr=350
+[Freeza A]0« Que l'on me
+ridiculise ainsi, bande
+d'idiots... »
+@@
+
+@M317 0x3B9B4 ptr=351
+[Freeza A]0« Je... Je ne
+pardonne pas... »[Pause][Freeza A]0« Jamais, bande de
+vermines[!!!] »
+@@
+
+@M318 0x3B9E5 ptr=352
+[Freeza A]0« Je vais vous tuer à
+petit feu[!!] »[Pause][Freeza A]0« Aucun ne
+m'échappera,
+vermines ![Pause][Freeza A]0Préparez-vous[!!!] »
+@@
+
+@M319 0x3BA24 ptr=353
+Bien joué, Saiyan !
+Ressuscité, ta force
+de combat a bondi[!!!][FD]
+@@
+
+@M320 0x3BA4E ptr=354
+Tu es ressuscité, mais
+tu as atteint ta[Pause]limite[!!] Le niveau
+n'augmente pas[!!][FD]
+@@
+
+@M321 0x3BA76 ptr=355
+Les adversaires de
+[Carte] sont ces
+types ! Tadaaa !
+@@
+
+@M322 0x3BA91 ptr=356
+« Maudits... ! Je ne
+gagne pas ainsi... ! »[Pause]« Me transformer
+deux fois... Quelle
+honte[!!] »
+@@
+
+@M323 0x3BAC9 ptr=357
+Saichoro libère la
+force des guerriers
+[Z][!!]
+@@
+
+@M324 0x3BAE6 ptr=358
+« ! C'est la direction
+de la maison de
+Saichoro !! »
+@@
+
+@M325 0x3BB05 ptr=359
+Prochain adversaire !
+ Combat ?   Arrêter[FD]
+@@
+
+@M326 0x3BB25 ptr=360
+Entraînement
+terminé ! Prime : [inconnu F7]
+crédits[!!]
+@@
+
+@M327 0x3BB41 ptr=361
+Freeza est acculé !
+[Valeur] [E][X][P] gagnés[!!]
+@@
+
+@M328 0x3BB68 ptr=362,363,364,365,366,367,368
+« Gohaaan ! »[FD]
+@@
+
+@M329 0x3BB73 ptr=369
+[Freeza Forme 2]0« Ha ha ha !
+Regardez bien[!!] »[Pause][Freeza Forme 2]0« La deuxième
+transformation de
+Freeza[!!] »
+@@
+
+@M330 0x3BBAE ptr=370
+??? Une lune
+apparaît... !?[FD]
+@@
+
+@M331 0x3BBC2 ptr=371
+Oh[!!] Une grenouille a
+sauté[!!][FD]
+@@
+
+@M332 0x3BBDC ptr=372
+« Aaaah... [!!][!!] »[FD]
+@@
+
+@M333 0x3BBED ptr=373
+Ginyu a échangé son
+corps avec une
+grenouille !
+@@
+
+@M334 0x3BC08 ptr=374
+Nappa est encore
+vivant[!!] Rassemblant[Pause]ses dernières forces,
+il riposte[!!]
+@@
+
+@M335 0x3BC30 ptr=375
+« Meurs[!!] Sale
+gamin[!!] »[FD]
+@@
+
+@M336 0x3BC43 ptr=376
+« A... Aaah... ! »[FD]
+@@
+
+@M337 0x3BC52 ptr=377
+« Gh... [!!] Incroyable... !
+Quelle puissance
+terrible[!!] »[FD]
+@@
+
+@M338 0x3BC7B ptr=378
+Freeza va enfin se
+transformer !
+@@
+
+@M339 0x3BC8D ptr=379
+[Son Gohan A][00]« Papa !!! »
+@@
+
+@M340 0x3BC9D ptr=380
+Enfant : « Dites, les grands !
+Papa ne veut pas me croire ! »
+@@
+
+@M341 0x3BCD8 ptr=381
+Homme : « Un drôle de type avec
+un enfant volait dans le ciel.
+Quel menteur. »
+@@
+
+@M342 0x3BD12 ptr=382
+Enfant : « C'est vrai ! Il est
+parti vers le nord-est !! »
+@@
+
+@M343 0x3BD3A ptr=383
+Vous obtenez la carte d'aide
+[Carte] !!
+@@
+
+@M344 0x3BD55 ptr=384
+Homme : « Dans une vallée au
+nord, une maison vide abrite un
+drôle de type avec un turban. »
+@@
+
+@M345 0x3BD93 ptr=385
+Enfant : « Un suspect ? Je l'ai
+vu. C'est Popo, un drôle[Pause]de monsieur de la montagne
+rocheuse au nord-est ! »
+@@
+
+@M346 0x3BDCF ptr=386
+Homme : « Ce Popo cherchait un
+certain Goku. »[Pause]Homme : « Il doit lui remettre
+quelque chose. »[Pause]Homme : « Sans ça, il ne pourra
+pas battre ce... Saiyan, ou je[Pause]ne sais quoi, qu'il disait,
+affolé. »
+@@
+
+@M347 0x3BE66 ptr=387
+Une voix retentit soudain de
+nulle part !!
+@@
+
+@M348 0x3BE7F ptr=388
+« Prononce le mot de passe qui
+ouvre la voie... »
+@@
+
+@M349 0x3BE97 ptr=389
+Un trou. Regarder ?
+                 Oui
+                 Non[FD]
+@@
+
+@M350 0x3BED8 ptr=390
+... Rien du tout.
+@@
+
+@M351 0x3BEE7 ptr=391
+Aïe ! Du gaz toxique ! [Valeur]
+points de dégâts !
+@@
+
+@M352 0x3BF08 ptr=392
+...Tiens ? Il y a quelque chose ?
+@@
+
+@M353 0x3BF18 ptr=393
+Piégé !! [Valeur] points de
+dégâts !
+@@
+
+@M354 0x3BF3A ptr=394
+...[Carte] est mort... !
+@@
+
+@M355 0x3BF4B ptr=395
+Gravité vaincue ! Le [L][V] de
+Goku passe à [Valeur][L][V][!!]
+@@
+
+@M356 0x3BF71 ptr=396
+[Carte] obtenu !
+@@
+
+@M357 0x3BF7D ptr=397,398
+Boire la Super Eau ?
+              Oui !
+              Non...
+@@
+
+@M358 0x3BFC1 ptr=399
+[Valeur] points obtenus !!
+@@
+
+@M359 0x3BFD0 ptr=400
+Les guerriers [Z] ont sauvé
+Dende, le jeune Namekien ! Mais
+l'affreux Dodoria les poursuit[!!]
+@@
+
+@M360 0x3C00C ptr=401
+Contrôle bien les guerriers [Z]
+pour semer Dodoria ! Une boule
+d'énergie te blesse[!!]
+@@
+
+@M361 0x3C047 ptr=402
+Dodoria semé ! Sans aucun
+dégât ! Bonus spécial[!!]
+@@
+
+@M362 0x3C078 ptr=403
+Blessés, mais ils ont réussi à
+semer Dodoria !
+@@
+
+@M363 0x3C099 ptr=404,405,406,407,408,409
+Homme : « A l'est, un gamin
+cochon s'est installé dans les
+rochers. »
+@@
+
+@M364 0x3C0C7 ptr=410
+Enfant : « Au sud, il y a un chat
+volant ! » Homme : « Le monde
+est bien étrange. »
+@@
+
+@M365 0x3C103 ptr=411
+Les crédits de l'échange de
+cartes augmentent de [Valeur]
+points ! Chouette !
+@@
+
+@M366 0x3C12B ptr=412,413,414
+Quelque chose d'énorme bouge
+au loin... !
+@@
+
+@M367 0x3C156 ptr=415,416,417
+Tu veux t'entraîner ?
+                  Oui
+                  Non[FD]
+@@
+
+@M368 0x3C19B ptr=418
+Tss, quoi ? Rentre chez toi.
+@@
+
+@M369 0x3C1AF ptr=419
+Lequel ?    Combat
+            Esprit[FD]
+@@
+
+@M370 0x3C1DB ptr=420
+Qui s'entraîne ?
+@@
+
+@M371 0x3C1EB ptr=421
+ [Carte]
+@@
+
+@M372 0x3C1EF ptr=422
+Tu ne peux plus porter de
+carte d'aide !
+@@
+
+@M373 0x3C21D ptr=423
+Utiliser ou jeter une
+autre carte ?     Oui
+                  Non[FD]
+@@
+
+@M374 0x3C260 ptr=424
+Tu as renoncé à la carte d'aide
+[Carte] !
+@@
+
+@M375 0x3C274 ptr=425
+Utilise ou jette une autre
+carte !
+@@
+
+@M376 0x3C28D ptr=426
+Goku est enfin tombé ! Mais
+Dieu l'envoie en entraînement...
+Et Piccolo... ?
+@@
+
+@M377 0x3C2D1 ptr=427
+Au même moment, dans l'espace
+lointain... .
+@@
+
+@M378 0x3C2E6 ptr=428
+Emmené par Piccolo, Gohan...
+@@
+
+@M379 0x3C2FC ptr=429
+Survivras-tu seul, Gohan ?
+@@
+
+@M380 0x3C315 ptr=430
+Les guerriers [Z] restants
+s'entraînent aussi au ciel[!!!]
+@@
+
+@M381 0x3C343 ptr=431
+Et quelques mois passent...
+@@
+
+@M382 0x3C35B ptr=432
+Goku arrive enfin chez Maître
+Kaïo ! Un dur entraînement
+commence[!!]
+@@
+
+@M383 0x3C396 ptr=433,434
+Le jour fatidique... Deux
+Saiyans arrivent sur Terre[!!]
+@@
+
+@M384 0x3C3BD ptr=435
+Les guerriers [Z] contre les
+Saiyans : le destin de la Terre[!!]
+Tenez bon, guerriers [Z][!!]
+@@
+
+@M385 0x3C3F3 ptr=436
+La « source de soin » ! Les [H][P]
+et [K][I] sont restaurés[!!]
+@@
+
+@M386 0x3C416 ptr=437
+Vegeta a fui dans l'espace ! La
+Terre est sauvée par les
+guerriers [Z][!!]
+@@
+
+@M387 0x3C443 ptr=438
+Mais les pertes sont lourdes...
+Des guerriers [Z] sont morts... .
+@@
+
+@M388 0x3C466 ptr=439
+Goku, gravement blessé, est
+alité à l'hôpital... !
+@@
+
+@M389 0x3C493 ptr=440
+Pour ressusciter les morts, les
+guerriers [Z] vont avec Bulma
+chercher les Dragon[Pause]Balls, sur la planète de Piccolo
+et de Dieu...
+@@
+
+@M390 0x3C4D2 ptr=441
+Ils quittent la Terre pour
+Namek[!!]
+@@
+
+@M391 0x3C4EC ptr=442
+Raditz, un Saiyan, arrive
+soudain ! Frère de Goku, il veut[Pause]l'enrôler pour détruire la
+planète[!!]
+@@
+
+@M392 0x3C52F ptr=443
+Gohan, fils de Goku, a été
+enlevé en otage par le puissant[Pause]Raditz. Pourra-t-on le
+sauver ?!
+@@
+
+@M393 0x3C56C ptr=444
+Goku et le grand démon Piccolo,
+le duo le plus fort de la[Pause]Terre[!!] Ils défient les
+terribles Saiyans[!!!]
+@@
+
+@M394 0x3C5A7 ptr=445
+Quelques mois passent... Enfin,
+le jour de la résurrection de
+Goku arrive[!!]
+@@
+
+@M395 0x3C5CC ptr=446
+Ah, désolé, on ne fait plus ça.
+Va voir ailleurs, veux-tu ?
+@@
+
+@M396 0x3C5EF ptr=447,448,449
+Tu peux t'entraîner 10 fois en
+tout. Si tu arrêtes en route,
+ça ne compte pas.
+@@
+
+@M397 0x3C61C ptr=450
+Quelle gravité
+utiliser ?
+                  [Valeur]x[FD]
+@@
+
+@M398 0x3C654 ptr=451
+Machine médicale : je
+te soigne ?   Soigner
+              Non[FD]
+@@
+
+@M399 0x3C696 ptr=452
+Mais la planète de Kaïo est
+très loin... Il faudra longtemps
+à Goku pour revenir...
+@@
+
+@M400 0x3C6CB ptr=453
+Namek, planète natale de Dieu
+et de Piccolo, a failli[Pause]périr d'un dérèglement
+climatique ancien...
+@@
+
+@M401 0x3C704 ptr=454
+Mais grâce aux Namekiens
+survivants, la planète[Pause]retrouvait peu à peu sa beauté
+d'antan...
+@@
+
+@M402 0x3C73D ptr=455
+Les guerriers [Z] visent Namek
+pour chercher les Dragon Balls
+créées par les Namekiens.
+@@
+
+@M403 0x3C778 ptr=456
+...34 jours après avoir quitté
+la Terre,[Pause]les guerriers [Z] arrivent enfin
+sur Namek
+@@
+
+@M404 0x3C7AD ptr=457
+5 secondes avant le départ.
+Destination : Namek !
+@@
+
+@M405 0x3C7C9 ptr=458
+Les guerriers namekiens
+Tsumuri et Maima nous
+rejoignent[!!]
+@@
+
+@M406 0x3C7E7 ptr=459
+Un ki puissant vient du
+vaisseau... Bulma est en
+danger[!!]
+@@
+
+@M407 0x3C817 ptr=460
+Tous ensemble ! La Ginyu
+Force[!!!]
+@@
+
+@M408 0x3C82D ptr=461
+Mais les 5 grandes puissances
+redoutées des guerriers [Z]
+sont déjà auprès de Freeza !
+@@
+
+@M409 0x3C85F ptr=462
+Arrivée sur Namek[!!]
+@@
+
+@M410 0x3C873 ptr=463,464
+Chez Saichoro, ils ont senti
+l'approche de Freeza et envoyé
+Dende vers les guerriers [Z].
+@@
+
+@M411 0x3C8B4 ptr=465
+« Braves guerriers... Vous
+venez voir Saichoro ? Je suis
+l'esprit de Namek... »
+@@
+
+@M412 0x3C8F2 ptr=466
+« Pour sortir de cette grotte,
+il faut un mot de passe. Et on
+ne peut pas le trouver ici. »
+@@
+
+@M413 0x3C934 ptr=467
+« Allez ! Seul celui qui trouve le
+mot de passe est reconnu
+vraiment courageux[!!] »
+@@
+
+@M414 0x3C96F ptr=468
+Les guerriers [Z] ont retrouvé
+Dende et appris comment
+invoquer Shenron...
+@@
+
+@M415 0x3C99F ptr=469
+« Un grand vaisseau est au
+nord de la montagne. C'est celui[Pause]des méchants qui ravagent
+Namek... Namek est perdu...
+Zut ! »
+@@
+
+@M416 0x3C9E8 ptr=470
+Un trou s'ouvre au fond... L'air
+y est aspiré. Oh[!!] J'ai laissé
+tomber la carte [Carte][!!]
+@@
+
+@M417 0x3CA25 ptr=471
+Ressuscité, Piccolo se hâtait
+vers les guerriers [Z] pour
+défier Freeza... !
+@@
+
+@M418 0x3CA63 ptr=472,473
+Carte d'aide requise[!!]
+Utiliser ?       Oui
+                 Non[FD]
+@@
+
+@M419 0x3CAA7 ptr=474
+Trop tard... Tsumuri et Maima
+ont rendu l'âme... !
+@@
+
+@M420 0x3CACC ptr=475
+« Seuls les justes courageux
+passent. Prouvez-le en
+prononçant le mot de passe[!!] »
+@@
+
+@M421 0x3CB10 ptr=476
+« Bien. Pour les justes
+courageux, j'ouvre la voie. »
+@@
+
+@M422 0x3CB3E ptr=477
+« Allez. N'oubliez jamais
+courage et justice... [!!] »
+@@
+
+@M423 0x3CB66 ptr=478
+« Sans le mot de passe, vous ne
+passerez pas !
+Retirez-vous[!!] »
+@@
+
+@M424 0x3CBA6 ptr=479
+On dirait qu'un énorme rocher
+bouge au loin... .
+@@
+
+@M425 0x3CBD0 ptr=480
+Quel est ce bruit sinistre de
+rocher qui bouge... ?
+@@
+
+@M426 0x3CBFC ptr=481
+Saichoro pose la main sur la
+tête de Gohan... Les souvenirs
+du passé reviennent... Piccolo...[Pause]Dieu... .
+@@
+
+@M427 0x3CC46 ptr=482
+Dragon Ball à [Valeur] étoiles
+obtenue[!!]
+@@
+
+@M428 0x3CC64 ptr=483
+Les guerriers [Z] se séparent
+de [Carte] [Ennemi]... .
+@@
+
+@M429 0x3CC89 ptr=484,485,486,487,488,489,490,491,492,493,494,495,496,497
+Enfin[!!] Les 7 Dragon Balls sont
+réunies[!!] On peut ressusciter
+Piccolo[!!]
+@@
+
+@M430 0x3CCB9 ptr=498
+Toutes les Dragon Balls sont
+réunies[!!] Il est temps[Pause]d'invoquer le Shenron de
+Namek[!!]
+@@
+
+@M431 0x3CCF8 ptr=499
+Freeza est furieux[!!] Les
+guerriers [Z] pourront-ils faire
+leur voeu ?
+@@
+
+@M432 0x3CD1B ptr=500
+Laissant Vegeta épuisé
+endormi, les guerriers [Z]
+emportent les Dragon Balls[!!]
+@@
+
+@M433 0x3CD48 ptr=501
+Pendant ce temps, les
+guerriers [Z] affrontaient[Pause]l'écrasante puissance de
+Freeza[!!]
+@@
+
+@M434 0x3CD6F ptr=502
+C'est ici qu'on a combattu
+Recoome et Guldo. Le vaisseau
+de Freeza est tout proche !
+@@
+
+@M435 0x3CDA0 ptr=503,504
+« Il y a trois villages :
+nord-ouest, sud-ouest,
+nord-est.[Pause]Mais des méchants d'une autre
+planète sont là, j'ai peur... »
+@@
+
+@M436 0x3CDEB ptr=505
+« Le village au sud-ouest,
+derrière la montagne, a été
+attaqué. Les enfants[Pause]vont-ils bien ? Ils aimaient
+cache-cache... »
+@@
+
+@M437 0x3CE2F ptr=506
+Tués... C'est horrible... .
+@@
+
+@M438 0x3CE47 ptr=507
+« Ces maudits... Ils veulent
+massacrer tous les
+Namekiens... ! »
+@@
+
+@M439 0x3CE72 ptr=508
+« Gh... Voyageurs... Vengez les
+Namekiens tués par ces
+monstres... »
+@@
+
+@M440 0x3CEAC ptr=509
+Pendant ce temps, Goku, parti
+dans l'au-delà... .
+@@
+
+@M441 0x3CEC5 ptr=510
+Il y a une sorte de bouton ! On
+appuie ?
+@@
+
+@M442 0x3CEDE ptr=511,512
+Sur l'idée de Dieu, pour se
+préparer à l'attaque des[Pause]Saiyans, il s'entraîne chez
+Maître Kaïo...
+@@
+
+@M443 0x3CF1C ptr=513
+Goku avance sur l'interminable
+chemin du serpent ! Mais qui
+est Maître Kaïo... ?
+@@
+
+@M444 0x3CF4D ptr=514
+Enfin guéri, Goku filait vers
+Namek dans le vaisseau[Pause]construit par le père de
+Bulma...
+@@
+
+@M445 0x3CF8B ptr=515
+  - Porte en panne -
+@@
+
+@M446 0x3CFA2 ptr=516,517
+Goku s'entraîne avec
+régularité... Sera-t-il assez[Pause]fort pour sauver les guerriers
+[Z] de Namek... ?
+@@
+
+@M447 0x3CFE0 ptr=518
+Pendant ce temps, sur la
+planète de Kaïo, l'entraînement
+de [Carte] va commencer...
+@@
+
+@M448 0x3D008 ptr=519
+Pendant ce temps, sur Namek,
+Vegeta allait affronter
+Zarbon...
+@@
+
+@M449 0x3D033 ptr=520
+Pendant ce temps, [Carte]...
+.
+@@
+
+@M450 0x3D03E ptr=521
+Pendant ce temps, Dende
+apprend de nouvelles vérités à
+[Carte]...
+@@
+
+@M451 0x3D061 ptr=522
+L'entraînement de Goku dans le
+vaisseau touche à sa fin, mais
+sur Namek, un[Pause]adversaire redoutable se
+dresse devant [Carte]...
+@@
+
+@M452 0x3D0A3 ptr=523
+Pendant que Nail affronte
+Freeza, Dende rejoint[Pause][Carte][!!] Pour invoquer
+Porunga...
+@@
+
+@M453 0x3D0DE ptr=524
+Freeza montre enfin son vrai
+visage[!!] Et là, Goku, soigné par
+la machine médicale...
+@@
+
+@M454 0x3D116 ptr=525
+Entraînements restants :
+[Valeur].
+@@
+
+@M455 0x3D12E ptr=526
+Freeza est parti ! Les
+guerriers [Z] suivent son ki et le
+poursuivent[!!]
+@@
+
+@M456 0x3D15E ptr=527,528
+« Déjà fatigué ? »
+               Oui
+               Non[FD]
+@@
+
+@M457 0x3D1A3 ptr=529,530
+« Bon, repose-toi. »
+@@
+
+@M458 0x3D1B2 ptr=531
+« Alors ne viens pas.
+Entraîne-toi vite[!!] »
+@@
+
+@M459 0x3D1D0 ptr=532
+« Te voilà en forme ? Allez,
+retourne t'entraîner ! »
+@@
+
+@M460 0x3D1F6 ptr=533
+« Entraînement de combat par
+élimination contre une équipe
+ennemie,[Pause]avec des crédits en jeu. Plus
+tu gagnes, plus la prime
+monte. »
+@@
+
+@M461 0x3D23A ptr=534
+« Sans carte d'aide, mais avec
+techniques spéciales. Si c'est[Pause]dangereux, tu peux fuir. Mais si
+tu perds, tu meurs ! »
+@@
+
+@M462 0x3D277 ptr=535
+« L'inscription coûte [Valeur]
+crédits, et fuir coûte [Valeur][Pause]crédits d'amende : il faut [inconnu F7]
+crédits en tout ! »
+@@
+
+@M463 0x3D2BB ptr=536
+« Donc vous ne pouvez pas
+maintenant ! Revenez avec plus
+de crédits[!!] »
+@@
+
+@M464 0x3D2EC ptr=537
+Entraînement combat ?
+                Oui !
+                Non[FD]
+@@
+
+@M465 0x3D32D ptr=538
+Il n'y a personne dans cette
+direction !
+@@
+
+@M466 0x3D342 ptr=539,540
+ 
+       « Guldo ! » 
+@@
+
+@M467 0x3D354 ptr=541
+ 
+       « Recoome ! » 
+@@
+
+@M468 0x3D367 ptr=542
+ 
+       « Burta ! » 
+@@
+
+@M469 0x3D379 ptr=543
+ 
+       « Jeece ! » 
+@@
+
+@M470 0x3D38B ptr=544
+ 
+       « Ginyu[!!] » 
+@@
+
+@M471 0x3D39E ptr=545
+Tu n'as pas encore de carte
+d'aide !
+@@
+
+@M472 0x3D3B2 ptr=546
+   ... ?
+@@
+
+@M473 0x3D3BC ptr=547,556,558
+ Les Dragon
+  Balls ont
+ été réunies
+  par Kame
+  Sennin.
+ Voici
+  Shenron
+   arrive[!!]
+     
+@@
+
+@M474 0x3D40B ptr=548,557,559
+ « Allez,
+   dis ton
+ voeu !
+  Un seul
+  sera
+  exaucé... »
+ 
+ Kame Sennin
+ veut ranimer
+ Goku...
+@@
+
+@M475 0x3D45E ptr=549
+ « Tak-
+  karaputo
+  Popo-
+  runga
+  Pupiritto
+  paro[!!] »
+ « Sors,
+  Shenron[!!] »
+ 
+ Shenron de
+ Namek est
+ là[!!][!!]
+@@
+
+@M476 0x3D4B8 ptr=550
+ « Toi qui
+ as réuni
+ 7 Dragon
+ Balls, dis
+ ton voeu.
+ Je peux en
+  exaucer
+   trois »
+     
+@@
+
+@M477 0x3D50E ptr=551
+Gohan :
+« Trois ?
+ Bien !
+ Ressuscite
+ nos amis[!!]
+ Puis envoie-
+ les sur
+ Namek[!!] »
+ 
+ Dende dit
+ le voeu !
+ Exaucé[!!]
+@@
+
+@M478 0x3D581 ptr=552
+ « Il reste
+ un voeu...
+ Dépêche-
+ toi de
+ le dire ! »
+     
+@@
+
+@M479 0x3D5B2 ptr=553
+ Gohan :
+ « Quoi ?!
+ Pourquoi
+ disparaît-il ?
+ Le voeu ? »
+ Dende :
+ « Saichoro
+ est mort... »
+@@
+
+@M480 0x3D5FB ptr=554
+ « Voeu
+   exaucé...
+   Adieu ! »
+ 
+ Porunga
+  disparaît.
+@@
+
+@M481 0x3D636 ptr=555
+ Gohan « Le
+ dernier...
+ Hmm... 
+  Lequel ? »
+ Que faire ?
+ 
+  Carte de
+  Porunga
+  Lune+Queue
+@@
+
+@M482 0x3D690 ptr=560
+1. Cartes en [Z] et
+   techniques.
+2. Allié : niveau +1
+3. [H][P] ennemis /2
+@@
+
+@M483 0x3D6DF ptr=561
+« A... A... Atchoum ! »[FD]
+@@
+
+@M484 0x3D6F6 ptr=562
+« Courage ! » Lunch vous
+encourage !
+@@
+
+@M485 0x3D711 ptr=563
+Tu es prêt ! Je les affronte
+tous ensemble ![FD]
+@@
+
+@M486 0x3D735 ptr=564
+Bien ! Fuite réussie !
+@@
+
+@M487 0x3D74B ptr=565
+Raté ! Fuite impossible ! Les
+cartes perdent de la
+puissance !
+@@
+
+@M488 0x3D76F ptr=566
+Concentre ton ki et attaque
+d'un coup !
+@@
+
+@M489 0x3D786 ptr=567
+Tu n'as pas encore de carte
+d'aide
+@@
+

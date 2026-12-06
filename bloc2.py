@@ -119,6 +119,48 @@ def new_entries(rom, bank, base=0x8000):
     return bytes(out)
 
 
+# Cadres du bloc 2 par sous-table (index de pointeurs) : (debut, fin, cases par ligne, lignes par page).
+# Mesures sur le japonais (ligne la plus longue, page la plus haute) et en jeu (cartes : 16 cases, tilemap ;
+# combat : 18 cases, colonnes 7-24 ; cartes : 17 cases, colonnes 12-28, le JAP n'en utilise que 16). Un locuteur (F4 xx) decale le texte d'une case.
+# e4 = Shenron/Porunga (texte en retrait, jusqu'a 12 lignes) ; e7 = menus de fin (4 lignes).
+CADRES2 = [(0, 42, 17, 3), (42, 380, 18, 3), (380, 547, 25, 3), (547, 556, 11, 12),
+           (556, 560, 16, 3), (560, 568, 23, 4), (568, 576, 17, 3)]
+
+
+def cadre(ptrs):
+    """(cases, lignes) du cadre d'un message du bloc 2, d'apres son plus petit pointeur."""
+    p = min(ptrs)
+    return next((c, l) for a, b, c, l in CADRES2 if a <= p < b)
+
+
+def check_layout(msgs, tbl, larg, jap=()):
+    """Mise en page en pixels (VWF) : memes regles que check.py, cadre selon la sous-table."""
+    from check import largeur_px, split_pages
+    err = []
+    for idx, ptrs, text, term in msgs:
+        if idx in jap:
+            continue
+        cases, maxi = cadre(ptrs)
+        for n, (page, tagged) in enumerate(split_pages(tbl, text), 1):
+            if page.strip("\n") == "":
+                continue
+            if tagged and page.startswith("0"):
+                page = page[1:]                  # parametre du locuteur (octet 80), pas affiche
+            lines = page.split("\n")
+            if len(lines) > maxi:
+                err.append(f"M{idx:03d} page {n} : {len(lines)} lignes (maximum {maxi} dans ce cadre).")
+            limite = (cases - 1 - (1 if tagged else 0)) * 8
+            for j, line in enumerate(lines, 1):
+                try:
+                    debut, fin = largeur_px(tbl, line, larg)
+                except ValueError:
+                    continue
+                if debut >= limite or (j == len(lines) and fin >= limite):
+                    err.append(f"M{idx:03d} page {n} ligne {j} : {fin} pixels, maximum {limite - 1} "
+                               f"(cadre de {cases} cases) : {line[:40]!r}")
+    return err
+
+
 def check(msgs, tbl, ref=None, jtbl=None, max_bytes=0x8000 - 2 * N2):
     """Controles structure / octets / place. Renvoie (erreurs, infos). Mise en page : voir check_layout."""
     err, info = [], []

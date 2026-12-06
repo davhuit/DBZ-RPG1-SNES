@@ -57,7 +57,7 @@ import intro
 import titre
 import vwf
 from check import largeurs_vwf, run_checks
-from extract_dialogues import END, N, PTR, parse_script, rebuild
+from extract_dialogues import END, N, PTR, parse_script, rebuild, untranslated
 from lzss import compress, decompress
 from tbl import Table
 
@@ -200,6 +200,9 @@ def main():
             jtbl2 = Table(a.jap_table)
         if not a.skip_check:
             err2, info2 = bloc2.check(msgs2, tbl, ref2, jtbl2, BANK_SIZE - bloc2.N2 * 2)
+            larg2 = None if a.sans_vwf else largeurs_vwf(a.font)
+            if larg2 is not None and jtbl2 is not None:          # script FR : mise en page en pixels
+                err2 += bloc2.check_layout(msgs2, tbl, larg2, untranslated(msgs2, ref2))
             for line in info2:
                 print(line)
             if err2:

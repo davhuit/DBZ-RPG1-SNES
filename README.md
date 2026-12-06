@@ -48,6 +48,8 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   (`script/cartes_fr.txt`). Écran des cartes : cadre de la liste élargi de 10 à 12 cases, et cadre de
   description effacé sur 17 colonnes au lieu de 16 (il restait des caractères fantômes avec la VWF) ; cadre
   en haut à droite élargi de 10 à 12 cases, portrait de la carte et case « xxPt » décalés de 2 colonnes. Testé en jeu.
+- **Cadres des menus de la carte** : menu principal élargi de 8 à 12 cases, sous-menu de la dernière option de
+  10 à 21 cases (largeurs prises sur un modèle de traduction des menus, textes encore à traduire).
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 

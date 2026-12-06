@@ -27,6 +27,8 @@ Etapes :
   7. cadre des dialogues elargi de 2 tuiles et decale d'une tuile a gauche (0x16112) : 21 glyphes par ligne.
   8. curseur de la boutique d'Uranai Baba (menu Achat/Vente, M043) decale d'une colonne a gauche (0xD608) : patch obligatoire.
   9. curseur du menu d'entrainement (Yamcha) : meme patch, valeur d'origine conservee, reglable (0xD54D).
+  9b. cadres des menus de la carte (table des cadres 0x160F2, 4 octets : largeur, hauteur, position) : menu
+     principal 8 -> 12 cases, sous-menu de la derniere option 10 -> 21 cases (CADRES_MENUS).
 Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM d'origine.
  10. BLOC 2 (combat, objets, PNJ de la carte, menus, narration : 490 messages, 576 pointeurs) : table + textes
      recopies en $21:8000 (0x108000) ; les 7 entrees de sous-tables (table d'entrees 0x38F16, entrees 0,1,3-7)
@@ -106,6 +108,14 @@ CURSOR_NEW = bytes.fromhex("A2 2E 06")                               # LDX #$062
 CURSOR_ENTR = 0xD54C
 CURSOR_ENTR_OLD = bytes.fromhex("A2 68 06 8E 28 07")   # LDX #$0668 + STX $0728
 CURSOR_ENTR_NEW = bytes.fromhex("A2 68 06")             # LDX #$0668 (valeur d'origine, inchangee)
+# --- CADRES DES MENUS DE LA CARTE ------------------------------------------------------------------------------
+# Table des cadres en $02:E0F2 (0x160F2), 4 octets par cadre : largeur, hauteur, position dans la tilemap (2 octets),
+# numero du cadre = $0D66. Largeurs prises sur un modele de traduction (textes des menus a venir, largeur fixe).
+# (offset, octets d'origine, octets nouveaux) ; ecran des cartes : voir cartes.py.
+CADRES_MENUS = [
+    (0x160F2, bytes.fromhex("08 0B 84 04"), bytes([0x0C])),   # cadre $00 : menu principal (Discuter...), col. 2-13
+    (0x160F6, bytes.fromhex("0A 0C 54 04"), bytes([0x15])),   # cadre $01 : sous-menu de « Menu », col. 10-30
+]
 FONT_OFFSET = 0x40000        # bloc LZSS de la police (1bpp, 768 tuiles 8x8)
 FONT_DEFAULT = "font_decompresse_fr_v2.bin"
 # Codes de glyphes d'interface a ne pas casser (glyphe du code c = octets 16c..16c+15 de la police) (menus, objets...) : 8A-8E, C8-CB, E8-EF, 3E, CC, 7B
@@ -301,6 +311,14 @@ def main():
         sys.exit(1)
     rom[CURSOR_ENTR:CURSOR_ENTR + len(CURSOR_ENTR_NEW)] = CURSOR_ENTR_NEW
 
+    # Cadres des menus de la carte (voir CADRES_MENUS plus haut).
+    for o, ancien, nouveau in CADRES_MENUS:
+        if bytes(rom[o:o + len(ancien)]) != ancien:
+            print(f"Cadre de menu en 0x{o:X} = {bytes(rom[o:o + len(ancien)]).hex(' ').upper()}, "
+                  f"{ancien.hex(' ').upper()} attendu. Arrêt.")
+            sys.exit(1)
+        rom[o:o + len(nouveau)] = nouveau
+
     # Intro (texte defilant apres l'ecran-titre) : voir intro.py.
     intro_verif = None
     intro_msg = "Intro : japonaise d'origine, inchangée."
@@ -392,6 +410,7 @@ def main():
         expected[BANK_BYTE - bloc2.ENTRIES] = NEW_BANK            # entree 2 (bloc 1) : banque $20
         ok = ok and back[bloc2.ENTRIES:bloc2.ENTRIES + len(entries2)] == bytes(expected)
     ok = ok and back[CURSOR_ENTR:CURSOR_ENTR + len(CURSOR_ENTR_NEW)] == CURSOR_ENTR_NEW
+    ok = ok and all(back[o:o + len(n)] == n for o, _, n in CADRES_MENUS)
     if font_data is not None:
         ok = ok and decompress(back, FONT_OFFSET)[0] == font_data
     if intro_verif is not None:
@@ -409,6 +428,7 @@ def main():
           + " ; cadre des dialogues élargi.")
     print("Curseur de la boutique d'Uranai Baba (Achat/Vente) décalé d'une colonne à gauche (LDX #$062E en $01:D607).")
     print(f"Curseur du menu d'entraînement (Yamcha) : LDX #${CURSOR_ENTR_NEW[1] | (CURSOR_ENTR_NEW[2] << 8):04X} en $01:D54C.")
+    print("Cadres des menus de la carte : menu principal 12 cases, sous-menu de « Menu » 21 cases.")
     print(bloc2_msg)
     print(font_msg)
     print(intro_msg)

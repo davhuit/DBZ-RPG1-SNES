@@ -32,9 +32,15 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - **Curseurs de menu** (patchés par le build et testés en jeu) :
   - boutiques : premier menu (Achat / Vente), flèche décalée d'une colonne pour ne plus recouvrir le texte ;
   - menu d'entraînement (Yamcha).
+- **Police à largeur variable (VWF)** dans les boîtes de dialogue (carte et scènes) : chaque lettre prend
+  sa largeur réelle au lieu d'une case fixe de 8 pixels. Code repris de l'outil d'un ami (`dbz_fr.py`), avec
+  deux corrections : une accroche décalée d'un octet (`$05:F855`) et la 1re ligne d'un message qui commence
+  par un nom de locuteur, qui disparaissait. Testée en jeu. Les menus restent en largeur fixe.
 
 **En cours / à faire**
 - Traduction du bloc 2 (`script/dialogues2_fr.txt`), en mesurant la largeur de chaque type de boîte.
+- VWF : faire compter `check.py` en pixels (les lignes peuvent maintenant contenir plus de lettres) ;
+  vérifier les messages affichés sur les écrans où la VWF ne s'active pas (écran des cartes, combat ?).
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.
 - Traduction définitive du texte de l'intro (`script/intro_fr.txt`).
@@ -54,10 +60,11 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | Fichier | Rôle |
 |---|---|
 | `build.bat` | Lance le build en double-clic (script FR s'il existe, sinon JAP). |
-| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro et l'écran-titre, recalcule le checksum et relit le résultat. |
+| `build.py` | Construit la ROM FR : vérifie la ROM, encode les textes, déplace le bloc 1 en `$20:8000` et le bloc 2 en `$21:8000`, élargit le cadre des dialogues (21×5), insère la police FR, applique les patchs de curseur (boutique, entraînement), insère l'intro et l'écran-titre, ajoute la VWF, recalcule le checksum et relit le résultat. |
 | `check.py` | Vérifie un script de dialogues avant le build : structure, pointeurs, codes, largeur des lignes, lignes par page, place disponible. |
 | `intro.py` | Intro : extraction du texte japonais, contrôle du texte FR, police de l'intro, recompression et insertion (appelé par `build.py`). |
 | `titre.py` | Écran-titre : export des graphismes en BMP, conversion BMP → tuiles, recompression, insertion, passage à 12 boules (appelé par `build.py`). |
+| `vwf.py` | Police à largeur variable des boîtes de dialogue : code 65816 ajouté en banque `$38`, police et largeurs (appelé par `build.py` ; `--sans-vwf` pour s'en passer). `py vwf.py largeurs` affiche la largeur de chaque caractère. |
 | `bloc2.py` | Bloc de messages n°2 (combat, objets, PNJ de la carte, menus, narration) : extraction, contrôle, reconstruction et déplacement. |
 | `tbl.py` | Table de caractères : conversion octets ↔ texte (utilisé par tous les autres scripts). |
 | `lzss.py` | Compression / décompression LZSS du jeu (police). |
@@ -110,6 +117,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `blocs/titre_jaune_fr.bmp` | Titre jaune en français (160×40), réinséré par le build. ⚠️ **Image provisoire, uniquement pour tester.** |
 | `blocs/titre_roses_jap.bmp`, `blocs/titre_roses_jap.bin` | Boules roses d'origine (10 boules, image 160×16 et bloc décompressé, référence). |
 | `blocs/titre_roses_fr.bmp` | Boules roses en français (12 boules, 192×16), réinsérées par le build. ⚠️ **Image provisoire, uniquement pour tester.** |
+| `blocs/largeurs_vwf.txt` | Largeur de chaque caractère en VWF (pixels, espace compris), modifiable : `XX=n` (code hexa). Une ligne supprimée = largeur recalculée depuis la police. |
 | `blocs/police_jap.bin`, `blocs/police_fr.bin` | Polices décompressées (essais). |
 | `blocs/bloc_*.bin` | Blocs extraits de la ROM pendant des essais (intro, graphismes) ; `bloc_005EA7_fr.bin` = version modifiée. |
 

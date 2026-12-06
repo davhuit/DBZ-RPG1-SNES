@@ -82,7 +82,7 @@ def rebuild(msgs, tbl, jtbl=None, ref=None, base=0x8000):
     for idx, ptrs, text, term in msgs:
         data = (jtbl if idx in jap else tbl).encode(text) + (TERM if term else b"")
         if addr + len(data) > 0x10000:
-            raise ValueError("Le bloc 2 depasse la banque (adresse 16 bits).")
+            raise ValueError("Le bloc 2 dépasse la banque (adresse 16 bits).")
         for p in ptrs:
             if not 0 <= p < N2:
                 raise ValueError(f"M{idx:03d} : pointeur {p} hors de 0-{N2 - 1}.")
@@ -104,7 +104,7 @@ def new_entries(rom, bank, base=0x8000):
     """
     cur = bytes(rom[ENTRIES:ENTRIES + 3 * N_ENTRIES])
     if cur != ENTRIES_OLD:
-        raise ValueError(f"Table d'entrees en 0x{ENTRIES:X} = {cur.hex(' ').upper()}, "
+        raise ValueError(f"Table d'entrées en 0x{ENTRIES:X} = {cur.hex(' ').upper()}, "
                          f"{ENTRIES_OLD.hex(' ').upper()} attendu.")
     out = bytearray(cur)
     for e in range(N_ENTRIES):
@@ -113,7 +113,7 @@ def new_entries(rom, bank, base=0x8000):
         adr = cur[3 * e] | (cur[3 * e + 1] << 8)
         idx, rest = divmod(adr - BASE2_OLD, 2)
         if cur[3 * e + 2] != BANK2_OLD or rest or not 0 <= idx < N2:
-            raise ValueError(f"Entree {e} ({cur[3 * e:3 * e + 3].hex(' ').upper()}) : pas une sous-table du bloc 2.")
+            raise ValueError(f"Entrée {e} ({cur[3 * e:3 * e + 3].hex(' ').upper()}) : pas une sous-table du bloc 2.")
         out[3 * e:3 * e + 2] = (base + 2 * idx).to_bytes(2, "little")
         out[3 * e + 2] = bank
     return bytes(out)
@@ -124,7 +124,7 @@ def check(msgs, tbl, ref=None, jtbl=None, max_bytes=0x8000 - 2 * N2):
     err, info = [], []
     ids = [m[0] for m in msgs]
     if ids != sorted(set(ids)):
-        err.append("Structure : blocs @M en double ou dans le desordre.")
+        err.append("Structure : blocs @M en double ou dans le désordre.")
     from collections import Counter
     seen = Counter(p for m in msgs for p in m[1])
     bad = sorted(p for p in seen if not 0 <= p < N2)
@@ -138,21 +138,21 @@ def check(msgs, tbl, ref=None, jtbl=None, max_bytes=0x8000 - 2 * N2):
         err.append(f"Structure : {len(multi)} pointeur(s) utilise(s) plusieurs fois : {multi[:12]}")
     for k, m in enumerate(msgs):
         if not m[3] and (k + 1 >= len(msgs) or msgs[k + 1][0] != m[0] + 1):
-            err.append(f"M{m[0]:03d} : message 'suite' qui doit etre directement suivi de M{m[0] + 1:03d}.")
+            err.append(f"M{m[0]:03d} : message 'suite' qui doit être directement suivi de M{m[0] + 1:03d}.")
     if ref is not None:
         refd = {m[0]: m for m in ref}
         if ids != [m[0] for m in ref]:
-            err.append(f"Structure : indices differents du japonais ({len(msgs)} contre {len(ref)}).")
+            err.append(f"Structure : indices différents du japonais ({len(msgs)} contre {len(ref)}).")
         for idx, ptrs, text, term in msgs:
             r = refd.get(idx)
             if r is None:
                 continue
             if sorted(ptrs) != sorted(r[1]):
-                err.append(f"M{idx:03d} : pointeurs {ptrs} differents du japonais {r[1]}.")
+                err.append(f"M{idx:03d} : pointeurs {ptrs} différents du japonais {r[1]}.")
             if term != r[3]:
-                err.append(f"M{idx:03d} : marque 'suite' differente du japonais.")
+                err.append(f"M{idx:03d} : marque 'suite' différente du japonais.")
         done = sum(1 for m in msgs if m[0] in refd and m[2] != refd[m[0]][2])
-        info.append(f"Bloc 2 : messages modifies par rapport au japonais : {done} / {len(msgs)}")
+        info.append(f"Bloc 2 : messages modifiés par rapport au japonais : {done} / {len(msgs)}")
     jap = untranslated(msgs, ref) if jtbl is not None else set()
     total = 0
     for idx, ptrs, text, term in msgs:
@@ -168,9 +168,9 @@ def check(msgs, tbl, ref=None, jtbl=None, max_bytes=0x8000 - 2 * N2):
         total += len(body) + (2 if term else 0)
         first, probs = scan(body + TERM if term else body)
         if term and first is not None and first != len(body):
-            err.append(f"{tag} : FF FF lu a l'octet {first} sur {len(body)} (ligne vide ou retour a la ligne final ?).")
+            err.append(f"{tag} : FF FF lu à l'octet {first} sur {len(body)} (ligne vide ou retour à la ligne final ?).")
         if not term and not body.endswith(b"\xfe\xff\xff"):
-            err.append(f"{tag} : un message 'suite' doit finir par [Pause] puis un retour a la ligne.")
+            err.append(f"{tag} : un message 'suite' doit finir par [Pause] puis un retour à la ligne.")
         for pos, msg in probs:
             err.append(f"{tag} : octet {pos} : {msg}")
     info.append(f"Bloc 2 : taille des textes {total} octets (japonais : {END2 - START2 + 1}, "
@@ -190,8 +190,8 @@ def main():
     for w in tbl.warnings:
         print("Table :", w)
     cur = bytes(rom[ENTRIES:ENTRIES + 3 * N_ENTRIES])
-    print(f"Table d'entrees en 0x{ENTRIES:X} : " + ("conforme." if cur == ENTRIES_OLD else
-                                                    f"DIFFERENTE : {cur.hex(' ').upper()}"))
+    print(f"Table d'entrées en 0x{ENTRIES:X} : " + ("conforme." if cur == ENTRIES_OLD else
+                                                    f"DIFFÉRENTE : {cur.hex(' ').upper()}"))
     msgs = read_messages(rom)
     bad = []
     for idx, (o, users, body, term) in enumerate(msgs):
@@ -203,20 +203,20 @@ def main():
             print(f"Message {idx} : {e}")
     suites = [i for i, m in enumerate(msgs) if not m[3]]
     shared = sum(1 for m in msgs if len(m[1]) > 1)
-    print(f"{len(msgs)} messages, {N2} pointeurs ({shared} messages a pointeur partage). "
+    print(f"{len(msgs)} messages, {N2} pointeurs ({shared} messages à pointeur partagé). "
           f"Messages sans terminateur : {suites if suites else 'aucun'}")
     print(f"Messages qui ne font pas l'aller-retour : {bad if bad else 'aucun'}")
     write_script(out, msgs, tbl)
-    print(f"Ecrit : {out}")
+    print(f"Écrit : {out}")
     rebuilt, places = rebuild(parse_script(out), tbl, base=BASE2_OLD)
     original = rom[PTR2:END2 + 1]
     if rebuilt == original:
-        print(f"ALLER-RETOUR OK : table + textes reconstruits identiques a la ROM ({len(original)} octets).")
+        print(f"ALLER-RETOUR OK : table + textes reconstruits identiques à la ROM ({len(original)} octets).")
         return
     d = next((i for i in range(min(len(rebuilt), len(original))) if rebuilt[i] != original[i]),
              min(len(rebuilt), len(original)))
-    print(f"ALLER-RETOUR ECHEC : {len(rebuilt)} octets reconstruits pour {len(original)} attendus, "
-          f"premier ecart a l'offset 0x{PTR2 + d:05X}.")
+    print(f"ALLER-RETOUR ÉCHEC : {len(rebuilt)} octets reconstruits pour {len(original)} attendus, "
+          f"premier écart à l'offset 0x{PTR2 + d:05X}.")
     print("  attendu :", original[max(0, d - 6):d + 10].hex(" "))
     print("  obtenu  :", rebuilt[max(0, d - 6):d + 10].hex(" "))
     sys.exit(1)

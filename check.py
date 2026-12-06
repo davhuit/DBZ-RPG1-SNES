@@ -46,7 +46,7 @@ def scan(data):
             i += 2
         elif b == 0xFE:
             if nxt != 0xFF:
-                probs.append((i, "FE isole (pas suivi de FF) : la pause s'ecrit [Pause]"))
+                probs.append((i, "FE isolé (pas suivi de FF) : la pause s'écrit [Pause]"))
             i += 2 if nxt == 0xFF else 1
         elif b == 0xFF and nxt == 0xFF:
             return i, probs
@@ -95,7 +95,7 @@ def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=
     # ---------------------------------------------------------------- structure
     ids = [m[0] for m in msgs]
     if ids != sorted(set(ids)):
-        err.append("Structure : blocs @M en double ou dans le desordre (le build suit l'ordre du fichier).")
+        err.append("Structure : blocs @M en double ou dans le désordre (le build suit l'ordre du fichier).")
     seen = Counter(p for m in msgs for p in m[1])
     bad = sorted(p for p in seen if not 0 <= p < N)
     missing = [p for p in range(N) if seen[p] == 0]
@@ -108,23 +108,23 @@ def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=
         err.append(f"Structure : {len(multi)} pointeur(s) utilise(s) plusieurs fois : {multi[:12]}")
     for k, m in enumerate(msgs):
         if not m[3] and (k + 1 >= len(msgs) or msgs[k + 1][0] != m[0] + 1):
-            err.append(f"M{m[0]:03d} : message 'suite' qui doit etre directement suivi de M{m[0] + 1:03d}.")
+            err.append(f"M{m[0]:03d} : message 'suite' qui doit être directement suivi de M{m[0] + 1:03d}.")
 
     refd = {}
     if ref is not None:
         refd = {m[0]: m for m in ref}
         if ids != [m[0] for m in ref]:
-            err.append(f"Structure : les indices de messages different du japonais ({len(msgs)} contre {len(ref)}).")
+            err.append(f"Structure : les indices de messages diffèrent du japonais ({len(msgs)} contre {len(ref)}).")
         for idx, ptrs, text, term in msgs:
             r = refd.get(idx)
             if r is None:
                 continue
             if sorted(ptrs) != sorted(r[1]):
-                err.append(f"M{idx:03d} : pointeurs {ptrs} differents du japonais {r[1]}.")
+                err.append(f"M{idx:03d} : pointeurs {ptrs} différents du japonais {r[1]}.")
             if term != r[3]:
-                err.append(f"M{idx:03d} : marque 'suite' differente du japonais.")
+                err.append(f"M{idx:03d} : marque 'suite' différente du japonais.")
         done = sum(1 for m in msgs if m[0] in refd and m[2] != refd[m[0]][2])
-        info.append(f"Messages modifies par rapport au japonais : {done} / {len(msgs)}")
+        info.append(f"Messages modifiés par rapport au japonais : {done} / {len(msgs)}")
 
     # ---------------------------------------------------------------- octets et mise en page
     total = 0
@@ -147,17 +147,17 @@ def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=
             first, probs = scan(body + TERM)
             if first is not None and first != len(body):
                 if first == len(body) - 1:
-                    err.append(f"{tag} : retour a la ligne juste avant la fin du message "
+                    err.append(f"{tag} : retour à la ligne juste avant la fin du message "
                                "(FF suivi de FF FF : le jeu lirait la fin trop tot).")
                 else:
-                    err.append(f"{tag} : FF FF lu a l'octet {first} sur {len(body)} : "
-                               "ligne vide dans le message (deux retours a la ligne de suite).")
+                    err.append(f"{tag} : FF FF lu à l'octet {first} sur {len(body)} : "
+                               "ligne vide dans le message (deux retours à la ligne de suite).")
         else:
             first, probs = scan(body)
             if first is not None:
-                err.append(f"{tag} : FF FF lu a l'octet {first} dans un message 'suite' : ligne vide ?")
+                err.append(f"{tag} : FF FF lu à l'octet {first} dans un message 'suite' : ligne vide ?")
             if not body.endswith(b"\xfe\xff\xff"):
-                err.append(f"{tag} : un message 'suite' doit finir par [Pause] puis un retour a la ligne (FE FF FF).")
+                err.append(f"{tag} : un message 'suite' doit finir par [Pause] puis un retour à la ligne (FE FF FF).")
         for pos, msg in probs:
             err.append(f"{tag} : octet {pos} : {msg}")
 
@@ -167,8 +167,8 @@ def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=
             if page.strip("\n") == "":
                 continue                      # fin d'un message 'suite' : [Pause] puis retour a la ligne
             if tagged and page.startswith("\n"):
-                err.append(f"{tag} page {n} : retour a la ligne juste apres le nom du locuteur "
-                           "(deja implicite dans le code).")
+                err.append(f"{tag} page {n} : retour à la ligne juste après le nom du locuteur "
+                           "(déjà implicite dans le code).")
             lines = page.split("\n")
             if len(lines) > max_lines:
                 err.append(f"{tag} page {n} : {len(lines)} lignes (maximum {max_lines}).")
@@ -180,21 +180,21 @@ def run_checks(msgs, tbl, ref=None, width=21, max_lines=5, max_bytes=None, jtbl=
     # ---------------------------------------------------------------- place
     info.append(f"Taille des textes : {total} octets (japonais : {ORIG_TEXT_BYTES}, {total - ORIG_TEXT_BYTES:+d}).")
     if total > ORIG_TEXT_BYTES:
-        info.append("Plus long que la place d'origine : le texte devra etre deplace (ROM etendue).")
+        info.append("Plus long que la place d'origine : le texte va être déplacé (ROM étendue).")
     if max_bytes is not None and total > max_bytes:
         err.append(f"Place : textes de {total} octets, limite {max_bytes} (+{total - max_bytes}).")
     return err, info
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Verifie un script de dialogues avant construction.")
+    ap = argparse.ArgumentParser(description="Vérifie un script de dialogues avant construction.")
     ap.add_argument("script")
     ap.add_argument("tbl")
-    ap.add_argument("--ref", help="script japonais de reference (structure et progression)")
+    ap.add_argument("--ref", help="script japonais de référence (structure et progression)")
     ap.add_argument("--width", type=int, default=21)
     ap.add_argument("--lines", type=int, default=5)
     ap.add_argument("--max-bytes", type=lambda s: int(s, 0), default=None)
-    ap.add_argument("--show", type=int, default=40, help="nombre maximal d'erreurs affichees")
+    ap.add_argument("--show", type=int, default=40, help="nombre maximal d'erreurs affichées")
     ap.add_argument("--jap-table", help="table japonaise pour les messages non traduits (avec --ref)")
     a = ap.parse_args()
 
@@ -205,7 +205,7 @@ def main():
         msgs = parse_script(a.script)
         ref = parse_script(a.ref) if a.ref else None
     except (ValueError, StopIteration, IndexError, OSError) as e:
-        print(f"Fichier illisible ou en-tete @M mal forme : {e!r}")
+        print(f"Fichier illisible ou en-tête @M mal formé : {e!r}")
         sys.exit(1)
 
     jtbl = Table(a.jap_table) if a.jap_table and ref is not None else None
@@ -218,7 +218,7 @@ def main():
     if len(err) > a.show:
         print(f"... et {len(err) - a.show} autre(s) erreur(s) (--show {len(err)} pour tout voir).")
     if err:
-        print(f"\nECHEC : {len(err)} erreur(s). Ne pas construire.")
+        print(f"\nÉCHEC : {len(err)} erreur(s). Ne pas construire.")
         sys.exit(1)
     print("\nOK : aucune erreur.")
 

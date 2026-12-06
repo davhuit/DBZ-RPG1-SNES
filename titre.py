@@ -167,7 +167,7 @@ def lire_bmp(chemin, pal):
     off = struct.unpack_from('<I', d, 10)[0]
     hsz, w, h, _, bpp, comp = struct.unpack_from('<IiiHHI', d, 14)
     if comp not in (0, 3):
-        raise ValueError('%s : BMP compresse non gere (enregistrer sans compression)' % chemin)
+        raise ValueError('%s : BMP compressé non géré (enregistrer sans compression)' % chemin)
     bas_en_haut = h > 0
     h = abs(h)
     avert = []
@@ -176,7 +176,7 @@ def lire_bmp(chemin, pal):
         tab = d[14 + hsz:14 + hsz + 4 * ncol]
         couleurs = [(tab[4 * i + 2], tab[4 * i + 1], tab[4 * i]) for i in range(ncol)]
     elif bpp not in (24, 32):
-        raise ValueError('%s : BMP %d bits non gere (8, 24 ou 32 bits)' % (chemin, bpp))
+        raise ValueError('%s : BMP %d bits non géré (8, 24 ou 32 bits)' % (chemin, bpp))
     ligne = ((w * bpp + 31) // 32) * 4
     cache, approx = {}, set()
 
@@ -204,7 +204,7 @@ def lire_bmp(chemin, pal):
                 row.append(index((d[o + 2], d[o + 1], d[o])))
         px.append(row)
     if approx:
-        avert.append('%s : %d couleur(s) hors palette remplacee(s) par la plus proche' % (chemin, len(approx)))
+        avert.append('%s : %d couleur(s) hors palette remplacée(s) par la plus proche' % (chemin, len(approx)))
     return (w, h), px, avert
 
 
@@ -228,8 +228,8 @@ def extraire(rom, dossier):
                     for y in range(16):
                         px[y][case * 16:case * 16 + 16] = vide[y]
             ecrire_bmp(fr, px, pal)
-        print('%s : %dx%d, %d octets decompresses -> titre_%s_jap.bmp/.bin%s'
-              % (e['nom'], e['largeur'], e['hauteur'], len(bloc), nom, ' + titre_%s_fr.bmp (a modifier)' % nom if cree else ''))
+        print('%s : %dx%d, %d octets décompressés -> titre_%s_jap.bmp/.bin%s'
+              % (e['nom'], e['largeur'], e['hauteur'], len(bloc), nom, ' + titre_%s_fr.bmp (à modifier)' % nom if cree else ''))
 
 
 def appliquer(rom, dossier='blocs'):
@@ -238,9 +238,9 @@ def appliquer(rom, dossier='blocs'):
     ecritures, messages, fin = [], [], ZONE_LIBRE
     for nom, e in ELEMENTS.items():
         if rom[e['ldx']] != 0xA2 or rom[e['ptr'][1] - 1] != 0xA9:
-            raise ValueError('ecran-titre %s : code inattendu en 0x%X' % (nom, e['ldx']))
+            raise ValueError('écran-titre %s : code inattendu en 0x%X' % (nom, e['ldx']))
         if _lire_ptr(rom, e['ptr']) != e['place']:
-            raise ValueError('ecran-titre %s : pointeur deja modifie' % nom)
+            raise ValueError('écran-titre %s : pointeur déjà modifié' % nom)
         jap, taille = decompresser(rom, e['place'])
         bmp = os.path.join(dossier, 'titre_%s_fr.bmp' % nom)
         binf = os.path.join(dossier, 'titre_%s_fr.bin' % nom)
@@ -259,30 +259,30 @@ def appliquer(rom, dossier='blocs'):
             if len(bloc) != len(jap) and not douze:
                 raise ValueError('%s : %d octets, %d attendus' % (binf, len(bloc), len(jap)))
         else:
-            messages.append('Ecran-titre %s : japonais d\'origine (pas de titre_%s_fr.bmp).' % (e['nom'], nom))
+            messages.append('Écran-titre %s : japonais d\'origine (pas de titre_%s_fr.bmp).' % (e['nom'], nom))
             continue
         messages += avert
         if douze:
             for pc, old, new in PATCH12:
                 if bytes(rom[pc:pc + len(old)]) != old:
-                    raise ValueError('ecran-titre : code inattendu en 0x%X (12 boules)' % pc)
+                    raise ValueError('écran-titre : code inattendu en 0x%X (12 boules)' % pc)
             if any(b != 0xFF for b in rom[TABLE12:TABLE12 + len(_table12())]):
-                raise ValueError('ecran-titre : la zone 0x%X (table des 12 boules) n\'est pas libre' % TABLE12)
+                raise ValueError('écran-titre : la zone 0x%X (table des 12 boules) n\'est pas libre' % TABLE12)
         if bloc == jap:
-            messages.append('Ecran-titre %s : %s identique au japonais, rien a changer.' % (e['nom'], source))
+            messages.append('Écran-titre %s : %s identique au japonais, rien à changer.' % (e['nom'], source))
             continue
         comp = compress(bloc)
         if decompresser(comp, 0)[0] != bloc:
-            raise ValueError('ecran-titre %s : relecture de la compression differente' % nom)
+            raise ValueError('écran-titre %s : relecture de la compression différente' % nom)
         if len(comp) <= taille:
             pc = e['place']
         else:
             pc = fin
             if any(b != 0xFF for b in rom[pc:pc + len(comp)]):
-                raise ValueError('ecran-titre : la zone 0x%X n\'est pas libre' % pc)
+                raise ValueError('écran-titre : la zone 0x%X n\'est pas libre' % pc)
             fin = (pc + len(comp) + 0xF) & ~0xF
         ecritures.append((e, pc, comp, bloc, douze))
-        messages.append('Ecran-titre %s : %s, %d octets compresses en 0x%X (place d\'origine %d)'
+        messages.append('Écran-titre %s : %s, %d octets compressés en 0x%X (place d\'origine %d)'
                         % (e['nom'], source, len(comp), pc, taille))
     for e, pc, comp, _, douze in ecritures:
         rom[pc:pc + len(comp)] = comp
@@ -291,7 +291,7 @@ def appliquer(rom, dossier='blocs'):
             rom[TABLE12:TABLE12 + len(_table12())] = _table12()
             for p, _, new in PATCH12:
                 rom[p:p + len(new)] = new
-            messages.append('Ecran-titre : 12 boules (table en $00:FCF0, routine $00:ACCE patchee)')
+            messages.append('Écran-titre : 12 boules (table en $00:FCF0, routine $00:ACCE patchée)')
 
     def verif(back):
         ok = all(decompresser(back, _lire_ptr(back, e['ptr']))[0] == bloc for e, _, _, bloc, _ in ecritures)

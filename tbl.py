@@ -33,20 +33,20 @@ class Table:
                 try:
                     b = bytes.fromhex(key.strip())
                 except ValueError:
-                    self.warnings.append(f"ligne {n} ignoree (cle non hexadecimale) : {line!r}")
+                    self.warnings.append(f"ligne {n} ignorée (clé non hexadécimale) : {line!r}")
                     continue
                 if not b or b == TERM:
                     continue
                 disp = self._display(val)
                 if disp == "":
-                    self.warnings.append(f"ligne {n} ignoree (valeur vide, espace final supprime ?) : {line!r}")
+                    self.warnings.append(f"ligne {n} ignorée (valeur vide, espace final supprimé ?) : {line!r}")
                     continue
                 if b in self.dec:
-                    self.warnings.append(f"ligne {n} : code {b.hex().upper()} deja defini, ignore")
+                    self.warnings.append(f"ligne {n} : code {b.hex().upper()} déjà défini, ignoré")
                     continue
                 self.dec[b] = disp
                 if disp in self.enc:
-                    self.warnings.append(f"ligne {n} : le texte {disp!r} existe deja pour "
+                    self.warnings.append(f"ligne {n} : le texte {disp!r} existe déjà pour "
                                          f"{self.enc[disp].hex().upper()}, {b.hex().upper()} ne sera jamais encode")
                 else:
                     self.enc[disp] = b
@@ -93,7 +93,7 @@ class Table:
                     i += n
                     break
             else:
-                raise ValueError(f"Caractere inconnu {text[i]!r} (U+{ord(text[i]):04X}) : "
+                raise ValueError(f"Caractère inconnu {text[i]!r} (U+{ord(text[i]):04X}) : "
                                  f"...{text[max(0, i - 12):i]!r} >>{text[i]!r}<< {text[i + 1:i + 12]!r}")
         return bytes(out)
 

@@ -8,9 +8,9 @@ Usage : py build.py ROM.sfc TABLE.tbl SCRIPT.txt [-o out/DBZ-FR.sfc] [--ref scri
                     [--script2 script/dialogues2_fr.txt] [--ref2 script/dialogues2_jap.txt]
                     [--sans-bloc2] [--garder-ancien2]
                     [--intro script/intro_fr.txt] [--police-intro blocs/police_intro_fr.bin] [--sans-intro]
-                    [--sans-titre]
+                    [--sans-titre] [--sans-vwf]
 
-Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py et titre.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
+Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, titre.py et vwf.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
 
 Etapes :
   1. verifie la ROM d'origine (1 048 576 octets, CRC32 ADE7B968) ;
@@ -41,6 +41,10 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      (boules roses) different du japonais, l'image est convertie en tuiles, recompressee et reinseree a sa
      place d'origine (0x56400 / 0x674A) ou en 0x1E0000 si elle ne tient plus (pointeur modifie).
      Images de depart : py titre.py extraire DBZ-RPG1-JAP.sfc blocs. --sans-titre : ecran-titre japonais.
+ 13. VWF (vwf.py, police a largeur variable des boites de texte en jeu, reprise de dbz_fr.py) : code + police
+     VWF + largeurs en banque $38 (0x1C0000), 17 accroches dans le code du jeu. Largeurs calculees depuis la
+     police FR (reglages a la main : blocs/largeurs_vwf.txt). Ignoree sans police FR ou en japonais.
+     --sans-vwf : largeur fixe d'origine.
 """
 import argparse
 import os
@@ -50,6 +54,7 @@ import zlib
 import bloc2
 import intro
 import titre
+import vwf
 from check import run_checks
 from extract_dialogues import END, N, PTR, parse_script, rebuild
 from lzss import compress, decompress
@@ -74,7 +79,8 @@ FRAME_NEW = bytes.fromhex("1E0C8204")
 # offset ROM 0xD607), juste avant "JSL $01D54F". Decalage dans le tampon = 2*(ligne*32 + colonne) :
 # $0630 = colonne de carte 24 (colonne de texte 15), $062E = colonne de carte 23 (colonne de texte 14).
 # On decale d'une colonne a gauche pour que la fleche ne recouvre plus la 1re lettre de "Achat".
-# Pour retoucher : changer CURSOR_NEW (ex. A2 2C 06 = 2 colonnes a gauche). Autres menus a curseur (M050 Oui/Non,
+# Pour retoucher : changer CURSOR_NEW, octet du milieu : +2 = 1 colonne a droite, -2 = 1 colonne a gauche
+# (ex. A2 30 06 = position d'origine, A2 2C 06 = 2 colonnes a gauche). Autres menus a curseur (M050 Oui/Non,
 # M183 fusion) : meme routine $01D54F mais autres LDX ailleurs dans la ROM (patch_curseur.py liste les appels).
 CURSOR = 0xD607
 CURSOR_OLD = bytes.fromhex("A2 30 06 22 4F D5 01 AD 47 00 10 7A")   # LDX #$0630 + JSL $01D54F + LDA $0047 + BPL
@@ -97,41 +103,42 @@ PROTEGES = list(range(0x8A, 0x8F)) + list(range(0xC8, 0xCC)) + list(range(0xE8, 
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Construit la ROM a partir d'un script de dialogues.")
+    ap = argparse.ArgumentParser(description="Construit la ROM à partir d'un script de dialogues.")
     ap.add_argument("rom")
     ap.add_argument("tbl")
     ap.add_argument("script")
     ap.add_argument("-o", "--out", default=os.path.join("out", "DBZ-FR.sfc"))
-    ap.add_argument("--ref", help="script japonais de reference pour check.py")
-    ap.add_argument("--width", type=int, default=21, help="glyphes par ligne (cadre elargi : 21)")
+    ap.add_argument("--ref", help="script japonais de référence pour check.py")
+    ap.add_argument("--width", type=int, default=21, help="glyphes par ligne (cadre élargi : 21)")
     ap.add_argument("--lines", type=int, default=5)
     ap.add_argument("--max-bytes", type=lambda s: int(s, 0), default=BANK_SIZE - N * 2)
     ap.add_argument("--skip-check", action="store_true")
     ap.add_argument("--garder-ancien", action="store_true")
-    ap.add_argument("--font", default=FONT_DEFAULT, help="police FR decompressee (6144 octets)")
+    ap.add_argument("--font", default=FONT_DEFAULT, help="police FR décompressée (6144 octets)")
     ap.add_argument("--sans-police", action="store_true", help="garde la police japonaise d'origine")
     ap.add_argument("--jap-table", default="ma_table.tbl",
                     help="table japonaise : encode les messages encore identiques au japonais (avec --ref)")
-    ap.add_argument("--script2", help="script du bloc 2 (defaut : script/dialogues2_fr.txt puis ..._jap.txt)")
-    ap.add_argument("--ref2", help="script japonais de reference du bloc 2 (defaut : script/dialogues2_jap.txt)")
-    ap.add_argument("--sans-bloc2", action="store_true", help="ne deplace pas le bloc 2")
+    ap.add_argument("--script2", help="script du bloc 2 (défaut : script/dialogues2_fr.txt puis ..._jap.txt)")
+    ap.add_argument("--ref2", help="script japonais de référence du bloc 2 (défaut : script/dialogues2_jap.txt)")
+    ap.add_argument("--sans-bloc2", action="store_true", help="ne déplace pas le bloc 2")
     ap.add_argument("--garder-ancien2", action="store_true", help="n'efface pas l'ancien bloc 2")
-    ap.add_argument("--intro", help="texte FR de l'intro (defaut : script/intro_fr.txt s'il existe)")
-    ap.add_argument("--police-intro", help="police de l'intro decompressee (defaut : blocs/police_intro_fr.bin "
-                    "s'il existe, sinon generee depuis la police FR)")
+    ap.add_argument("--intro", help="texte FR de l'intro (défaut : script/intro_fr.txt s'il existe)")
+    ap.add_argument("--police-intro", help="police de l'intro décompressée (défaut : blocs/police_intro_fr.bin "
+                    "s'il existe, sinon générée depuis la police FR)")
     ap.add_argument("--sans-intro", action="store_true", help="garde l'intro japonaise")
-    ap.add_argument("--sans-titre", action="store_true", help="garde les graphismes japonais de l'ecran-titre")
+    ap.add_argument("--sans-titre", action="store_true", help="garde les graphismes japonais de l'écran-titre")
+    ap.add_argument("--sans-vwf", action="store_true", help="pas de police à largeur variable (largeur fixe d'origine)")
     a = ap.parse_args()
 
     rom = bytearray(open(a.rom, "rb").read())
     if len(rom) != ROM_SIZE:
-        print(f"ROM de {len(rom)} octets, {ROM_SIZE} attendus (ROM japonaise d'origine, sans en-tete).")
+        print(f"ROM de {len(rom)} octets, {ROM_SIZE} attendus (ROM japonaise d'origine, sans en-tête).")
         sys.exit(1)
     crc = zlib.crc32(rom) & 0xFFFFFFFF
     if crc != ROM_CRC:
         print(f"Attention : CRC32 {crc:08X}, {ROM_CRC:08X} attendu (ROM d'origine ?).")
     if rom[BANK_BYTE] != 0x06:
-        print(f"Octet en 0x{BANK_BYTE:X} = ${rom[BANK_BYTE]:02X}, $06 attendu. Arret.")
+        print(f"Octet en 0x{BANK_BYTE:X} = ${rom[BANK_BYTE]:02X}, $06 attendu. Arrêt.")
         sys.exit(1)
 
     tbl = Table(a.tbl)
@@ -141,7 +148,7 @@ def main():
         msgs = parse_script(a.script)
         ref = parse_script(a.ref) if a.ref else None
     except (ValueError, StopIteration, IndexError, OSError) as e:
-        print(f"Script illisible ou en-tete @M mal forme : {e!r}")
+        print(f"Script illisible ou en-tête @M mal formé : {e!r}")
         sys.exit(1)
 
     jtbl = None
@@ -157,16 +164,16 @@ def main():
                 print("ERREUR", e)
             if len(err) > 40:
                 print(f"... et {len(err) - 40} autre(s) erreur(s).")
-            print(f"\nECHEC : {len(err)} erreur(s) dans le script. ROM non construite.")
+            print(f"\nÉCHEC : {len(err)} erreur(s) dans le script. ROM non construite.")
             sys.exit(1)
 
     try:
         data, places = rebuild(msgs, tbl, jtbl, ref)
     except ValueError as e:
-        print(f"ECHEC a l'encodage : {e}")
+        print(f"ÉCHEC à l'encodage : {e}")
         sys.exit(1)
     if len(data) > BANK_SIZE:
-        print(f"ECHEC : table + textes = {len(data)} octets, {BANK_SIZE} maximum (une banque).")
+        print(f"ÉCHEC : table + textes = {len(data)} octets, {BANK_SIZE} maximum (une banque).")
         sys.exit(1)
 
     # ---- bloc 2 : lecture du script, controles, encodage (rien n'est ecrit ici) ----------------------------
@@ -184,7 +191,7 @@ def main():
             msgs2 = parse_script(s2)
             ref2 = parse_script(ref2_path) if os.path.exists(ref2_path) else None
         except (ValueError, StopIteration, IndexError, OSError) as e:
-            print(f"Script du bloc 2 illisible ou en-tete @M mal forme : {e!r}")
+            print(f"Script du bloc 2 illisible ou en-tête @M mal formé : {e!r}")
             sys.exit(1)
         jtbl2 = None
         if ref2 is not None and os.path.exists(a.jap_table) and os.path.abspath(a.jap_table) != os.path.abspath(a.tbl):
@@ -198,25 +205,25 @@ def main():
                     print("ERREUR", e)
                 if len(err2) > 40:
                     print(f"... et {len(err2) - 40} autre(s) erreur(s).")
-                print(f"\nECHEC : {len(err2)} erreur(s) dans le script du bloc 2. ROM non construite.")
+                print(f"\nÉCHEC : {len(err2)} erreur(s) dans le script du bloc 2. ROM non construite.")
                 sys.exit(1)
         try:
             data2, places2 = bloc2.rebuild(msgs2, tbl, jtbl2, ref2, base=0x8000)
             entries2 = bloc2.new_entries(rom, NEW_BANK2, 0x8000)
             ident, _ = bloc2.rebuild(msgs2, tbl, jtbl2, ref2, base=bloc2.BASE2_OLD)
         except ValueError as e:
-            print(f"ECHEC bloc 2 : {e}")
+            print(f"ÉCHEC bloc 2 : {e}")
             sys.exit(1)
         if len(data2) > BANK_SIZE:
-            print(f"ECHEC : bloc 2 = {len(data2)} octets, {BANK_SIZE} maximum (une banque).")
+            print(f"ÉCHEC : bloc 2 = {len(data2)} octets, {BANK_SIZE} maximum (une banque).")
             sys.exit(1)
         original2 = bytes(rom[bloc2.PTR2:bloc2.END2 + 1])
         bloc2_msg = (f"Bloc 2 : {len(data2)} octets en ${NEW_BANK2:02X}:8000 (reste {BANK_SIZE - len(data2)} libres), "
-                     f"7 entrees de sous-tables reecrites en 0x{bloc2.ENTRIES:X}"
-                     + (" ; texte japonais IDENTIQUE a la ROM d'origine (deplacement seul)." if ident == original2 else "."))
+                     f"7 entrées de sous-tables réécrites en 0x{bloc2.ENTRIES:X}"
+                     + (" ; texte japonais IDENTIQUE à la ROM d'origine (déplacement seul)." if ident == original2 else "."))
 
     font_data = None
-    font_msg = "Police : japonaise d'origine, inchangee."
+    font_msg = "Police : japonaise d'origine, inchangée."
     if not a.sans_police and os.path.exists(a.font):
         try:
             old_font, fend = decompress(rom, FONT_OFFSET)
@@ -224,25 +231,25 @@ def main():
             font_data = open(a.font, "rb").read()
             if len(font_data) != len(old_font):
                 raise ValueError(f"police de {len(font_data)} octets, {len(old_font)} attendus "
-                                 "(la taille decompressee ne doit pas changer).")
+                                 "(la taille décompressée ne doit pas changer).")
             block = compress(font_data)
             if len(block) > space:
-                raise ValueError(f"police compressee de {len(block)} octets, {space} de place "
+                raise ValueError(f"police compressée de {len(block)} octets, {space} de place "
                                  f"({len(block) - space} de trop).")
         except (ValueError, RuntimeError) as e:
-            print(f"ECHEC police : {e}")
+            print(f"ÉCHEC police : {e}")
             sys.exit(1)
         # Organisation : 16 octets par glyphe, le glyphe du code c est aux octets 16c a 16c+15 (384 glyphes).
         changed = [c for c in range(len(old_font) // 16) if old_font[c * 16:c * 16 + 16] != font_data[c * 16:c * 16 + 16]]
         touches = [c for c in PROTEGES if c in changed]
         rom[FONT_OFFSET:FONT_OFFSET + len(block)] = block
-        font_msg = (f"Police FR : {len(block)} octets compresses (place : {space}), "
-                    f"{len(changed)} glyphes sur {len(old_font) // 16} differents de la japonaise.")
+        font_msg = (f"Police FR : {len(block)} octets compressés (place : {space}), "
+                    f"{len(changed)} glyphes sur {len(old_font) // 16} différents de la japonaise.")
         if touches:
-            print("Attention : glyphes d'interface modifies par la police FR (menus, objets...) : "
+            print("Attention : glyphes d'interface modifiés par la police FR (menus, objets...) : "
                   + " ".join(f"{c:02X}" for c in touches))
     elif not a.sans_police:
-        font_msg = f"Police FR introuvable ({a.font}) : police japonaise d'origine conservee."
+        font_msg = f"Police FR introuvable ({a.font}) : police japonaise d'origine conservée."
 
     original = bytes(rom[PTR:END + 1])
     rom += b"\xff" * (OUT_SIZE - len(rom))
@@ -258,28 +265,28 @@ def main():
 
     if bytes(rom[FRAME:FRAME + 4]) != FRAME_OLD:
         print(f"Cadre en 0x{FRAME:X} = {bytes(rom[FRAME:FRAME + 4]).hex(' ').upper()}, "
-              f"{FRAME_OLD.hex(' ').upper()} attendu. Arret.")
+              f"{FRAME_OLD.hex(' ').upper()} attendu. Arrêt.")
         sys.exit(1)
     rom[FRAME:FRAME + 4] = FRAME_NEW
 
     # Curseur de la boutique d'Uranai Baba (Achat/Vente) : 1 colonne a gauche (voir CURSOR plus haut).
     if bytes(rom[CURSOR:CURSOR + len(CURSOR_OLD)]) != CURSOR_OLD:
         print(f"Curseur boutique en 0x{CURSOR:X} = {bytes(rom[CURSOR:CURSOR + len(CURSOR_OLD)]).hex(' ').upper()}, "
-              f"{CURSOR_OLD.hex(' ').upper()} attendu. Arret.")
+              f"{CURSOR_OLD.hex(' ').upper()} attendu. Arrêt.")
         sys.exit(1)
     rom[CURSOR:CURSOR + len(CURSOR_NEW)] = CURSOR_NEW
 
     # Curseur du menu d'entrainement (Yamcha) : valeur d'origine pour l'instant (voir CURSOR_ENTR plus haut).
     if bytes(rom[CURSOR_ENTR:CURSOR_ENTR + len(CURSOR_ENTR_OLD)]) != CURSOR_ENTR_OLD:
-        print(f"Curseur entrainement en 0x{CURSOR_ENTR:X} = "
+        print(f"Curseur entraînement en 0x{CURSOR_ENTR:X} = "
               f"{bytes(rom[CURSOR_ENTR:CURSOR_ENTR + len(CURSOR_ENTR_OLD)]).hex(' ').upper()}, "
-              f"{CURSOR_ENTR_OLD.hex(' ').upper()} attendu. Arret.")
+              f"{CURSOR_ENTR_OLD.hex(' ').upper()} attendu. Arrêt.")
         sys.exit(1)
     rom[CURSOR_ENTR:CURSOR_ENTR + len(CURSOR_ENTR_NEW)] = CURSOR_ENTR_NEW
 
     # Intro (texte defilant apres l'ecran-titre) : voir intro.py.
     intro_verif = None
-    intro_msg = "Intro : japonaise d'origine, inchangee."
+    intro_msg = "Intro : japonaise d'origine, inchangée."
     intro_path = a.intro or os.path.join("script", "intro_fr.txt")
     if a.sans_intro:
         intro_msg += " (--sans-intro)"
@@ -296,20 +303,36 @@ def main():
             msgs_intro, intro_verif = intro.appliquer(rom, intro.lire_lignes(intro_path), a.tbl, font_data,
                                                       police_intro=pi)
         except (ValueError, OSError) as e:
-            print(f"ECHEC intro ({intro_path}) :\n{e}")
+            print(f"ÉCHEC intro ({intro_path}) :\n{e}")
             sys.exit(1)
         intro_msg = "\n".join(msgs_intro) + (f" ({pi_path})" if pi is not None else "")
 
     # Ecran-titre (超サイヤ伝説 jaune, boules roses) : voir titre.py.
     titre_verif = None
-    titre_msg = "Ecran-titre : japonais d'origine (--sans-titre)."
+    titre_msg = "Écran-titre : japonais d'origine (--sans-titre)."
     if not a.sans_titre:
         try:
             msgs_titre, titre_verif = titre.appliquer(rom, "blocs")
         except (ValueError, OSError) as e:
-            print(f"ECHEC ecran-titre :\n{e}")
+            print(f"ÉCHEC écran-titre :\n{e}")
             sys.exit(1)
         titre_msg = "\n".join(msgs_titre)
+
+    # VWF (police a largeur variable des boites de texte) : voir vwf.py.
+    vwf_verif = None
+    vwf_msg = "VWF : non (largeur fixe d'origine)"
+    if a.sans_vwf:
+        vwf_msg += " (--sans-vwf)."
+    elif font_data is None:
+        vwf_msg += " (pas de police FR)."
+    elif os.path.abspath(a.tbl) == os.path.abspath(a.jap_table):
+        vwf_msg += " (build en japonais)."
+    else:
+        try:
+            vwf_msg, vwf_verif = vwf.appliquer(rom, font_data)
+        except (ValueError, OSError, KeyError) as e:
+            print(f"ÉCHEC VWF :\n{e}")
+            sys.exit(1)
 
     rom[0x7FD7] = 0x0B                                   # taille 2 Mo
     rom[0x7FDC:0x7FE0] = b"\x00\x00\x00\x00"
@@ -337,20 +360,23 @@ def main():
         ok = ok and intro_verif(back)
     if titre_verif is not None:
         ok = ok and titre_verif(back)
-    print(f"\nEcrit : {a.out} ({len(back)} octets).")
+    if vwf_verif is not None:
+        ok = ok and vwf_verif(back)
+    print(f"\nÉcrit : {a.out} ({len(back)} octets).")
     print(f"Table + textes : {len(data)} octets en ${NEW_BANK:02X}:8000, "
           f"reste {BANK_SIZE - len(data)} octets libres dans la banque.")
     print(f"Octet de banque 0x{BANK_BYTE:X} : $06 -> ${NEW_BANK:02X}"
-          + " ; cadre des dialogues elargi.")
-    print("Curseur de la boutique d'Uranai Baba (Achat/Vente) decale d'une colonne a gauche (LDX #$062E en $01:D607).")
-    print(f"Curseur du menu d'entrainement (Yamcha) : LDX #${CURSOR_ENTR_NEW[1] | (CURSOR_ENTR_NEW[2] << 8):04X} en $01:D54C.")
+          + " ; cadre des dialogues élargi.")
+    print("Curseur de la boutique d'Uranai Baba (Achat/Vente) décalé d'une colonne à gauche (LDX #$062E en $01:D607).")
+    print(f"Curseur du menu d'entraînement (Yamcha) : LDX #${CURSOR_ENTR_NEW[1] | (CURSOR_ENTR_NEW[2] << 8):04X} en $01:D54C.")
     print(bloc2_msg)
     print(font_msg)
     print(intro_msg)
     print(titre_msg)
+    print(vwf_msg)
     if data == original:
-        print("Le bloc construit est IDENTIQUE a celui de la ROM japonaise (aller-retour complet).")
-    print("Relecture du fichier ecrit : " + ("OK." if ok else "ECHEC."))
+        print("Le bloc construit est IDENTIQUE à celui de la ROM japonaise (aller-retour complet).")
+    print("Relecture du fichier écrit : " + ("OK." if ok else "ÉCHEC."))
     if not ok:
         sys.exit(1)
 

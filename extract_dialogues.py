@@ -159,23 +159,23 @@ def main():
           f"{bad if bad else 'aucun'}")
 
     write_script(out, msgs, tbl)
-    print(f"Ecrit : {out}")
+    print(f"Écrit : {out}")
 
     rebuilt, places = rebuild(parse_script(out), tbl)
     original = rom[PTR:END + 1]
     if rebuilt == original:
-        print(f"ALLER-RETOUR OK : table + textes reconstruits identiques a la ROM ({len(original)} octets).")
+        print(f"ALLER-RETOUR OK : table + textes reconstruits identiques à la ROM ({len(original)} octets).")
         return
     d = next((i for i in range(min(len(rebuilt), len(original))) if rebuilt[i] != original[i]),
              min(len(rebuilt), len(original)))
-    print(f"ALLER-RETOUR ECHEC : {len(rebuilt)} octets reconstruits pour {len(original)} attendus, "
-          f"premier ecart a l'offset 0x{PTR + d:05X}.")
+    print(f"ALLER-RETOUR ÉCHEC : {len(rebuilt)} octets reconstruits pour {len(original)} attendus, "
+          f"premier écart à l'offset 0x{PTR + d:05X}.")
     if d < N * 2:
-        print(f"  -> dans la table de pointeurs, entree {d // 2}.")
+        print(f"  -> dans la table de pointeurs, entrée {d // 2}.")
     else:
         for idx, addr, ln in places:
             if addr <= PTR + d < addr + ln:
-                print(f"  -> dans le message {idx} (debut 0x{addr:05X}).")
+                print(f"  -> dans le message {idx} (début 0x{addr:05X}).")
                 break
     print("  attendu :", original[max(0, d - 6):d + 10].hex(" "))
     print("  obtenu  :", rebuilt[max(0, d - 6):d + 10].hex(" "))

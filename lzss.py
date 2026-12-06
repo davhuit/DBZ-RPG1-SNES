@@ -70,7 +70,7 @@ def decompress(data, offset):
                 if remaining <= 0:
                     break
     except IndexError:
-        raise ValueError(f"Bloc LZSS tronque ou offset invalide (0x{offset:06X}).")
+        raise ValueError(f"Bloc LZSS tronqué ou offset invalide (0x{offset:06X}).")
     return bytes(out[:size]), pos
 
 
@@ -117,7 +117,7 @@ def compress(data, verify=True):
     data = bytes(data)
     n = len(data)
     if n > 0xFFFF:
-        raise ValueError(f"Donnees trop grandes ({n} octets, maximum 65535).")
+        raise ValueError(f"Données trop grandes ({n} octets, maximum 65535).")
 
     best = _best_matches(data)
     INF = 1 << 60
@@ -174,7 +174,7 @@ def compress(data, verify=True):
     if verify:
         check, _ = decompress(block, 0)
         if check != data:
-            raise RuntimeError("Verification echouee : le bloc recompresse ne se decode pas a l'identique.")
+            raise RuntimeError("Vérification échouée : le bloc recompressé ne se décode pas à l'identique.")
     return block
 
 
@@ -193,7 +193,7 @@ def compress_original(data, verify=True):
     data = bytes(data)
     n = len(data)
     if n > 0xFFFF:
-        raise ValueError(f"Donnees trop grandes ({n} octets, maximum 65535).")
+        raise ValueError(f"Données trop grandes ({n} octets, maximum 65535).")
 
     index = {}
     indexed = 0
@@ -258,7 +258,7 @@ def compress_original(data, verify=True):
     if verify:
         check, _ = decompress(block, 0)
         if check != data:
-            raise RuntimeError("Le flux 'original' ne se relit pas a l'identique (defaut connu du compresseur Lua) : "
+            raise RuntimeError("Le flux 'original' ne se relit pas à l'identique (défaut connu du compresseur Lua) : "
                                "utilise compress() (mode optimal).")
     return block
 
@@ -285,8 +285,8 @@ def main():
             offset, dest = int(args[2], 0), args[3]
         data, end = decompress(rom, offset)
         open(dest, "wb").write(data)
-        print(f"Bloc 0x{offset:06X} -> 0x{end:06X} : {end - offset} octets compresses, "
-              f"{len(data)} (0x{len(data):X}) octets decompresses -> {dest}")
+        print(f"Bloc 0x{offset:06X} -> 0x{end:06X} : {end - offset} octets compressés, "
+              f"{len(data)} (0x{len(data):X}) octets décompressés -> {dest}")
 
     elif cmd == "pack":
         data = open(args[1], "rb").read()
@@ -304,24 +304,24 @@ def main():
         offset = _parse_offset(args[2:3])
         data, end = decompress(rom, offset)
         original = rom[offset:end]
-        print(f"Original            : {len(original)} octets compresses -> {len(data)} octets decompresses")
+        print(f"Original            : {len(original)} octets compressés -> {len(data)} octets décompressés")
 
         lua_like = compress_original(data, verify=False)
         relu = decompress(lua_like, 0)[0] == data
-        print(f"Mode original (Lua) : {len(lua_like)} octets, relecture {'OK' if relu else 'ECHEC'}")
+        print(f"Mode original (Lua) : {len(lua_like)} octets, relecture {'OK' if relu else 'ÉCHEC'}")
         if lua_like == original:
-            print("                      IDENTIQUE a l'original, octet pour octet.")
+            print("                      IDENTIQUE à l'original, octet pour octet.")
         else:
             diff = next((i for i in range(min(len(lua_like), len(original)))
                          if lua_like[i] != original[i]), min(len(lua_like), len(original)))
-            print(f"                      DIFFERENT de l'original, premier ecart a l'octet {diff} du bloc "
+            print(f"                      DIFFÉRENT de l'original, premier écart à l'octet {diff} du bloc "
                   f"(offset ROM 0x{offset + diff:06X}).")
             lo = max(0, diff - 8)
             print("                      original :", original[lo:diff + 8].hex(" "))
             print("                      mode orig:", lua_like[lo:diff + 8].hex(" "))
 
         optimal = compress(data)
-        print(f"Mode optimal        : {len(optimal)} octets ({len(optimal) - len(original):+d} par rapport a l'original), relecture OK")
+        print(f"Mode optimal        : {len(optimal)} octets ({len(optimal) - len(original):+d} par rapport à l'original), relecture OK")
     elif cmd == "insert":
         # py lzss.py insert ROM police_editee.bin ROM_sortie.sfc [OFFSET] [--original]
         if len(args) < 4:
@@ -334,20 +334,20 @@ def main():
         old_data, end = decompress(rom, offset)
         space = end - offset
         block = compress_original(edited) if "--original" in flags else compress(edited)
-        print(f"Police editee   : {len(edited)} octets (originale : {len(old_data)})")
+        print(f"Police éditée   : {len(edited)} octets (originale : {len(old_data)})")
         if len(edited) != len(old_data):
-            print("ATTENTION : la taille decompressee change. Si le jeu decompresse vers une zone de taille fixe,"
-                  " cela peut ecraser autre chose (bug classique).")
-        print(f"Bloc compresse  : {len(block)} octets (place disponible : {space})")
+            print("ATTENTION : la taille décompressée change. Si le jeu décompresse vers une zone de taille fixe,"
+                  " cela peut écraser autre chose (bug classique).")
+        print(f"Bloc compressé  : {len(block)} octets (place disponible : {space})")
         if len(block) > space:
-            print(f"REFUSE : {len(block) - space} octets de trop, le bloc ecraserait ce qui suit. "
-                  "Il faut le deplacer (ROM etendue) ou reduire la police.")
+            print(f"REFUSÉ : {len(block) - space} octets de trop, le bloc écraserait ce qui suit. "
+                  "Il faut le déplacer (ROM étendue) ou réduire la police.")
             sys.exit(1)
         rom[offset:offset + len(block)] = block
         open(dest, "wb").write(rom)
         check, _ = decompress(rom, offset)
-        print(f"Insere a 0x{offset:06X} dans {dest} ; relecture depuis la ROM : "
-              f"{'OK' if check == edited else 'ECHEC'}")
+        print(f"Inséré à 0x{offset:06X} dans {dest} ; relecture depuis la ROM : "
+              f"{'OK' if check == edited else 'ÉCHEC'}")
 
     else:
         print(__doc__)

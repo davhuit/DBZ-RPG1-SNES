@@ -111,7 +111,7 @@ def compresser(data):
         out += bloc
     out = bytes(out)
     if decompresser(out, 0)[0] != bytes(data):
-        raise RuntimeError('compression : relecture differente')
+        raise RuntimeError('compression : relecture différente')
     return out
 
 
@@ -194,10 +194,10 @@ def extraire(args):
     marge = min((len(l) - len(l.lstrip(' ')) for l in lignes if l.strip()), default=0)
     open(args.sortie, 'w', encoding='utf-8', newline='\r\n').write(
         '\n'.join(l[marge:] for l in lignes) + '\n')
-    print('%d lignes ecrites dans %s (marge d\'origine %d)' % (len(lignes), args.sortie, marge))
+    print('%d lignes écrites dans %s (marge d\'origine %d)' % (len(lignes), args.sortie, marge))
     if args.police_jap:
         open(args.police_jap, 'wb').write(decompresser(rom, PLACE_POLICE[0])[0])
-        print('police de l\'intro (JAP, decompressee) ecrite dans %s' % args.police_jap)
+        print('police de l\'intro (JAP, décompressée) écrite dans %s' % args.police_jap)
 
 
 def police_cmd(args):
@@ -206,7 +206,7 @@ def police_cmd(args):
     jap = decompresser(rom, PLACE_POLICE[0])[0]
     pol = generer_police(jap, table_intro_fr(lire_tbl(args.table)), open(args.police, 'rb').read())
     open(args.sortie, 'wb').write(pol)
-    print('police de l\'intro FR (%d octets, decompressee) ecrite dans %s' % (len(pol), args.sortie))
+    print('police de l\'intro FR (%d octets, décompressée) écrite dans %s' % (len(pol), args.sortie))
 
 
 def encoder_ligne(ligne, table, n):
@@ -219,7 +219,7 @@ def encoder_ligne(ligne, table, n):
             if ligne.startswith(k, i):
                 codes.append(table[k]); i += len(k); break
         else:
-            raise ValueError('ligne %d : caractere absent de la table de l\'intro : %r' % (n, ligne[i]))
+            raise ValueError('ligne %d : caractère absent de la table de l\'intro : %r' % (n, ligne[i]))
     return codes
 
 
@@ -244,7 +244,7 @@ def verifier(lignes, table, marge=MARGE, maxi=MAX_CAR):
         except ValueError as e:
             erreurs.append(str(e)); continue
         if len(codes) > limite:
-            erreurs.append('ligne %d trop longue (%d caracteres, max %d) : %s' % (n + 1, len(codes), limite, ligne))
+            erreurs.append('ligne %d trop longue (%d caractères, max %d) : %s' % (n + 1, len(codes), limite, ligne))
             continue
         base = (n // 16) * 0x400 + ((n % 16) * 2 + 1) * 32 + marge
         mots[base:base + len(codes)] = codes
@@ -277,7 +277,7 @@ def appliquer(rom, lignes, chemin_tbl, police, marge=MARGE, maxi=MAX_CAR, police
     for ptr, place in ((PTR_TEXTE[0], PLACE_TEXTE[0]), (PTR_POLICE[0], PLACE_POLICE[0]),
                        (PTR_POLICE[1], PLACE_POLICE[0])):
         if lire_ptr(rom, ptr) != place:
-            raise ValueError('pointeur 0x%X inattendu (intro deja modifiee ?)' % ptr[0])
+            raise ValueError('pointeur 0x%X inattendu (intro déjà modifiée ?)' % ptr[0])
     table = table_intro_fr(lire_tbl(chemin_tbl))
     mots, erreurs = verifier(lignes, table, marge, maxi)
     if erreurs:
@@ -287,7 +287,7 @@ def appliquer(rom, lignes, chemin_tbl, police, marge=MARGE, maxi=MAX_CAR, police
     avert = []
     if police_intro is None:
         pol = generer_police(jap, table, police)
-        source = 'generee depuis la police FR'
+        source = 'générée depuis la police FR'
     else:
         pol = bytes(police_intro)
         source = 'fichier'
@@ -295,7 +295,7 @@ def appliquer(rom, lignes, chemin_tbl, police, marge=MARGE, maxi=MAX_CAR, police
             raise ValueError('police de l\'intro de %d octets, %d attendus' % (len(pol), len(jap)))
         touchees = [c for c in sorted(PROTEGEES) if pol[c * 16:c * 16 + 16] != jap[c * 16:c * 16 + 16]]
         if touchees:
-            avert.append('Attention : tuiles de l\'ecran-titre modifiees dans la police de l\'intro : '
+            avert.append('Attention : tuiles de l\'écran-titre modifiées dans la police de l\'intro : '
                          + ' '.join('%02X' % c for c in touchees))
 
     ecritures, messages, fin = [], [], ZONE_LIBRE
@@ -319,7 +319,7 @@ def appliquer(rom, lignes, chemin_tbl, police, marge=MARGE, maxi=MAX_CAR, police
     def verif(back):
         return all(decompresser(back, lire_ptr(back, p))[0] == data
                    for _, _, ptrs, data in ecritures for p in ptrs)
-    return ['Intro : %d lignes (marge %d, %d caracteres max) ; police %s ; ' % (
+    return ['Intro : %d lignes (marge %d, %d caractères max) ; police %s ; ' % (
         len(lignes), marge, min(maxi, 32 - marge), source) + ' ; '.join(messages)] + avert, verif
 
 
@@ -340,23 +340,23 @@ def construire(args):
     checksum(rom)
     open(args.sortie, 'wb').write(rom)
     print('\n'.join(msgs))
-    print('ROM ecrite : %s (relecture %s)' % (args.sortie, 'OK' if verif(open(args.sortie, 'rb').read()) else 'ECHEC'))
+    print('ROM écrite : %s (relecture %s)' % (args.sortie, 'OK' if verif(open(args.sortie, 'rb').read()) else 'ÉCHEC'))
 
 
 def main():
     p = argparse.ArgumentParser(description="Intro de DBZ Super Saiya Densetsu (essai)")
     s = p.add_subparsers(dest='cmd', required=True)
     e = s.add_parser('extraire'); e.add_argument('rom'); e.add_argument('sortie')
-    e.add_argument('--police-jap', help='ecrit aussi la police JAP de l\'intro decompressee')
-    q = s.add_parser('police', help='police FR de l\'intro decompressee (a editer)')
+    e.add_argument('--police-jap', help='écrit aussi la police JAP de l\'intro décompressée')
+    q = s.add_parser('police', help='police FR de l\'intro décompressée (à éditer)')
     q.add_argument('rom'); q.add_argument('sortie')
     q.add_argument('--table', default='table_fr.tbl'); q.add_argument('--police', default='font_decompresse_fr_v2.bin')
     c = s.add_parser('construire'); c.add_argument('rom'); c.add_argument('texte'); c.add_argument('sortie')
     c.add_argument('--table', default='table_fr.tbl')
     c.add_argument('--police', default='font_decompresse_fr_v2.bin')
-    c.add_argument('--police-intro', help='police de l\'intro decompressee a inserer telle quelle')
-    c.add_argument('--marge', type=int, default=MARGE, help='colonnes vides a gauche')
-    c.add_argument('--max', type=int, default=MAX_CAR, help='caracteres max par ligne')
+    c.add_argument('--police-intro', help='police de l\'intro décompressée à insérer telle quelle')
+    c.add_argument('--marge', type=int, default=MARGE, help='colonnes vides à gauche')
+    c.add_argument('--max', type=int, default=MAX_CAR, help='caractères max par ligne')
     a = p.parse_args()
     {'extraire': extraire, 'construire': construire, 'police': police_cmd}[a.cmd](a)
 

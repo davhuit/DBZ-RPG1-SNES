@@ -24,3 +24,6 @@ __pycache__/
 
 # Resume de projet (notes de travail)
 resume_projet_*.txt
+
+# Outils (emulateur sans fenetre, etc.)
+outils/

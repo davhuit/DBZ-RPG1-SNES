@@ -1,7 +1,8 @@
 # Dragon Ball Z : Super Saiya Densetsu (SNES) - traduction française
 
 Projet de traduction française du RPG SNES *Dragon Ball Z : Super Saiya Densetsu* (1992).
-Travail en cours.
+Travail en cours. Traduction : **Hiei-'** ; outils et modifications du code : Claude.
+L'historique des changements, expliqué simplement, est dans [`CHANGELOG.md`](CHANGELOG.md).
 
 **La ROM n'est pas fournie.** Il faut sa propre copie japonaise : `DBZ-RPG1-JAP.sfc`,
 1 048 576 octets, sans header, CRC32 `ADE7B968`. Elle n'est jamais modifiée : le build

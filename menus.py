@@ -52,6 +52,9 @@ ADR = 0x9000                       # $22:9000 (les noms des cartes sont en $22:8
 DEST = NOUVELLE_BANQUE * 0x8000 + (ADR - 0x8000)
 INTERDITS = range(0xA0, 0xE8)      # découpés en lettre + dakuten par $01:BC88
 ESPACE = 0x01
+# Menus autorisés à avoir plus de lignes que le japonais (pas de choix ni de curseur) :
+# M14 = « Techniques / de » de l'écran Statistiques (le nom du perso est écrit en dessous par le code).
+PLUS_DE_LIGNES = {14}
 PATCHS = [
     (0x1C75, bytes.fromhex("A9 16 DA 18 65 00"), bytes([0xA9, ADR & 0xFF, ADR >> 8])),   # $00:9C75 LDA #$DA16
     (0x1C7F, bytes.fromhex("A9 02 85 02 85 05"), bytes([0xA9, NOUVELLE_BANQUE])),        # $00:9C7F LDA #$02
@@ -137,7 +140,9 @@ def encoder(menus, tbl, blocs_jap, ref=None, jtbl=None, japonais=False):
         if ref is not None and i in ref and ref[i] == menus[i]:
             out[i] = blocs_jap[i]            # identique au japonais : octets d'origine
             continue
-        if len(lignes) > h0:
+        if len(lignes) > h0 and i in PLUS_DE_LIGNES:
+            avert.append(f"M{i:02d} : {len(lignes)} ligne(s) au lieu de {h0} (autorisé, vérifier en jeu)")
+        elif len(lignes) > h0:
             err.append(f"M{i:02d} : {len(lignes)} ligne(s), {h0} au maximum (hauteur du menu)")
             continue
         if len(lignes) < h0:
@@ -168,7 +173,7 @@ def encoder(menus, tbl, blocs_jap, ref=None, jtbl=None, japonais=False):
         elif w > w0:
             avert.append(f"M{i:02d} : {w} cases au lieu de {w0} (vérifier le cadre en jeu)")
         data = b"".join(b + bytes([ESPACE]) * (w - len(b)) for b in enc)
-        out[i] = (w, h0, lig * 64 + col * 2, data)
+        out[i] = (w, len(enc), lig * 64 + col * 2, data)   # hauteur = nombre de lignes (>= japonais)
     return out, err, avert
 
 

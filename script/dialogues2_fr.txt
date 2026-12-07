@@ -709,7 +709,7 @@ Vous obtenez la carte
 
 @M134 0x3A023 ptr=143
 [Carte] atteint le
-[L][V][Valeur] !
+[N][V][Valeur] !
 @@
 
 @M135 0x3A036 ptr=144
@@ -1956,8 +1956,8 @@ dégâts !
 @@
 
 @M355 0x3BF4B ptr=395
-Gravité vaincue ! Le [L][V] de
-Goku passe à [Valeur][L][V][!!]
+Gravité vaincue ! Le [N][V] de
+Goku passe à [Valeur][N][V][!!]
 @@
 
 @M356 0x3BF71 ptr=396

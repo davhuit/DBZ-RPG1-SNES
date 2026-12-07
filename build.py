@@ -134,7 +134,7 @@ CURSOR_ENTR_NEW = bytes.fromhex("A2 68 06")             # LDX #$0668 (valeur d'o
 # (offset, octets d'origine, octets nouveaux) ; ecran des cartes : voir cartes.py.
 CADRES_MENUS = [
     (0x160F2, bytes.fromhex("08 0B 84 04"), bytes([0x0C])),   # cadre $00 : menu principal (Discuter...), col. 2-13
-    (0x160F6, bytes.fromhex("0A 0C 54 04"), bytes([0x15])),   # cadre $01 : sous-menu de « Menu », col. 10-30
+    (0x160F6, bytes.fromhex("0A 0C 54 04"), bytes([0x13])),   # cadre $01 : sous-menu de « Menu », col. 10-28 (caché par l'écran Statistiques, bord col. 29)
     (0x1611A, bytes.fromhex("08 08 44 05"), bytes([0x0B])),   # cadre $0A : menu en vol (Atterrir...), col. 2-12
     (0x1610E, bytes.fromhex("0C 06 9C 00"), bytes([0x12, 0x06, 0x8E, 0x00])),   # cadre $07 : « partie sauvegardée », col. 7-24, centré entre les portraits (texte M06 en col. 8)
     (0x161F2, bytes.fromhex("09 0C 62 04"), bytes([0x0E])),   # cadre $40 : choix du numéro de sauvegarde (M69), col. 17-30
@@ -150,7 +150,13 @@ CADRES_MENUS = [
     (0x162D7, bytes.fromhex("03 C6 05"), bytes([0x03, 0xC4, 0x05])),            # curseur $37 : col. 3 -> 2
     (0x1617E, bytes.fromhex("08 06 C4 05"), bytes([0x09, 0x06, 0xC2, 0x05])),   # cadre $23 (Manuel / Auto, M54) : col. 1-9
     (0x1629B, bytes.fromhex("02 46 06"), bytes([0x02, 0x44, 0x06])),            # curseur $23 : col. 3 -> 2
-    (0x16182, bytes.fromhex("09 08 54 05"), bytes([0x15])),                     # cadre $24 (sous-menu « Menu » en combat, M55) : 9 -> 21 cases, col. 10-30
+    (0x1612E, bytes.fromhex("1C 19 84 00"), bytes([0x1D, 0x19, 0x82, 0x00])),   # cadre $0F (écran des stats de l'équipe) : 28 -> 29 cases, col. 1-29 (recouvre le menu de combat en col. 1)
+    (0x16132, bytes.fromhex("0C 12 84 00"), bytes([0x0D, 0x12, 0x82, 0x00])),   # cadre $10 (Statistiques d'un perso, cadre de gauche) : 12 -> 13 cases, col. 1-13 (aligné sur $0F)
+    # Boîte « Sauvegarder ? » Oui / Non (cadre $06, texte persos 031 écrit par $01:A66C en col. 18) : cadre élargi de
+    # 2 cases vers la GAUCHE (col. 15-29, bord droit d'origine) et question décalée de 2 colonnes (col. 16).
+    (0x1610A, bytes.fromhex("0D 08 62 05"), bytes([0x0F, 0x08, 0x5E, 0x05])),   # cadre $06 : 13 -> 15 cases, col. 15-29
+    (0xA66C, bytes.fromhex("A2 E4 05 A9 1F"), bytes([0xA2, 0xE0, 0x05])),       # « Sauvegarder ? » : col. 18 -> 16
+    (0x16182, bytes.fromhex("09 08 54 05"), bytes([0x14])),                     # cadre $24 (sous-menu « Menu » en combat, M55) : 9 -> 20 cases, col. 10-29
     (0x16106, bytes.fromhex("0D 08 62 05"), bytes([0x0E])),                     # cadre $05 (vitesse des textes, M04, carte et combat) : 13 -> 14 cases, col. 17-30 (aligné sur le sous-menu)
     # Écran des cartes, « Utiliser / Jeter » (M08, texte col. 17) : cadre $0E déplacé et élargi (col. 15-25 au lieu de
     # 20-26, 11 cases), flèche (curseur $0E) col. 21 -> 16 ; le texte ne passe plus sur les portraits de l'équipe.
@@ -164,6 +170,20 @@ CADRES_MENUS = [
     # col. 6-26) pour que la flèche ne touche plus la bordure. Texte des combats inchangé (col. 8, comme le japonais).
     # Les cadres $1D, $1E, $39, $48 (même taille) servent aux dialogues avec portraits et au duel : NON modifiés.
     (0x16172, bytes.fromhex("14 08 8C 05"), bytes([0x15])),                    # cadre $20 : col. 6-26
+    # Ecran Statistiques, cadre en haut a droite : le japonais affiche « [nom]の / ひっさつわざ » (routine $01:A976 :
+    # texte du menu M14, puis le nom, puis le の ecrit en dur, qui donnait un « m » avec la police FR).
+    # En francais : « Techniques de » (M14, rangee 4) puis le nom (rangee 6, col. 16).
+    # Le nom efface la rangee au-dessus de lui (dakuten) : la routine est reecrite pour ecrire le nom D'ABORD
+    # (LDX #$01A0, nom complet = entree 44 + n° du perso de persos_fr.txt) puis le texte du menu, sans le の. Cadres $11 (11 -> 16 cases), $12 et $13 (15 -> 16) elargis
+    # a droite, alignes (col. 15-30) : « Vague Energie » rentre dans la liste.
+    (0x16136, bytes.fromhex("0B 06 9E 00"), bytes([0x10])),           # cadre $11 (Techniques de / nom) : col. 15-30
+    (0x1613A, bytes.fromhex("0F 04 1E 02"), bytes([0x10])),           # cadre $12 (Coût KI) : col. 15-30
+    (0x1613E, bytes.fromhex("0F 11 1E 03"), bytes([0x10])),           # cadre $13 (liste des techniques) : col. 15-30
+    (0xA976, bytes.fromhex("A9 0E 85 00 22 67 9C 00 AC 20 0C B9 1C 0B 85 03 A2 20 01 22 0B BC 01 "
+                           "C2 20 A9 1C 24 9F 00 30 7E E2 20 6B"),
+     bytes.fromhex("AC 20 0C B9 1C 0B 18 69 2C 85 03 "               # n° du perso + 44 = nom complet (persos 044-056)
+                   "A2 A0 01 22 0B BC 01 "                           # nom en rangee 6, col. 16
+                   "A9 0E 85 00 22 67 9C 00 6B") + b"\xEA" * 8),     # puis texte M14 ; RTL ; reste = NOP
 ]
 FONT_OFFSET = 0x40000        # bloc LZSS de la police (1bpp, 768 tuiles 8x8)
 FONT_DEFAULT = "font_decompresse_fr_v2.bin"

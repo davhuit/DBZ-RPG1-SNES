@@ -15,7 +15,7 @@ Menu
 Cartes de combat
 Statistiques
 Modifier l'ordre
-Vitesse des textes
+Vitesse du texte
 Sauvegarder
 @@
 
@@ -78,7 +78,7 @@ Bruitages
 @@
 
 @M12 ligne=0 col=0
-[L][V]
+[N][V]
 
 [H][P]
 
@@ -87,8 +87,8 @@ Bruitages
 [B][P]
 @@
 
-@M14 ligne=5 col=19
-Techs.
+@M14 ligne=4 col=16
+Techniques de
 @@
 
 @M43 ligne=9 col=21
@@ -127,7 +127,7 @@ Auto
 @M55 ligne=23 col=12
 Statistiques
 Modifier l'ordre
-Vitesse des textes
+Vitesse du texte
 @@
 
 @M65 ligne=12 col=19

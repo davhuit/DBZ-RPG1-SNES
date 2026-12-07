@@ -78,6 +78,16 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   `persos_fr.txt`, `attaques_fr.txt`). Noms trop longs : simple avertissement au build (à vérifier en jeu, cadres à
   agrandir) ; refus au-delà de 12 (ennemis) ou 20 (attaques). Textes 034 / 035 de `persos_fr.txt` (« Mou », « ni wa »)
   laissés en romaji pour les repérer en jeu.
+- **Écran Statistiques** : cadre en haut à droite « Techniques de » / nom du perso (le japonais « [nom]の / ひっさつわざ »
+  donnait un « m » : routine `$01:A976` réécrite, nom écrit avant le texte du menu M14, sans le の) ; noms complets
+  propres à cet écran (`persos_fr.txt` 044-056 : Son Gokû, Son Gohan, Tenshinhan…) ; cadres $11 / $12 / $13 élargis
+  à 16 cases (col. 15-30, « Vague Energie » rentre). Libellés en gras : VIT (`[V][I][T]`) et AU NV SUIV.
+- **Police** : lettres grasses ajoutées [T] (code 05), [U] (06), [S] (07) ; le L gras (EE) devient un N : « LV » s'affiche
+  « NV » partout ; « % » au code 7D.
+- **Cadres de menus** : sous-menus « Menu » (carte 19 cases, combat 20) raccourcis pour être cachés par l'écran des
+  stats (« Vitesse du texte ») ; écran des stats de l'équipe ($0F) et cadre de gauche des Statistiques ($10) élargis
+  d'une case à gauche (recouvrent le menu de combat) ; boîte « Sauvegarder ? » (cadre $06) élargie de 2 cases à gauche,
+  question décalée (`$01:A66C`). `menus.py` : M14 peut avoir plus de lignes que le japonais (hauteur du bloc écrite).
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
@@ -149,7 +159,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | Fichier | Rôle |
 |---|---|
 | `ma_table.tbl` | Table japonaise (kana, codes de contrôle). |
-| `table_fr.tbl` | Table française (correspond à la police FR). |
+| `table_fr.tbl` | Table française (correspond à la police FR). Lettres grasses : [A]…[V], [T] 05, [U] 06, [S] 07, [N] EE (ancien L : « NV »). |
 
 ### Scripts de texte (`script/`)
 | Fichier | Rôle |
@@ -160,7 +170,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `cartes_fr.txt` | Noms des cartes en français (une ligne `NN=nom`, 10 caractères maximum). |
 | `menus_jap.txt` | Textes des 31 menus extraits de la ROM japonaise (référence). |
 | `ennemis_jap.txt` / `ennemis_fr.txt` | Noms des 105 ennemis (`NNN=nom`, 8 caractères conseillés : au-delà, avertissement au build ; 12 maximum). Traduits. |
-| `persos_jap.txt` / `persos_fr.txt` | Noms des personnages (000-012) et petits textes d'interface (013-043). Traduits. |
+| `persos_jap.txt` / `persos_fr.txt` | Noms des personnages (000-012), petits textes d'interface (013-043), et dans le FR seulement : noms complets pour l'écran Statistiques (044-056, 13 caractères max). Traduits. |
 | `attaques_jap.txt` / `attaques_fr.txt` | Noms des attaques (000-062), entraînements (063-067) et 068. Traduits (16 caractères conseillés, 20 maximum). |
 | `menus_fr.txt` | Textes des menus en français (blocs `@Mnn ligne= col=` ... `@@`, une ligne = une ligne du menu). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |

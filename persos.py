@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""persos.py - Noms des personnages et petits textes d'interface (44 entrées).
+"""persos.py - Noms des personnages et petits textes d'interface (44 entrées + 13 noms complets).
 
 Module utilisé par build.py (étape 17 : script/persos_fr.txt inséré automatiquement).
 
@@ -24,6 +24,10 @@ en place (les tables d'origine des ennemis et des cartes pointent dedans).
 Fichier texte : une ligne "NNN=texte" (000 à 043) ; lignes vides et lignes commençant par # ignorées ; [$XX] = octet
 brut. Un texte identique à script/persos_jap.txt (espaces de fin ignorés) reste en japonais (octets d'origine). Chaque texte est écrit à une
 position fixe : plus long que le japonais = avertissement (à vérifier en jeu), 28 glyphes maximum.
+
+Entrées 044-056 (ajoutées dans la ROM FR, absentes du japonais) : noms complets des personnages 000-012, utilisés
+SEULEMENT par l'écran Statistiques (cadre « Techniques de » / nom : routine $01:A976 réécrite dans build.py, qui lit
+l'entrée 44 + n° du perso). 13 glyphes maximum. Absentes du fichier = reprises de 000-012.
 """
 import argparse
 import os
@@ -31,7 +35,10 @@ import sys
 
 from tbl import Table
 
-NB = 44
+NB_JAP = 44                         # entrées de la ROM japonaise
+NB_PERSOS = 13                      # 000-012 = personnages
+NB = NB_JAP + NB_PERSOS             # 044-056 = noms complets (écran Statistiques)
+MAX_COMPLET = 13
 TABLE = 0x12B66
 MAX_GLYPHES = 28
 INTERDITS = range(0xA0, 0xE8)
@@ -47,11 +54,11 @@ PATCHS = [
 
 def lire_rom(rom):
     noms = []
-    for i in range(NB):
+    for i in range(NB_JAP):
         p = rom[TABLE + 2 * i] | rom[TABLE + 2 * i + 1] << 8
         o = 0x10000 + (p & 0x7FFF)
         noms.append(bytes(rom[o + 1:o + 1 + rom[o]]))
-    return noms
+    return noms + noms[:NB_PERSOS]
 
 
 def lire(path):
@@ -73,7 +80,9 @@ def lire(path):
             if i in noms:
                 raise ValueError(f"{path} ligne {n} : texte {i:03d} en double")
             noms[i] = v
-    manque = [f"{i:03d}" for i in range(NB) if i not in noms]
+    for i in range(NB_PERSOS):
+        noms.setdefault(NB_JAP + i, noms.get(i))
+    manque = [f"{i:03d}" for i in range(NB) if noms.get(i) is None]
     if manque:
         raise ValueError(f"{path} : texte(s) manquant(s) : {' '.join(manque)}")
     return [noms[i] for i in range(NB)]
@@ -98,13 +107,15 @@ def encoder(textes, tbl, ref=None, jap=None):
             continue
         if not b:
             err.append(f"texte {i:03d} : nom vide (un espace au minimum)")
+        if i >= NB_JAP and len(b) > MAX_COMPLET:
+            err.append(f"texte {i:03d} : {t!r} = {len(b)} glyphes, {MAX_COMPLET} maximum (nom complet, écran Statistiques)")
         if len(b) > MAX_GLYPHES:
             err.append(f"texte {i:03d} : {t!r} = {len(b)} glyphes, {MAX_GLYPHES} maximum")
         mauvais = sorted({x for x in b if x in INTERDITS})
         if mauvais:
             err.append(f"texte {i:03d} : code(s) interdit(s) " + " ".join(f"{x:02X}" for x in mauvais)
                        + (" (« ! » = CC : écrire [!!])" if 0xCC in mauvais else "") + f" : {t!r}")
-        if jap is not None and len(b) > len(jap[i]):
+        if jap is not None and i < NB_JAP and len(b) > len(jap[i]):
             avert.append(f"texte {i:03d} : {len(b)} glyphes au lieu de {len(jap[i])} (vérifier en jeu) : {t!r}")
         if 0xFF in b:
             err.append(f"texte {i:03d} : octet FF interdit (fin du nom recopié en dialogue)")
@@ -127,7 +138,7 @@ def extraire(rom, tbl, sortie):
     noms = lire_rom(rom)
     with open(sortie, "w", encoding="utf-8") as f:
         f.write("# Noms des personnages (000-012) et petits textes d'interface (013-043), ROM japonaise.\n")
-        for i, b in enumerate(noms):
+        for i, b in enumerate(noms[:NB_JAP]):
             f.write(f"{i:03d}={tbl.decode(b)}\n")
     relu, err = encoder(lire(sortie), tbl, lire(sortie), noms)
     return relu == noms and not err

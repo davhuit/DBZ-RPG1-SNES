@@ -12,7 +12,7 @@
 008=Jinkôman
 009=Gohan
 010=Krilin
-011=Tenshin.
+011=Tenshin
 012=Yamcha
 013=Chaozu
 014=Nappa
@@ -69,10 +69,10 @@
 065=Krilin
 066=Gohan
 067=Krilin
-068=Tenshin.
+068=Tenshin
 069=Yamcha
 070=Chaozu
-071=Tenshin.
+071=Tenshin
 072=Yamcha
 073=Chaozu
 074=Vegeta

@@ -125,7 +125,7 @@ def new_entries(rom, bank, base=0x8000):
 # e4 = Shenron/Porunga (texte en retrait, jusqu'a 12 lignes) ; e7 = menus de fin (4 lignes).
 # Messages découpés A LA MAIN (mise_en_page.py n'y touche pas) : sous-table 7 (pointeurs 560-567), affichés dans
 # des boîtes de combat plus petites que CADRES2 (ex. M487 « Fuite ratée ! » ~18 cases, M488/M489 13 cases).
-MANUELS = set(range(560, 568)) | {47, 191, 274, 276}    # + M182 « Le Ki de [Carte] / augmente ! / Attaque [Ennemi] » ; + M253 « Vegeta n'a pas / envie de / se battre ! » ; M255 « Vegeta attaque / le premier ! » ; M040 « [Carte] attaque / de nouveau / [Ennemi] ! » (ne pas couper « de nouveau »)
+MANUELS = set(range(560, 568)) | {47, 92, 138, 140, 143, 191, 274, 276}    # + M134 « [Carte] atteint / le NV[Valeur] ! » ; + M133 « Vous obtenez / la carte / [Carte] ! » ; + M131 « [Carte] a vaincu / le dernier / ennemi ! » ; + M085 « Triple attaque / de [Carte] ! » ; + M182 « Le Ki de [Carte] / augmente ! / Attaque [Ennemi] » ; + M253 « Vegeta n'a pas / envie de / se battre ! » ; M255 « Vegeta attaque / le premier ! » ; M040 « [Carte] attaque / de nouveau / [Ennemi] ! » (ne pas couper « de nouveau »)
 
 CADRES2 = [(0, 42, 17, 3), (42, 380, 18, 3), (380, 547, 25, 3), (547, 556, 11, 12),
            (556, 560, 16, 3), (560, 568, 23, 4), (568, 576, 17, 3)]

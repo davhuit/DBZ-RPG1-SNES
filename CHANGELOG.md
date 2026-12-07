@@ -16,6 +16,14 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 7 décembre 2026
 
+**Encore quelques messages de combat recoupés** (`9ea4b90` et suivant)
+- Recoupés pour ne plus dépasser des boîtes de duel : « Triple attaque / de [Carte] ! », « [Carte] a vaincu /
+  le dernier / ennemi ! », « Vous obtenez / la carte / [Carte] ! », « [Carte] atteint / le NV… ! ».
+  (repérés par Hiei-' ; corrigés par Claude)
+- *Technique* : M085, M131, M133, M134 du bloc 2 ; pointeurs 92, 138, 140, 143 ajoutés à `MANUELS` (`bloc2.py`).
+  Les restes de texte à droite de la boîte (« rte ») venaient d'une ligne précédente trop longue : la boîte n'est
+  effacée qu'à l'intérieur.
+
 **Liste des persos en combat, messages recoupés, « Impossible à jeter »** (`673f6e3` et suivant)
 - Combat : la liste des persos en haut à gauche affiche maintenant « Piccolo » et « Tenshin » en entier. (Claude)
 - Messages de combat qui dépassaient de leur boîte recoupés à la main : « Fuite ratée ! », « Bien ! Fuite

@@ -456,8 +456,8 @@ Psychokinesis de
 @@
 
 @M085 0x39BF2 ptr=092
-Triple attaque de
-[Carte] ![FD]
+Triple attaque
+de [Carte] ![FD]
 @@
 
 @M086 0x39C08 ptr=093
@@ -694,8 +694,9 @@ l'ennemi !
 @@
 
 @M131 0x39FDE ptr=138
-[Carte] a vaincu le
-dernier ennemi !
+[Carte] a vaincu
+le dernier
+ennemi !
 @@
 
 @M132 0x39FF9 ptr=139
@@ -704,13 +705,14 @@ Vous gagnez [Valeur]
 @@
 
 @M133 0x3A00E ptr=140,141,142
-Vous obtenez la carte
+Vous obtenez
+la carte
 [Carte] !
 @@
 
 @M134 0x3A023 ptr=143
-[Carte] atteint le
-[N][V][Valeur] !
+[Carte] atteint
+le [N][V][Valeur] !
 @@
 
 @M135 0x3A036 ptr=144

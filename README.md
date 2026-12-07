@@ -100,7 +100,7 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   (`CADRES2`, 23 cases) contient aussi des messages affichés dans de petites boîtes, et les boîtes de duel (avec
   portraits) ne laissent qu'environ 110 pixels par ligne, contre 136 prévus pour la sous-table de combat. Les messages
   qui dépassent sont recoupés à la main au fur et à mesure et listés dans `MANUELS` (`bloc2.py`) :
-  `mise_en_page.py` n'y touche plus (sous-table 7, M040, M182, M253, M255…).
+  `mise_en_page.py` n'y touche plus (sous-table 7, M040, M085, M131, M133, M134, M182, M253, M255…).
 - Agrandir les cadres trop petits du bloc 2, puis mettre à jour `CADRES2` (`bloc2.py`) et relancer la mise en page.
 - Relecture globale et cohérence des noms.
 - Curseurs des autres menus à choix : menus suivants des boutiques, Oui / Non, fusion.

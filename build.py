@@ -11,8 +11,11 @@ Usage : py build.py ROM.sfc TABLE.tbl SCRIPT.txt [-o out/DBZ-FR.sfc] [--ref scri
                     [--sans-titre] [--sans-vwf]
                     [--cartes script/cartes_fr.txt] [--sans-cartes] [--garder-ancien-cartes]
                     [--menus script/menus_fr.txt] [--sans-menus]
+                    [--ennemis script/ennemis_fr.txt] [--sans-ennemis]
+                    [--persos script/persos_fr.txt] [--sans-persos]
+                    [--attaques script/attaques_fr.txt] [--sans-attaques]
 
-Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, titre.py, vwf.py, cartes.py et menus.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
+Necessite tbl.py, extract_dialogues.py, check.py, bloc2.py, lzss.py, intro.py, titre.py, vwf.py, cartes.py, menus.py, ennemis.py, persos.py et attaques.py dans le meme dossier. La ROM d'origine n'est jamais modifiee.
 
 Etapes :
   1. verifie la ROM d'origine (1 048 576 octets, CRC32 ADE7B968) ;
@@ -60,6 +63,15 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
  15. MENUS (menus.py, 31 menus de texte, largeur fixe) : si script/menus_fr.txt existe (ou --menus), table + blocs
      recopies en $22:9000 (0x111000), lecture patchee en $00:9C75 ; ancienne zone laissee en place. Un menu
      identique a script/menus_jap.txt reste en japonais. Ignore si build en japonais. --sans-menus : menus d'origine.
+ 16. NOMS DES ENNEMIS (ennemis.py, 105 noms, 8 glyphes max) : si script/ennemis_fr.txt existe (ou --ennemis), table +
+     noms recopies en $22:8400 (0x110400), lectures patchees ($01:BC4D affichage, $01:D145 code [Carte] des dialogues) ;
+     ancienne zone laissee en place. Un nom identique a script/ennemis_jap.txt reste en japonais. --sans-ennemis.
+ 17. PERSONNAGES ET TEXTES COURTS (persos.py, 44 textes : noms 000-012, interface 013-043) : si script/persos_fr.txt
+     existe (ou --persos), table + textes recopies en $22:A000 (0x112000), lecture patchee en $01:BC0D ; ancienne zone
+     laissee en place. Un texte identique a script/persos_jap.txt reste en japonais. --sans-persos.
+ 18. ATTAQUES (attaques.py, 69 noms : attaques, entrainements) : si script/attaques_fr.txt existe (ou --attaques), table
+     + noms recopies en $22:B000 (0x113000), lectures patchees ($03:86FB affichage, $01:D138 code [Carte] des
+     dialogues) ; ancienne zone laissee en place. Un nom identique a script/attaques_jap.txt reste en japonais.
 """
 import argparse
 import os
@@ -69,6 +81,9 @@ import zlib
 import bloc2
 import cartes
 import menus
+import ennemis
+import persos
+import attaques
 import intro
 import titre
 import vwf
@@ -187,6 +202,12 @@ def main():
     ap.add_argument("--garder-ancien-cartes", action="store_true", help="n'efface pas l'ancienne zone des noms de cartes")
     ap.add_argument("--menus", help="textes des menus (défaut : script/menus_fr.txt s'il existe)")
     ap.add_argument("--sans-menus", action="store_true", help="menus japonais d'origine")
+    ap.add_argument("--ennemis", help="noms des ennemis (défaut : script/ennemis_fr.txt s'il existe)")
+    ap.add_argument("--sans-ennemis", action="store_true", help="noms des ennemis d'origine")
+    ap.add_argument("--persos", help="noms des personnages et textes courts (défaut : script/persos_fr.txt s'il existe)")
+    ap.add_argument("--sans-persos", action="store_true", help="noms des personnages et textes courts d'origine")
+    ap.add_argument("--attaques", help="noms des attaques (défaut : script/attaques_fr.txt s'il existe)")
+    ap.add_argument("--sans-attaques", action="store_true", help="noms des attaques d'origine")
     a = ap.parse_args()
 
     rom = bytearray(open(a.rom, "rb").read())
@@ -448,6 +469,66 @@ def main():
             print(f"ÉCHEC menus ({m_path}) :\n{e}")
             sys.exit(1)
 
+    # Noms des ennemis : voir ennemis.py.
+    ennemis_verif = None
+    ennemis_msg = "Ennemis : noms japonais d'origine, inchangés."
+    e_path = a.ennemis or os.path.join("script", "ennemis_fr.txt")
+    e_ref = os.path.join("script", "ennemis_jap.txt")
+    if a.sans_ennemis:
+        ennemis_msg += " (--sans-ennemis)"
+    elif not os.path.exists(e_path):
+        ennemis_msg += f" ({e_path} introuvable)"
+    elif os.path.abspath(a.tbl) == os.path.abspath(a.jap_table):
+        ennemis_msg += " (build en japonais)"
+    else:
+        try:
+            if not os.path.exists(e_ref):
+                ennemis.extraire(rom, Table(a.jap_table), e_ref)
+            ennemis_msg, ennemis_verif = ennemis.appliquer(rom, e_path, Table(a.tbl), e_ref)
+        except (ValueError, OSError) as e:
+            print(f"ÉCHEC noms des ennemis ({e_path}) :\n{e}")
+            sys.exit(1)
+
+    # Noms des personnages et textes courts : voir persos.py.
+    persos_verif = None
+    persos_msg = "Personnages / textes courts : japonais d'origine, inchangés."
+    p_path = a.persos or os.path.join("script", "persos_fr.txt")
+    p_ref = os.path.join("script", "persos_jap.txt")
+    if a.sans_persos:
+        persos_msg += " (--sans-persos)"
+    elif not os.path.exists(p_path):
+        persos_msg += f" ({p_path} introuvable)"
+    elif os.path.abspath(a.tbl) == os.path.abspath(a.jap_table):
+        persos_msg += " (build en japonais)"
+    else:
+        try:
+            if not os.path.exists(p_ref):
+                persos.extraire(rom, Table(a.jap_table), p_ref)
+            persos_msg, persos_verif = persos.appliquer(rom, p_path, Table(a.tbl), p_ref)
+        except (ValueError, OSError) as e:
+            print(f"ÉCHEC personnages / textes courts ({p_path}) :\n{e}")
+            sys.exit(1)
+
+    # Noms des attaques : voir attaques.py.
+    attaques_verif = None
+    attaques_msg = "Attaques : noms japonais d'origine, inchangés."
+    t_path = a.attaques or os.path.join("script", "attaques_fr.txt")
+    t_ref = os.path.join("script", "attaques_jap.txt")
+    if a.sans_attaques:
+        attaques_msg += " (--sans-attaques)"
+    elif not os.path.exists(t_path):
+        attaques_msg += f" ({t_path} introuvable)"
+    elif os.path.abspath(a.tbl) == os.path.abspath(a.jap_table):
+        attaques_msg += " (build en japonais)"
+    else:
+        try:
+            if not os.path.exists(t_ref):
+                attaques.extraire(rom, Table(a.jap_table), t_ref)
+            attaques_msg, attaques_verif = attaques.appliquer(rom, t_path, Table(a.tbl), t_ref)
+        except (ValueError, OSError) as e:
+            print(f"ÉCHEC noms des attaques ({t_path}) :\n{e}")
+            sys.exit(1)
+
     rom[0x7FD7] = 0x0B                                   # taille 2 Mo
     rom[0x7FDC:0x7FE0] = b"\x00\x00\x00\x00"
     chk = (sum(rom) + 0x1FE) & 0xFFFF                    # +0x1FE : octets complement + checksum
@@ -481,6 +562,12 @@ def main():
         ok = ok and cartes_verif(back)
     if menus_verif is not None:
         ok = ok and menus_verif(back)
+    if ennemis_verif is not None:
+        ok = ok and ennemis_verif(back)
+    if persos_verif is not None:
+        ok = ok and persos_verif(back)
+    if attaques_verif is not None:
+        ok = ok and attaques_verif(back)
     print(f"\nÉcrit : {a.out} ({len(back)} octets).")
     print(f"Table + textes : {len(data)} octets en ${NEW_BANK:02X}:8000, "
           f"reste {BANK_SIZE - len(data)} octets libres dans la banque.")
@@ -496,6 +583,9 @@ def main():
     print(vwf_msg)
     print(cartes_msg)
     print(menus_msg)
+    print(ennemis_msg)
+    print(persos_msg)
+    print(attaques_msg)
     if data == original:
         print("Le bloc construit est IDENTIQUE à celui de la ROM japonaise (aller-retour complet).")
     print("Relecture du fichier écrit : " + ("OK." if ok else "ÉCHEC."))

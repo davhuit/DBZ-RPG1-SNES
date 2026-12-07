@@ -60,6 +60,10 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   13 → 14 cases (aligné sur le sous-menu). Combat : menu (Défier / Cartes / Fuir / Menu) et « Manuel / Auto »
   élargis vers le bord gauche (8 pixels de marge), sous-menu « Menu » 9 → 21 cases, boîte « Un ennemi apparaît !! »
   élargie d'une case à droite. Pas de « ! » dans les menus (écrire `[!!]`).
+- **Listes de noms (en cours de traduction)** : noms des ennemis (105, `$22:8400`), personnages et petits textes
+  d'interface (44, `$22:A000`), attaques et entraînements (69, `$22:B000`) : chaque liste est recopiée dans la ROM FR et
+  ses lectures sont patchées ; un nom laissé en japonais reste en japonais. Plusieurs entrées des ennemis et des cartes
+  reprennent des noms de personnages : les traduire pareil dans les trois fichiers.
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
@@ -72,7 +76,9 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - Traduction définitive du texte de l'intro (`script/intro_fr.txt`).
 - Images définitives de l'écran-titre ; texte « PUSH START!! » et copyright (composés avec la police
   de l'intro, sans dessin à refaire).
-- Autres textes non encore localisés : noms d'objets et de personnages (8 caractères maximum).
+- Traduction des noms des ennemis, des personnages / textes courts et des attaques (fichiers prêts) ; textes
+  d'interface plus longs que le japonais : élargir leurs cadres au cas par cas. Liste des noms courts des
+  combats (« ゴク… ») et noms d'objets encore à localiser.
   Le code `[Carte]` des messages affiche en fait un nom pris dans 4 listes (cartes, ennemis, attaques…) :
   à renommer en traitant ces listes.
 - Distribution sous forme de patch IPS/BPS.
@@ -95,6 +101,9 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `titre.py` | Écran-titre : export des graphismes en BMP, conversion BMP → tuiles, recompression, insertion, passage à 12 boules (appelé par `build.py`). |
 | `vwf.py` | Police à largeur variable des boîtes de dialogue : code 65816 ajouté en banque `$38`, police et largeurs (appelé par `build.py` ; `--sans-vwf` pour s'en passer). `py vwf.py largeurs` affiche la largeur de chaque caractère. |
 | `cartes.py` | Noms des cartes d'aide : extraction (`py cartes.py extraire ROM script\cartes_jap.txt`), contrôle (`py cartes.py verifier script\cartes_fr.txt`), déplacement en `$22:8000` et patchs de l'écran des cartes (appelé par `build.py`). |
+| `ennemis.py` | Noms des ennemis : extraction, contrôle (`py ennemis.py verifier script\ennemis_fr.txt`), déplacement en `$22:8400` (appelé par `build.py`). |
+| `persos.py` | Noms des personnages et petits textes d'interface : extraction, contrôle, déplacement en `$22:A000` (appelé par `build.py`). |
+| `attaques.py` | Noms des attaques et des entraînements (aussi dans Statistiques) : extraction, contrôle, déplacement en `$22:B000` (appelé par `build.py`). |
 | `menus.py` | Textes des menus : extraction (`py menus.py extraire ROM script\menus_jap.txt`), contrôle (`py menus.py verifier script\menus_fr.txt`), déplacement en `$22:9000` (appelé par `build.py`). |
 | `bloc2.py` | Bloc de messages n°2 (combat, objets, PNJ de la carte, menus, narration) : extraction, contrôle, reconstruction et déplacement. |
 | `tbl.py` | Table de caractères : conversion octets ↔ texte (utilisé par tous les autres scripts). |
@@ -136,6 +145,9 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `cartes_jap.txt` | Noms des 40 cartes d'aide extraits de la ROM japonaise (référence). |
 | `cartes_fr.txt` | Noms des cartes en français (une ligne `NN=nom`, 10 caractères maximum). |
 | `menus_jap.txt` | Textes des 31 menus extraits de la ROM japonaise (référence). |
+| `ennemis_jap.txt` / `ennemis_fr.txt` | Noms des 105 ennemis (`NNN=nom`, 8 caractères maximum). |
+| `persos_jap.txt` / `persos_fr.txt` | Noms des personnages (000-012) et petits textes d'interface (013-043). |
+| `attaques_jap.txt` / `attaques_fr.txt` | Noms des attaques (000-062), entraînements (063-067) et 068. |
 | `menus_fr.txt` | Textes des menus en français (blocs `@Mnn ligne= col=` ... `@@`, une ligne = une ligne du menu). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
 | `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |

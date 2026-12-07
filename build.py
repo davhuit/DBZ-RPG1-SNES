@@ -156,6 +156,18 @@ CADRES_MENUS = [
     # 2 cases vers la GAUCHE (col. 15-29, bord droit d'origine) et question décalée de 2 colonnes (col. 16).
     (0x1610A, bytes.fromhex("0D 08 62 05"), bytes([0x0F, 0x08, 0x5E, 0x05])),   # cadre $06 : 13 -> 15 cases, col. 15-29
     (0xA66C, bytes.fromhex("A2 E4 05 A9 1F"), bytes([0xA2, 0xE0, 0x05])),       # « Sauvegarder ? » : col. 18 -> 16
+    # Ecran de chargement : « Quel fichier ? » (persos 040, ecrit par $01:B351 en col. 18) dans le cadre $41 (col. 17-29) :
+    # cadre elargi de 3 cases vers la GAUCHE (col. 14-29) et question decalee de 3 colonnes (col. 15).
+    (0x161F6, bytes.fromhex("0D 04 A2 00"), bytes([0x10, 0x04, 0x9C, 0x00])),   # cadre $41 : 13 -> 16 cases, col. 14-29
+    (0xB351, bytes.fromhex("A2 24 01 A9 28"), bytes([0xA2, 0x1E, 0x01])),       # « Quel fichier ? » : col. 18 -> 15
+    # « Modifier l'ordre » (carte et combat) : liste de gauche (cadre $02, noms en col. 4, flèche col. 3) élargie d'une
+    # case à GAUCHE (col. 1-10), noms et flèche décalés d'une colonne ; liste de droite (cadre $03, noms en col. 22)
+    # élargie d'une case à DROITE (col. 20-29) : les noms de 7 lettres (Piccolo, Tenshin) ne touchent plus la bordure.
+    (0x160FA, bytes.fromhex("09 94 84 00"), bytes([0x0A, 0x94, 0x82, 0x00])),   # cadre $02 : position col. 1 (largeur lue en $01:B771)
+    (0xB771, bytes.fromhex("A9 09 85 00"), bytes([0xA9, 0x0A])),               # largeur des cadres $02/$03 (en dur, $01:B771) : 9 -> 10 ; $03 : col. 20-29
+    (0xA5E8, bytes.fromhex("A0 08 01"), bytes([0xA0, 0x06, 0x01])),            # noms de la liste de gauche : col. 4 -> 3
+    (0x16238, bytes.fromhex("89 06 01"), bytes([0x89, 0x04, 0x01])),            # flèche (curseur $02) : col. 3 -> 2
+    (0x1620E, bytes.fromhex("08 09 04 05"), bytes([0x0C])),                     # cadre $47 (menu à l'intérieur, M74 Discuter / Inspecter / Cartes / Menu) : 8 -> 12 cases, col. 2-13
     (0x16182, bytes.fromhex("09 08 54 05"), bytes([0x14])),                     # cadre $24 (sous-menu « Menu » en combat, M55) : 9 -> 20 cases, col. 10-29
     (0x16106, bytes.fromhex("0D 08 62 05"), bytes([0x0E])),                     # cadre $05 (vitesse des textes, M04, carte et combat) : 13 -> 14 cases, col. 17-30 (aligné sur le sous-menu)
     # Écran des cartes, « Utiliser / Jeter » (M08, texte col. 17) : cadre $0E déplacé et élargi (col. 15-25 au lieu de

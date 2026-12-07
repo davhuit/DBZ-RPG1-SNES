@@ -88,6 +88,9 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   stats (« Vitesse du texte ») ; écran des stats de l'équipe ($0F) et cadre de gauche des Statistiques ($10) élargis
   d'une case à gauche (recouvrent le menu de combat) ; boîte « Sauvegarder ? » (cadre $06) élargie de 2 cases à gauche,
   question décalée (`$01:A66C`). `menus.py` : M14 peut avoir plus de lignes que le japonais (hauteur du bloc écrite).
+  Écran de chargement : « Quel fichier ? » (cadre $41) élargi de 3 cases à gauche, question décalée (`$01:B351`).
+  « Modifier l'ordre » : listes $02 (col. 1-10, noms et flèche décalés d'une colonne) et $03 (col. 20-29) élargies
+  (largeur en dur en `$01:B771`). Menu à l'intérieur des bâtiments (cadre $47, M74) : 8 → 12 cases. « Atterrir ».
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 

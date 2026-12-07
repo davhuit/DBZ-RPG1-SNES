@@ -20,7 +20,7 @@ Sauvegarder
 @@
 
 @M02 ligne=23 col=4
-Atterir
+Atterrir
 Cartes
 Options
 @@

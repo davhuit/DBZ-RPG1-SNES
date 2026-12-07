@@ -23,6 +23,11 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - **Messages, bloc 2** (576 pointeurs, 490 messages : combat, objets, PNJ de la carte, menus,
   narration, Shenron) : structure décodée (table d'entrées à 8 contextes en `$07:8F16`), bloc déplacé
   en `$21:8000` et testé en jeu (texte japonais inchangé).
+  Ce sont les anciens « textes annexes » (fichiers `Textes_Annexes-01` à `04`), avec une numérotation
+  par sous-table. Correspondance avec les `ptr=` de `script/dialogues2_fr.txt` :
+  Annexes-01 (descriptions des cartes d'aide) PT n → ptr n−1 ; Annexes-02 (combat) PT n → ptr n+41 ;
+  Annexes-03 (PNJ, narration) PT n → ptr n+379 ; Annexes-04 (Shenron, petits messages de combat)
+  PT n → ptr n+546. La sous-table restante (e2) correspond au bloc 1.
 - **Intro** (texte défilant après l'écran-titre) : texte et police de l'intro décodés, recompressés et
   réinsérés par le build ; cadrage comme le japonais (marge 6, 20 caractères par ligne, 32 lignes).
   Testée en jeu (texte de test).

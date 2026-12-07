@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """stats_dialogues.py - Statistiques sur les codes de controle des dialogues (lecture seule).
 
-Usage : py stats_dialogues.py DBZ-RPG1-JAP.sfc ma_table.tbl
+Usage : py stats_dialogues.py DBZ-RPG1-JAP.sfc table_jp.tbl
 Necessite diag_dialogues.py dans le meme dossier. Colle la sortie dans le chat.
 """
 import struct

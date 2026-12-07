@@ -110,8 +110,6 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - Traduction des noms des ennemis, des personnages / textes courts et des attaques (fichiers prêts) ; textes
   d'interface plus longs que le japonais : élargir leurs cadres au cas par cas. Liste des noms courts des
   combats (« ゴク… ») et noms d'objets encore à localiser.
-  Le code `[Carte]` des messages affiche en fait un nom pris dans 4 listes (cartes, ennemis, attaques…) :
-  à renommer en traitant ces listes.
 - Distribution sous forme de patch IPS/BPS.
 
 ## Utilisation
@@ -165,7 +163,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 ### Tables de caractères
 | Fichier | Rôle |
 |---|---|
-| `ma_table.tbl` | Table japonaise (kana, codes de contrôle). |
+| `table_jp.tbl` | Table japonaise (kana, codes de contrôle). |
 | `table_fr.tbl` | Table française (correspond à la police FR). Lettres grasses : [A]…[V], [T] 05, [U] 06, [S] 07, [N] EE (ancien L : « NV »). |
 
 ### Scripts de texte (`script/`)

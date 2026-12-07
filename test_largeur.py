@@ -2,7 +2,7 @@
 """test_largeur.py - Fabrique une ROM pour mesurer la largeur reelle d'une ligne de dialogue.
 
 Usage : py test_largeur.py [ROM.sfc] [TABLE.tbl] [script/dialogues_jap.txt]
-Par defaut : DBZ-RPG1-JAP.sfc, ma_table.tbl, script/dialogues_jap.txt.
+Par defaut : DBZ-RPG1-JAP.sfc, table_jp.tbl, script/dialogues_jap.txt.
 Necessite build.py, tbl.py, extract_dialogues.py et check.py dans le meme dossier.
 
 Le premier message du jeu (pointeur 000) est remplace par une page de 5 lignes de 20, 21, 22, 23 et 24
@@ -22,7 +22,7 @@ WIDTHS = [20, 21, 22, 23, 24]
 
 def main():
     rom = sys.argv[1] if len(sys.argv) > 1 else "DBZ-RPG1-JAP.sfc"
-    tbl_path = sys.argv[2] if len(sys.argv) > 2 else "ma_table.tbl"
+    tbl_path = sys.argv[2] if len(sys.argv) > 2 else "table_jp.tbl"
     jap = sys.argv[3] if len(sys.argv) > 3 else os.path.join("script", "dialogues_jap.txt")
     tbl = Table(tbl_path)
     msgs = parse_script(jap)

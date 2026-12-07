@@ -2,7 +2,7 @@
 """tbl.py - Table de caracteres : octets <-> texte, avec filet de securite [$XX].
 
     from tbl import Table
-    t = Table("ma_table.tbl")
+    t = Table("table_jp.tbl")
     texte = t.decode(octets)     # octet inconnu -> [$XX]
     octets = t.encode(texte)     # relit [$XX] ; erreur claire sur un caractere inconnu
 

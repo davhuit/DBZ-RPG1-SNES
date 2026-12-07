@@ -5,7 +5,7 @@
 Module utilisé par build.py (étape 17 : script/persos_fr.txt inséré automatiquement).
 
 Usage seul (depuis le dossier du projet) :
-  py persos.py extraire DBZ-RPG1-JAP.sfc script\\persos_jap.txt [--table ma_table.tbl]
+  py persos.py extraire DBZ-RPG1-JAP.sfc script\\persos_jap.txt [--table table_jp.tbl]
   py persos.py verifier script\\persos_fr.txt [--table table_fr.tbl]
 
 Format dans la ROM JAP (vérifié le 7/12/2026) :
@@ -178,7 +178,7 @@ def main():
     e = sub.add_parser("extraire")
     e.add_argument("rom")
     e.add_argument("sortie")
-    e.add_argument("--table", default="ma_table.tbl")
+    e.add_argument("--table", default="table_jp.tbl")
     v = sub.add_parser("verifier")
     v.add_argument("fichier")
     v.add_argument("--table", default="table_fr.tbl")

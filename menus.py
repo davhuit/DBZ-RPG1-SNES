@@ -5,7 +5,7 @@
 Module utilisé par build.py (étape 15 : script/menus_fr.txt inséré automatiquement).
 
 Usage seul (depuis le dossier du projet) :
-  py menus.py extraire DBZ-RPG1-JAP.sfc script\\menus_jap.txt [--table ma_table.tbl]
+  py menus.py extraire DBZ-RPG1-JAP.sfc script\\menus_jap.txt [--table table_jp.tbl]
   py menus.py verifier script\\menus_fr.txt [--ref script\\menus_jap.txt] [--table table_fr.tbl]
 
 Format dans la ROM JAP (vérifié le 6/12/2026) :
@@ -227,7 +227,7 @@ def main():
     e = sub.add_parser("extraire")
     e.add_argument("rom")
     e.add_argument("sortie")
-    e.add_argument("--table", default="ma_table.tbl")
+    e.add_argument("--table", default="table_jp.tbl")
     v = sub.add_parser("verifier")
     v.add_argument("fichier")
     v.add_argument("--ref", default=os.path.join("script", "menus_jap.txt"))

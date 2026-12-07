@@ -4,7 +4,7 @@
 Usage : py build.py ROM.sfc TABLE.tbl SCRIPT.txt [-o out/DBZ-FR.sfc] [--ref script/dialogues_jap.txt]
                     [--width 21] [--lines 5] [--max-bytes 32036] [--skip-check]
                     [--garder-ancien] [--font font_decompresse_fr_v2.bin] [--sans-police]
-                    [--jap-table ma_table.tbl]
+                    [--jap-table table_jp.tbl]
                     [--script2 script/dialogues2_fr.txt] [--ref2 script/dialogues2_jap.txt]
                     [--sans-bloc2] [--garder-ancien2]
                     [--intro script/intro_fr.txt] [--police-intro blocs/police_intro_fr.bin] [--sans-intro]
@@ -54,7 +54,7 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      police FR (reglages a la main : blocs/largeurs_vwf.txt). Ignoree sans police FR ou en japonais.
      --sans-vwf : largeur fixe d'origine.
  14. NOMS DES CARTES (cartes.py, 40 noms, 10 glyphes max) : table + noms recopies en $22:8000 (0x110000),
-     banque et adresse patchees aux 2 lectures ($01:C51B ecran des cartes, $01:D152 code [Carte] des dialogues),
+     banque et adresse patchees aux 2 lectures ($01:C51B ecran des cartes, $01:D152 code [Nom] des dialogues),
      ancienne zone 0x130D9-0x13203 effacee (sauf --garder-ancien-cartes). Script = --cartes, sinon
      script/cartes_fr.txt (ignore si build en japonais), sinon script/cartes_jap.txt (deplacement seul).
      --sans-cartes : noms laisses en place.
@@ -64,13 +64,13 @@ Avec le script japonais, le bloc construit doit etre IDENTIQUE a celui de la ROM
      recopies en $22:9000 (0x111000), lecture patchee en $00:9C75 ; ancienne zone laissee en place. Un menu
      identique a script/menus_jap.txt reste en japonais. Ignore si build en japonais. --sans-menus : menus d'origine.
  16. NOMS DES ENNEMIS (ennemis.py, 105 noms, 8 glyphes max) : si script/ennemis_fr.txt existe (ou --ennemis), table +
-     noms recopies en $22:8400 (0x110400), lectures patchees ($01:BC4D affichage, $01:D145 code [Carte] des dialogues) ;
+     noms recopies en $22:8400 (0x110400), lectures patchees ($01:BC4D affichage, $01:D145 code [Nom] des dialogues) ;
      ancienne zone laissee en place. Un nom identique a script/ennemis_jap.txt reste en japonais. --sans-ennemis.
  17. PERSONNAGES ET TEXTES COURTS (persos.py, 44 textes : noms 000-012, interface 013-043) : si script/persos_fr.txt
      existe (ou --persos), table + textes recopies en $22:A000 (0x112000), lecture patchee en $01:BC0D ; ancienne zone
      laissee en place. Un texte identique a script/persos_jap.txt reste en japonais. --sans-persos.
  18. ATTAQUES (attaques.py, 69 noms : attaques, entrainements) : si script/attaques_fr.txt existe (ou --attaques), table
-     + noms recopies en $22:B000 (0x113000), lectures patchees ($03:86FB affichage, $01:D138 code [Carte] des
+     + noms recopies en $22:B000 (0x113000), lectures patchees ($03:86FB affichage, $01:D138 code [Nom] des
      dialogues) ; ancienne zone laissee en place. Un nom identique a script/attaques_jap.txt reste en japonais.
 """
 import argparse
@@ -222,7 +222,7 @@ def main():
     ap.add_argument("--garder-ancien", action="store_true")
     ap.add_argument("--font", default=FONT_DEFAULT, help="police FR décompressée (6144 octets)")
     ap.add_argument("--sans-police", action="store_true", help="garde la police japonaise d'origine")
-    ap.add_argument("--jap-table", default="ma_table.tbl",
+    ap.add_argument("--jap-table", default="table_jp.tbl",
                     help="table japonaise : encode les messages encore identiques au japonais (avec --ref)")
     ap.add_argument("--script2", help="script du bloc 2 (défaut : script/dialogues2_fr.txt puis ..._jap.txt)")
     ap.add_argument("--ref2", help="script japonais de référence du bloc 2 (défaut : script/dialogues2_jap.txt)")

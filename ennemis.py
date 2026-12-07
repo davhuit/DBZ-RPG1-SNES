@@ -5,7 +5,7 @@
 Module utilisé par build.py (étape 16 : script/ennemis_fr.txt inséré automatiquement).
 
 Usage seul (depuis le dossier du projet) :
-  py ennemis.py extraire DBZ-RPG1-JAP.sfc script\\ennemis_jap.txt [--table ma_table.tbl]
+  py ennemis.py extraire DBZ-RPG1-JAP.sfc script\\ennemis_jap.txt [--table table_jp.tbl]
   py ennemis.py verifier script\\ennemis_fr.txt [--table table_fr.tbl]
 
 Format dans la ROM JAP (vérifié le 7/12/2026) :
@@ -16,13 +16,13 @@ Format dans la ROM JAP (vérifié le 7/12/2026) :
     ばいじゅうりょく revient 11 fois ;
   - table lue à 2 endroits (banque + adresse en dur, LDA #$02 / STA $02 / LDA #$ACE8 / STA $00 / LDA [$00],Y) :
       $01:BC4D  affichage en largeur fixe (JSL $01:BC22) : banque 0xBC4E, adresse 0xBC58-0xBC59
-      $01:D145  code FB des dialogues ([Carte], nom recopié en $7E:1600) : banque 0xD146, adresse 0xD14C-0xD14D
+      $01:D145  code FB des dialogues ([Nom], nom recopié en $7E:1600) : banque 0xD146, adresse 0xD14C-0xD14D
 
 ROM FR : table + noms recopiés en $22:8400 (0x110400), banques et adresses patchées ; les noms identiques sont
 partagés ; l'ancienne zone est laissée en place (une entrée de la table des noms de personnages pointe dedans).
 
 Fichier texte : une ligne "NNN=nom" par ennemi (000 à 104) ; lignes vides et lignes commençant par # ignorées ;
-[$XX] = octet brut. 8 glyphes maximum (comme le japonais et le code [Carte] dans check.py).
+[$XX] = octet brut. 8 glyphes maximum (comme le japonais et le code [Nom] dans check.py).
 Un nom identique à script/ennemis_jap.txt reste en japonais (octets d'origine).
 """
 import argparse
@@ -165,7 +165,7 @@ def main():
     e = sub.add_parser("extraire")
     e.add_argument("rom")
     e.add_argument("sortie")
-    e.add_argument("--table", default="ma_table.tbl")
+    e.add_argument("--table", default="table_jp.tbl")
     v = sub.add_parser("verifier")
     v.add_argument("fichier")
     v.add_argument("--table", default="table_fr.tbl")

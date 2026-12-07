@@ -5,7 +5,7 @@
 Module utilisé par build.py (étape 14 : script/cartes_fr.txt inséré automatiquement).
 
 Usage seul (depuis le dossier du projet) :
-  py cartes.py extraire DBZ-RPG1-JAP.sfc script\\cartes_jap.txt [--table ma_table.tbl]
+  py cartes.py extraire DBZ-RPG1-JAP.sfc script\\cartes_jap.txt [--table table_jp.tbl]
   py cartes.py verifier script\\cartes_fr.txt [--table table_fr.tbl]
 
 Format dans la ROM JAP (vérifié le 6/12/2026) :
@@ -15,7 +15,7 @@ Format dans la ROM JAP (vérifié le 6/12/2026) :
     entrée 32 = même texte que 24 (Grenouille) ; juste après (0x13204) : une autre liste (クレジット, ワタシたち...).
   - table lue à 2 endroits (banque + adresse en dur, LDA #$02 / STA $02 / LDA #$B0D9 / STA $00 / LDA [$00],Y) :
       $01:C51B  écran des cartes (affichage en largeur fixe, JSL $01:BC22) : banque 0xC51C, adresse 0xC526-0xC527
-      $01:D152  code [Carte] (FB) des dialogues, nom recopié en $7E:1600 + FF : banque 0xD153, adresse 0xD159-0xD15A
+      $01:D152  code [Nom] (FB) des dialogues, nom recopié en $7E:1600 + FF : banque 0xD153, adresse 0xD159-0xD15A
     (les autres listes de cette routine - ennemis, attaques, $02:B204 - règlent leur propre banque : non touchées).
   - écran des cartes (PATCHS_CADRES, vérifié en jeu le 6/12) : cadre de la liste élargi de 10 à 12 cases
     ($01:B782 + table des cadres 0x1611E) ; description effacée sur 17 colonnes au lieu de 16 ($01:8EF9) ;
@@ -28,7 +28,7 @@ identiques sont partagés (Goku/Gohan copiés : les noms de personnages ne chang
 
 Fichier texte : une ligne "NN=nom" par carte (00 à 39) ; lignes vides et lignes commençant par # ignorées ;
 [A] [B] = glyphes d'interface des Scaouters ; [$XX] = octet brut. 10 glyphes maximum (provisoire, peut déborder ;
-[Carte] compté 8 lettres dans check.py).
+[Nom] compté 8 lettres dans check.py).
 """
 import argparse
 import os
@@ -191,7 +191,7 @@ def main():
     e = sub.add_parser("extraire")
     e.add_argument("rom")
     e.add_argument("sortie")
-    e.add_argument("--table", default="ma_table.tbl")
+    e.add_argument("--table", default="table_jp.tbl")
     v = sub.add_parser("verifier")
     v.add_argument("fichier")
     v.add_argument("--table", default="table_fr.tbl")

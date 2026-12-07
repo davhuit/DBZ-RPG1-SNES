@@ -528,7 +528,7 @@ Viens, Goku !!»
 
 @M077 0x31653 ptr=108,109,110
 [Kaio A]«Bien, tu es revenu !
-Viens, [Carte] !!»
+Viens, [Nom] !!»
 @@
 
 @M078 0x31675 ptr=111
@@ -698,7 +698,7 @@ mourir !!»
 @@
 
 @M103 0x31CEF ptr=158
-[Combattant Namek B]«[Carte] [Ennemi] !
+[Combattant Namek B]«[Nom] [Ennemi] !
 Tu n'as rien ?!»[Pause][Dende B]«Non, ces gens m'ont
 sauvé.»
 @@
@@ -999,7 +999,7 @@ Attends-moi, Piccolo !!»
 êtes, mais je ne vous
 pardonnerai pas !!»[Pause][Ginyu]«Je vais vous montrer la
 vraie puissance de Ginyu !!
-[Carte] !!
+[Nom] !!
 Interdiction
 d'intervenir !!»
 @@
@@ -1054,7 +1054,7 @@ formule vite le souhait...»
 @@
 
 @M153 0x32C60 ptr=208
-[Kulilin A]«Attends... [Carte]
+[Kulilin A]«Attends... [Nom]
 n'est pas là, appeler
 Shenron ici serait risqué.
 Dende, éloignons-nous un
@@ -1981,12 +1981,12 @@ Je vous en prie...!»
 @M292 0x34E28 ptr=357
 [Combattant Namek C]«Toi... c'est Piccolo, c'est
 bien ça ?... Fusionne avec
-[Carte] !»
+[Nom] !»
 @@
 
 @M293 0x34E4D ptr=358
 [Combattant Namek B]«Si tu fusionnes avec
-[Carte], ta puissance
+[Nom], ta puissance
 augmentera encore !»[Pause][Combattant Namek B]«Tu pourras battre
 Freeza !... Venge tous
 ceux qui ont été tués !!»
@@ -2023,7 +2023,7 @@ exauce mon souhait !!»[Pause][Son Gohan A]«... ... ...???»
 
 @M298 0x34FE6 ptr=363
 [Son Gohan A]«Attends... Sans
-[Carte], appeler
+[Nom], appeler
 Shenron ici, c'est risqué.
 Bon, Dende ! Quittons un
 peu ces lieux !»

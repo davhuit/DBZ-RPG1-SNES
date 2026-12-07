@@ -16,6 +16,15 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 7 décembre 2026
 
+**Noms de fichiers et de codes plus clairs** (`264478d` et suivant)
+- La table japonaise s'appelle maintenant `table_jp.tbl` (avant `ma_table.tbl`), à côté de `table_fr.tbl`.
+  (idée de Hiei-' ; fait par Claude)
+- Dans les textes, le code `[Carte]` devient `[Nom]` : il affiche un nom pris dans 4 listes (cartes, ennemis,
+  attaques…), pas seulement une carte. Rien ne change dans le jeu. (Claude)
+- *Technique* : `FB=[Nom]` dans les deux tables ; remplacé dans `dialogues*_fr/jap.txt` (7 + 96) et dans les
+  commentaires des outils ; valeur par défaut `--table` / `--jap-table` = `table_jp.tbl` (`build.py`, `build.bat`,
+  `cartes.py`, `menus.py`, `ennemis.py`, `persos.py`, `attaques.py`…). ROM construite identique octet pour octet.
+
 **Encore quelques messages de combat recoupés** (`9ea4b90` et suivant)
 - Recoupés pour ne plus dépasser des boîtes de duel : « Triple attaque / de [Carte] ! », « [Carte] a vaincu /
   le dernier / ennemi ! », « Vous obtenez / la carte / [Carte] ! », « [Carte] atteint / le NV… ! ».

@@ -3,7 +3,7 @@
 
 Usage : py check.py script/dialogues_fr.txt table_fr.tbl [--ref script/dialogues_jap.txt]
                     [--width 21] [--lines 5] [--max-bytes 32036] [--show 40]
-                    [--jap-table ma_table.tbl] [--font font_decompresse_fr_v2.bin] [--sans-vwf]
+                    [--jap-table table_jp.tbl] [--font font_decompresse_fr_v2.bin] [--sans-vwf]
 
 Necessite tbl.py et extract_dialogues.py dans le meme dossier. Code de retour 1 s'il y a des erreurs.
 Avec --ref et --jap-table, les messages encore identiques au japonais sont encodes avec la table japonaise
@@ -28,7 +28,7 @@ Deux regles du code VWF, sur 21 cases (168 pixels) :
     sinon elle deborde sur le bord du cadre ;
   - la fleche de fin de page se met dans la case qui suit le texte : la derniere ligne d'une page (avant
     [Pause] ou la fin) doit FINIR avant le pixel 160.
-Codes de longueur variable comptes au plus large : [Valeur] = 4 chiffres, [Carte] et [Ennemi] = 8 lettres.
+Codes de longueur variable comptes au plus large : [Valeur] = 4 chiffres, [Nom] et [Ennemi] = 8 lettres.
 """
 import argparse
 import sys
@@ -40,7 +40,7 @@ from tbl import ESC, TERM, Table
 FONT_DEFAUT = "font_decompresse_fr_v2.bin"
 VARIABLES = {0xF8: [0x88] * 4,        # [Valeur] : 4 chiffres (8 = chiffre le plus large)
              0xFA: [0x5C] * 8,        # [Ennemi] : 8 lettres (M = lettre la plus large)
-             0xFB: [0x5C] * 8}        # [Carte]  : 8 lettres
+             0xFB: [0x5C] * 8}        # [Nom]  : 8 lettres
 
 ORIG_TEXT_BYTES = END - START + 1      # 20013 octets de textes (terminateurs compris) dans la ROM japonaise
 

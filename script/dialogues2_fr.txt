@@ -195,7 +195,7 @@ effrayé ![FD]
 @@
 
 @M035 0x39851 ptr=042
-[Carte] attaque
+[Nom] attaque
 [Ennemi] ![FD]
 @@
 
@@ -221,14 +221,14 @@ l'attaque ![FD]
 @@
 
 @M040 0x398B6 ptr=047
-[Carte] attaque
+[Nom] attaque
 de nouveau
 [Ennemi] ![FD]
 @@
 
 @M041 0x398CA ptr=048
 Onde de choc de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M042 0x398D7 ptr=049
@@ -239,18 +239,18 @@ ki ![FD]
 
 @M043 0x398F2 ptr=050
 Vague d'énergie de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M044 0x398FF ptr=051
 Vagues d'énergie en
 rafales de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M045 0x39915 ptr=052
 Taiyôken de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M046 0x39922 ptr=053
@@ -265,107 +265,107 @@ sur [Ennemi] ![FD]
 
 @M048 0x3994F ptr=055
 Kamehameha de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M049 0x3995B ptr=056
 Kaiôken x[Valeur] de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M050 0x3996F ptr=057
 Kaiôken x[Valeur]
 Kamehameha de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M051 0x39989 ptr=058
 Genkidama de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M052 0x39996 ptr=059
 Puissante vague
 d'énergie de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M053 0x399AC ptr=060
 Masenkô de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M054 0x399B9 ptr=061
 Makôhô de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M055 0x399C5 ptr=062
 Makôho en rafales de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M056 0x399D5 ptr=063
 Makôho explosif de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M057 0x399E5 ptr=064
 Makankôsappô de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M058 0x399F5 ptr=065
 Vagues d'énergie
 multiples de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M059 0x39A0B ptr=066
 Kienzan de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M060 0x39A17 ptr=067
 Kienzan en rafales de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M061 0x39A2D ptr=068
 Kikôho de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M062 0x39A39 ptr=069
 Technique des quatre
 corps de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M063 0x39A46 ptr=070
 Kikôhô des quatre
 corps de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M064 0x39A5C ptr=071
 Sôkidan de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M065 0x39A68 ptr=072
 Tokudai Sôkidan de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M066 0x39A78 ptr=073
 Dodonpa de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M067 0x39A83 ptr=074
 Pouvoirs psychiques
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M068 0x39A99 ptr=075
@@ -375,74 +375,74 @@ attaquer ![FD]
 
 @M069 0x39AAF ptr=076
 Attaque Psy de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M070 0x39AC5 ptr=077
 Vague explosive de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M071 0x39AD2 ptr=078
 Garrick Hô de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M072 0x39AE1 ptr=079
 Power Ball de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M073 0x39AEF ptr=080
-Comment ?![Pause][Carte] s'est
+Comment ?![Pause][Nom] s'est
 transformé en singe
 géant ![FD]
 @@
 
 @M074 0x39B13 ptr=081
 Youkaieki de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M075 0x39B20 ptr=082
-[Carte] lance une
+[Nom] lance une
 attaque
 désespérée ![FD]
 @@
 
 @M076 0x39B36 ptr=083
-[Carte]
+[Nom]
 s'autodétruit ![FD]
 @@
 
 @M077 0x39B42 ptr=084
 Energy dan de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M078 0x39B58 ptr=085
 Renzoku Energy dan
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M079 0x39B6E ptr=086
 Double Attack de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M080 0x39B84 ptr=087
 Energy Hô de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M081 0x39B9A ptr=088
 Time Stop de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M082 0x39BB0 ptr=089
 Kanashibari no jutsu
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M083 0x39BC6 ptr=090
@@ -452,27 +452,27 @@ bouger ![FD]
 
 @M084 0x39BDC ptr=091
 Psychokinesis de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M085 0x39BF2 ptr=092
 Triple attaque
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M086 0x39C08 ptr=093
 Eraser Gun de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M087 0x39C17 ptr=094
 Ultra Fighting Attack
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M088 0x39C32 ptr=095
 Mach Attack de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M089 0x39C42 ptr=096
@@ -482,21 +482,21 @@ de Butta et Jeese ![FD]
 
 @M090 0x39C5E ptr=097
 Crusher Ball de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M091 0x39C6E ptr=098
 Power Up de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M092 0x39C7B ptr=099
 Body Change de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M093 0x39C8A ptr=100
-[Carte] et
+[Nom] et
 [Ennemi] échangent
 de corps ![FD]
 @@
@@ -508,11 +508,11 @@ poursuite ![FD]
 
 @M095 0x39CB9 ptr=102
 Kyôryoku Energy dan
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M096 0x39CCF ptr=103
-[Carte] se
+[Nom] se
 transforme ![FD]
 @@
 
@@ -596,35 +596,35 @@ maudit... !!! »[FD]
 @@
 
 @M112 0x39E72 ptr=119
-[Carte] se
+[Nom] se
 transforme en
 [Ennemi] ![FD]
 @@
 
 @M113 0x39E8B ptr=120
 Hakkôdan de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M114 0x39E98 ptr=121
 Protector de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M115 0x39EA5 ptr=122
 La défense de
-[Carte] a
+[Nom] a
 augmenté ![FD]
 @@
 
 @M116 0x39EBB ptr=123
 Mach Separate Cross
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M117 0x39ED1 ptr=124
 Vaccum Ha de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M118 0x39EDE ptr=125
@@ -633,24 +633,24 @@ diminué de [Valeur] ![FD]
 @@
 
 @M119 0x39EF6 ptr=126
-[Carte] a absorbé
+[Nom] a absorbé
 [Valeur] [H][P] de
 [Ennemi] ![FD]
 @@
 
 @M120 0x39F0B ptr=127
-[Carte] n'a pas pu
+[Nom] n'a pas pu
 attaquer ![FD]
 @@
 
 @M121 0x39F21 ptr=128
 Psycho Beam de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M122 0x39F2E ptr=129
 Contre-attaque de
-[Carte] ![FD]
+[Nom] ![FD]
 @@
 
 @M123 0x39F3B ptr=130
@@ -679,22 +679,22 @@ pu mesurer ![FD]
 @@
 
 @M128 0x39FA3 ptr=135
-[Carte] continue
+[Nom] continue
 d'attaquer
 [Ennemi] ![FD]
 @@
 
 @M129 0x39FB8 ptr=136,273
-[Carte] s'enfuit ![FD]
+[Nom] s'enfuit ![FD]
 @@
 
 @M130 0x39FC5 ptr=137
-[Carte] a vaincu
+[Nom] a vaincu
 l'ennemi !
 @@
 
 @M131 0x39FDE ptr=138
-[Carte] a vaincu
+[Nom] a vaincu
 le dernier
 ennemi !
 @@
@@ -707,11 +707,11 @@ Vous gagnez [Valeur]
 @M133 0x3A00E ptr=140,141,142
 Vous obtenez
 la carte
-[Carte] !
+[Nom] !
 @@
 
 @M134 0x3A023 ptr=143
-[Carte] atteint
+[Nom] atteint
 le [N][V][Valeur] !
 @@
 
@@ -979,53 +979,53 @@ tuer[!!] »
 @@
 
 @M182 0x3A6A0 ptr=191
-Le Ki de [Carte]
+Le Ki de [Nom]
 augmente !
 Attaque [Ennemi][!!][FD]
 @@
 
 @M183 0x3A6C4 ptr=192
-Boost de [Carte],
+Boost de [Nom],
 attaque le groupe ![Pause]Attaque
 [Ennemi] ![FD]
 @@
 
 @M184 0x3A6EC ptr=193
-[Carte] attaque
+[Nom] attaque
 tout le groupe ![Pause]Attaque
 [Ennemi] ![FD]
 @@
 
 @M185 0x3A70C ptr=194
 Rayon Dracula de
-[Carte] !![FD]
+[Nom] !![FD]
 @@
 
 @M186 0x3A71C ptr=195
-Le ki de [Carte]
+Le ki de [Nom]
 monte sans cesse !![FD]
 @@
 
 @M187 0x3A735 ptr=196
-[Carte] gagne
+[Nom] gagne
 encore en puissance
 et attaque tous !![FD]
 @@
 
 @M188 0x3A75E ptr=197
-[Carte] monte en
+[Nom] monte en
 puissance et attaque
 tout le monde !![FD]
 @@
 
 @M189 0x3A788 ptr=198
-Le ki de [Carte]
+Le ki de [Nom]
 monte de façon
 incroyable !![FD]
 @@
 
 @M190 0x3A7AB ptr=199
-[Carte] à pleine
+[Nom] à pleine
 puissance attaque
 tout le monde !![FD]
 @@
@@ -1053,7 +1053,7 @@ sera tué[!!] »
 @@
 
 @M195 0x3A85A ptr=204
-« [Carte] ! Annule
+« [Nom] ! Annule
 la gravité en [Valeur]
 tours[!!] »
 @@
@@ -1066,7 +1066,7 @@ la gravité à 0 !
 
 @M197 0x3A892 ptr=206
 Entraînement de
-[Carte] ! Résiste à
+[Nom] ! Résiste à
 la gravité[!!][FD]
 @@
 
@@ -1077,7 +1077,7 @@ coup[!!][FD]
 @@
 
 @M199 0x3A8C9 ptr=208
-[Carte] a vaincu
+[Nom] a vaincu
 une gravité de [Valeur]
 fois[!!!]
 @@
@@ -1319,7 +1319,7 @@ sera le premier ? »
 @@
 
 @M242 0x3AE1C ptr=262
-[Carte]     Gohan
+[Nom]     Gohan
 @@
 
 @M243 0x3AE27 ptr=263
@@ -1392,7 +1392,7 @@ le premier ![FD]
 
 @M256 0x3AF8A ptr=277
 Kienzan à poursuite
-de [Carte] ![FD]
+de [Nom] ![FD]
 @@
 
 @M257 0x3AF9A ptr=278
@@ -1464,7 +1464,7 @@ Préparez-vous[!!!] »
 
 @M268 0x3B171 ptr=289
 Duel contre
-[Carte] !
+[Nom] !
 @@
 
 @M269 0x3B17D ptr=290
@@ -1697,7 +1697,7 @@ qui l'as tué... »
 @@
 
 @M307 0x3B84E ptr=328
-« [Carte]
+« [Nom]
 [Ennemi]... »
 @@
 
@@ -1780,7 +1780,7 @@ n'augmente pas[!!][FD]
 
 @M321 0x3BA76 ptr=355
 Voici les adversaires
-de [Carte] !
+de [Nom] !
 @@
 
 @M322 0x3BA91 ptr=356
@@ -1896,7 +1896,7 @@ nord-ouest[!!]
 
 @M343 0x3BD3A ptr=383
 Vous obtenez la carte
-[Carte] !
+[Nom] !
 @@
 
 @M344 0x3BD55 ptr=384
@@ -1956,7 +1956,7 @@ dégâts !
 @@
 
 @M354 0x3BF3A ptr=394
-...[Carte] est mort... !
+...[Nom] est mort... !
 @@
 
 @M355 0x3BF4B ptr=395
@@ -1965,7 +1965,7 @@ Goku passe à [Valeur][N][V][!!]
 @@
 
 @M356 0x3BF71 ptr=396
-[Carte] obtenu !
+[Nom] obtenu !
 @@
 
 @M357 0x3BF7D ptr=397,398
@@ -2043,7 +2043,7 @@ Qui va s'entraîner ?
 @@
 
 @M371 0x3C1EB ptr=421
- [Carte]
+ [Nom]
 @@
 
 @M372 0x3C1EF ptr=422
@@ -2059,7 +2059,7 @@ autre carte ?     Oui
 
 @M374 0x3C260 ptr=424
 Tu as renoncé à la carte d'aide
-[Carte] !
+[Nom] !
 @@
 
 @M375 0x3C274 ptr=425
@@ -2298,7 +2298,7 @@ Zut ! »
 @M416 0x3C9E8 ptr=470
 Un trou s'ouvre au fond... L'air
 y est aspiré. Oh[!!] J'ai laissé
-tomber la carte [Carte][!!]
+tomber la carte [Nom][!!]
 @@
 
 @M417 0x3CA25 ptr=471
@@ -2363,7 +2363,7 @@ obtenue[!!]
 
 @M428 0x3CC64 ptr=483
 Les guerriers [Z] se séparent
-de [Carte] [Ennemi]... .
+de [Nom] [Ennemi]... .
 @@
 
 @M429 0x3CC89 ptr=484,485,486,487,488,489,490,491,492,493,494,495,496,497
@@ -2473,7 +2473,7 @@ régularité... Sera-t-il assez[Pause]fort pour sauver les guerriers
 @M447 0x3CFE0 ptr=518
 Pendant ce temps, sur la
 planète de Kaïo, l'entraînement
-de [Carte] va commencer...
+de [Nom] va commencer...
 @@
 
 @M448 0x3D008 ptr=519
@@ -2483,26 +2483,26 @@ Zarbon...
 @@
 
 @M449 0x3D033 ptr=520
-Pendant ce temps, [Carte]...
+Pendant ce temps, [Nom]...
 .
 @@
 
 @M450 0x3D03E ptr=521
 Pendant ce temps, Dende
 apprend de nouvelles vérités à
-[Carte]...
+[Nom]...
 @@
 
 @M451 0x3D061 ptr=522
 L'entraînement de Goku dans le
 vaisseau touche à sa fin, mais
 sur Namek, un[Pause]adversaire redoutable se
-dresse devant [Carte]...
+dresse devant [Nom]...
 @@
 
 @M452 0x3D0A3 ptr=523
 Pendant que Nail affronte
-Freeza, Dende rejoint[Pause][Carte][!!] Pour invoquer
+Freeza, Dende rejoint[Pause][Nom][!!] Pour invoquer
 Porunga...
 @@
 

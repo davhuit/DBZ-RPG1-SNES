@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """extract_dialogues.py - Extrait les dialogues (0x302DC-0x35108) et verifie l'aller-retour.
 
-Usage : py extract_dialogues.py DBZ-RPG1-JAP.sfc ma_table.tbl script/dialogues_jap.txt
+Usage : py extract_dialogues.py DBZ-RPG1-JAP.sfc table_jp.tbl script/dialogues_jap.txt
 Necessite tbl.py dans le meme dossier. Ne modifie pas la ROM.
 
 Format du fichier ecrit (un bloc par message distinct) :

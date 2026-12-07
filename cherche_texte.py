@@ -2,10 +2,10 @@
 """cherche_texte.py ROM TABLE "texte" [--ctx 40] [--min 4]
 
 Cherche dans la ROM (japonaise d'origine !) un texte vu en jeu, pour retrouver son adresse et le bloc
-qui l'entoure. Le texte est encode avec la table (ma_table.tbl pour le japonais) puis cherche tel quel.
+qui l'entoure. Le texte est encode avec la table (table_jp.tbl pour le japonais) puis cherche tel quel.
 Si la phrase entiere n'est pas trouvee, cherche le plus long debut (au moins --min octets).
 Pour chaque resultat: offset fichier, adresse SNES (LoROM), octets et relecture decodee autour.
-Exemple: py cherche_texte.py DBZ-RPG1-JAP.sfc ma_table.tbl "しゅぎょうする"
+Exemple: py cherche_texte.py DBZ-RPG1-JAP.sfc table_jp.tbl "しゅぎょうする"
 """
 import argparse
 import sys

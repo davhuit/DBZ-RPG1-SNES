@@ -5,7 +5,7 @@
 Module utilisé par build.py (étape 18 : script/attaques_fr.txt inséré automatiquement).
 
 Usage seul (depuis le dossier du projet) :
-  py attaques.py extraire DBZ-RPG1-JAP.sfc script\\attaques_jap.txt [--table ma_table.tbl]
+  py attaques.py extraire DBZ-RPG1-JAP.sfc script\\attaques_jap.txt [--table table_jp.tbl]
   py attaques.py verifier script\\attaques_fr.txt [--table table_fr.tbl]
 
 Format dans la ROM JAP (vérifié le 7/12/2026) :
@@ -14,7 +14,7 @@ Format dans la ROM JAP (vérifié le 7/12/2026) :
     000-062 = attaques, 063-067 = entraînements, 068 = たたかえません (« impossible de combattre ») ;
   - table lue à 2 endroits (banque + adresse en dur) :
       $03:86FB  affichage en largeur fixe (JSL $01:BC22) : banque 0x186FE, adresse 0x18708-0x18709
-      $01:D138  code FB des dialogues ([Carte], nom recopié en $7E:1600) : banque 0xD139, adresse 0xD13F-0xD140
+      $01:D138  code FB des dialogues ([Nom], nom recopié en $7E:1600) : banque 0xD139, adresse 0xD13F-0xD140
     codes A0-E7 découpés en lettre + dakuten ($01:BC88) : INTERDITS en français (dont CC = « ! » : écrire [!!]).
 
 ROM FR : table + noms recopiés en $22:B000 (0x113000), banques et adresses patchées ; noms identiques partagés ;
@@ -22,7 +22,7 @@ l'ancienne zone est laissée en place.
 
 Fichier texte : une ligne "NNN=nom" (000 à 068) ; lignes vides et lignes commençant par # ignorées ; [$XX] = octet
 brut. Un nom identique à script/attaques_jap.txt reste en japonais. Plus long que le japonais = avertissement (à
-vérifier en jeu) ; dans les dialogues, check.py compte [Carte] comme 8 lettres : un nom plus long peut faire déborder
+vérifier en jeu) ; dans les dialogues, check.py compte [Nom] comme 8 lettres : un nom plus long peut faire déborder
 une ligne. Plus de 16 glyphes = avertissement, 20 maximum.
 """
 import argparse
@@ -172,7 +172,7 @@ def main():
     e = sub.add_parser("extraire")
     e.add_argument("rom")
     e.add_argument("sortie")
-    e.add_argument("--table", default="ma_table.tbl")
+    e.add_argument("--table", default="table_jp.tbl")
     v = sub.add_parser("verifier")
     v.add_argument("fichier")
     v.add_argument("--table", default="table_fr.tbl")

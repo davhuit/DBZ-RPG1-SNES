@@ -2,7 +2,7 @@
 """test_message.py - ROM de test : le pointeur 000 (premier dialogue du jeu) designe le message choisi.
 
 Usage : py test_message.py ROM TABLE.tbl Mxxx [ROM_SORTIE]
-Exemple : py test_message.py DBZ-RPG1-JAP.sfc ma_table.tbl M037
+Exemple : py test_message.py DBZ-RPG1-JAP.sfc table_jp.tbl M037
 Necessite tbl.py et extract_dialogues.py dans le meme dossier. La ROM d'origine n'est pas modifiee.
 La sortie est DBZ-test-Mxxx.sfc par defaut. Lancer cette ROM : le message apparait au debut du jeu.
 """

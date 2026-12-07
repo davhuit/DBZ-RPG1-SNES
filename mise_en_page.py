@@ -8,7 +8,7 @@ Usage : py mise_en_page.py script/dialogues_fr.txt table_fr.tbl [--essai] [--sor
 
 Pour chaque page (texte entre deux [Pause]) : les mots sont remis bout a bout et recoupes au plus large, avec
 les memes regles que check.py (largeurs VWF, une lettre commence avant le pixel 160, la derniere ligne de la
-page finit avant le pixel 160 pour la fleche ; [Carte]/[Ennemi] = 8 lettres, [Valeur] = 4 chiffres).
+page finit avant le pixel 160 pour la fleche ; [Nom]/[Ennemi] = 8 lettres, [Valeur] = 4 chiffres).
 Les [Pause], le nom du locuteur et l'ordre des mots ne changent jamais ; une ponctuation precedee d'une espace
 (! ? : ; ») reste collee au mot d'avant.
 Pages laissees telles quelles : menus a choix ([FD]), lignes qui commencent par un espace (alignement),

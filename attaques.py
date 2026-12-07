@@ -23,7 +23,7 @@ l'ancienne zone est laissée en place.
 Fichier texte : une ligne "NNN=nom" (000 à 068) ; lignes vides et lignes commençant par # ignorées ; [$XX] = octet
 brut. Un nom identique à script/attaques_jap.txt reste en japonais. Plus long que le japonais = avertissement (à
 vérifier en jeu) ; dans les dialogues, check.py compte [Carte] comme 8 lettres : un nom plus long peut faire déborder
-une ligne. 16 glyphes maximum.
+une ligne. Plus de 16 glyphes = avertissement, 20 maximum.
 """
 import argparse
 import os
@@ -33,7 +33,8 @@ from tbl import Table
 
 NB = 69
 TABLE = 0x12EA6
-MAX_GLYPHES = 16
+MAX_GLYPHES = 16                    # au-delà : avertissement (à vérifier en jeu)
+MAX_ESSAI = 20                      # au-delà : refusé
 INTERDITS = range(0xA0, 0xE8)
 NOUVELLE_BANQUE = 0x22
 ADR = 0xB000                        # $22:B000 (cartes 8000, ennemis 8400, menus 9000, persos A000)
@@ -100,8 +101,10 @@ def encoder(textes, tbl, ref=None, jap=None):
             continue
         if not b:
             err.append(f"attaque {i:03d} : nom vide (un espace au minimum)")
-        if len(b) > MAX_GLYPHES:
-            err.append(f"attaque {i:03d} : {t!r} = {len(b)} glyphes, {MAX_GLYPHES} maximum")
+        if len(b) > MAX_ESSAI:
+            err.append(f"attaque {i:03d} : {t!r} = {len(b)} glyphes, {MAX_ESSAI} maximum")
+        elif len(b) > MAX_GLYPHES:
+            avert.append(f"attaque {i:03d} : {len(b)} glyphes, plus de {MAX_GLYPHES} (vérifier en jeu) : {t!r}")
         mauvais = sorted({x for x in b if x in INTERDITS})
         if mauvais:
             err.append(f"attaque {i:03d} : code(s) interdit(s) " + " ".join(f"{x:02X}" for x in mauvais)

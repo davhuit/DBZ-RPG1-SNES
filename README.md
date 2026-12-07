@@ -65,7 +65,7 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   13 → 14 cases (aligné sur le sous-menu). Combat : menu (Défier / Cartes / Fuir / Menu) et « Manuel / Auto »
   élargis vers le bord gauche (8 pixels de marge), sous-menu « Menu » 9 → 21 cases, boîte « Un ennemi apparaît !! »
   élargie d'une case à droite. Pas de « ! » dans les menus (écrire `[!!]`).
-- **Listes de noms (en cours de traduction)** : noms des ennemis (105, `$22:8400`), personnages et petits textes
+- **Listes de noms (traduites)** : noms des ennemis (105, `$22:8400`), personnages et petits textes
   d'interface (44, `$22:A000`), attaques et entraînements (69, `$22:B000`) : chaque liste est recopiée dans la ROM FR et
   ses lectures sont patchées ; un nom laissé en japonais reste en japonais. Plusieurs entrées des ennemis et des cartes
   reprennent des noms de personnages : les traduire pareil dans les trois fichiers.
@@ -74,8 +74,10 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   (Annexes-02), 28 messages de PNJ, de narration et du tournoi (Annexes-03). Les menus à choix (Oui / Non…) gardent leur
   mise en page actuelle (alignement sur le curseur). Caractère « % » ajouté à la police (code 7D, à la place du « ‥ »
   japonais, inutilisé en français).
-- **Noms des ennemis traduits** (`script/ennemis_fr.txt`). Plus de 8 caractères : simple avertissement au build (à
-  vérifier en jeu), refus au-delà de 12.
+- **Noms des ennemis, personnages / textes d'interface et attaques traduits** (`script/ennemis_fr.txt`,
+  `persos_fr.txt`, `attaques_fr.txt`). Noms trop longs : simple avertissement au build (à vérifier en jeu, cadres à
+  agrandir) ; refus au-delà de 12 (ennemis) ou 20 (attaques). Textes 034 / 035 de `persos_fr.txt` (« Mou », « ni wa »)
+  laissés en romaji pour les repérer en jeu.
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
@@ -158,8 +160,8 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `cartes_fr.txt` | Noms des cartes en français (une ligne `NN=nom`, 10 caractères maximum). |
 | `menus_jap.txt` | Textes des 31 menus extraits de la ROM japonaise (référence). |
 | `ennemis_jap.txt` / `ennemis_fr.txt` | Noms des 105 ennemis (`NNN=nom`, 8 caractères conseillés : au-delà, avertissement au build ; 12 maximum). Traduits. |
-| `persos_jap.txt` / `persos_fr.txt` | Noms des personnages (000-012) et petits textes d'interface (013-043). |
-| `attaques_jap.txt` / `attaques_fr.txt` | Noms des attaques (000-062), entraînements (063-067) et 068. |
+| `persos_jap.txt` / `persos_fr.txt` | Noms des personnages (000-012) et petits textes d'interface (013-043). Traduits. |
+| `attaques_jap.txt` / `attaques_fr.txt` | Noms des attaques (000-062), entraînements (063-067) et 068. Traduits (16 caractères conseillés, 20 maximum). |
 | `menus_fr.txt` | Textes des menus en français (blocs `@Mnn ligne= col=` ... `@@`, une ligne = une ligne du menu). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
 | `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |

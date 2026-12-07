@@ -168,6 +168,11 @@ CADRES_MENUS = [
     (0xA5E8, bytes.fromhex("A0 08 01"), bytes([0xA0, 0x06, 0x01])),            # noms de la liste de gauche : col. 4 -> 3
     (0x16238, bytes.fromhex("89 06 01"), bytes([0x89, 0x04, 0x01])),            # flèche (curseur $02) : col. 3 -> 2
     (0x1620E, bytes.fromhex("08 09 04 05"), bytes([0x0C])),                     # cadre $47 (menu à l'intérieur, M74 Discuter / Inspecter / Cartes / Menu) : 8 -> 12 cases, col. 2-13
+    # Combat, liste des persos en haut à gauche (cadre $26, à côté des stats $27) : élargie d'une case à GAUCHE
+    # (col. 1-10), noms (routine $01:AD64) et flèche décalés d'une colonne : « Piccolo », « Tenshin » en entier.
+    (0x1618A, bytes.fromhex("09 08 84 00"), bytes([0x0A, 0x08, 0x82, 0x00])),   # cadre $26 : col. 1-10
+    (0xAD64, bytes.fromhex("A2 08 01"), bytes([0xA2, 0x06, 0x01])),            # noms : col. 4 -> 3
+    (0x162A4, bytes.fromhex("83 06 01"), bytes([0x83, 0x04, 0x01])),            # flèche (curseur $26) : col. 3 -> 2
     (0x16182, bytes.fromhex("09 08 54 05"), bytes([0x14])),                     # cadre $24 (sous-menu « Menu » en combat, M55) : 9 -> 20 cases, col. 10-29
     (0x16106, bytes.fromhex("0D 08 62 05"), bytes([0x0E])),                     # cadre $05 (vitesse des textes, M04, carte et combat) : 13 -> 14 cases, col. 17-30 (aligné sur le sous-menu)
     # Écran des cartes, « Utiliser / Jeter » (M08, texte col. 17) : cadre $0E déplacé et élargi (col. 15-25 au lieu de

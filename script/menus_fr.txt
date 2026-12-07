@@ -102,8 +102,8 @@ impossible [!!]
 @@
 
 @M51 ligne=6 col=16
-Impossible de
-la jeter [!!]
+Impossible
+à jeter [!!]
 @@
 
 @M52 ligne=12 col=19

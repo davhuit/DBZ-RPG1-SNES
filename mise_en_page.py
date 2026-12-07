@@ -118,6 +118,8 @@ def main():
                     mots.append(m)
             if a.bloc2:
                 ptrs = [int(x) for x in entete.split("ptr=")[1].split()[0].split(",")]
+                if set(ptrs) & bloc2.MANUELS:            # découpés à la main (petites boîtes de combat)
+                    continue
                 cases, maxi = bloc2.cadre(ptrs)
                 limite = (cases - 1 - (1 if tag else 0)) * 8
                 nouvelles = recouper(tbl, larg, mots, limite, strict=True)

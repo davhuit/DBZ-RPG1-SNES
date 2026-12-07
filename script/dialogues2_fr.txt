@@ -221,8 +221,9 @@ l'attaque ![FD]
 @@
 
 @M040 0x398B6 ptr=047
-[Carte] attaque de
-nouveau [Ennemi] ![FD]
+[Carte] attaque
+de nouveau
+[Ennemi] ![FD]
 @@
 
 @M041 0x398CA ptr=048
@@ -977,8 +978,8 @@ tuer[!!] »
 
 @M182 0x3A6A0 ptr=191
 Le Ki de [Carte]
-augmente ! Attaque
-[Ennemi][!!][FD]
+augmente !
+Attaque [Ennemi][!!][FD]
 @@
 
 @M183 0x3A6C4 ptr=192
@@ -1371,8 +1372,9 @@ Dragon Balls[!!] »
 @@
 
 @M253 0x3AF4F ptr=274
-Vegeta n'a pas envie
-de se battre ![FD]
+Vegeta n'a pas
+envie de
+se battre ![FD]
 @@
 
 @M254 0x3AF62 ptr=275
@@ -1382,8 +1384,8 @@ bouclier !![FD]
 @@
 
 @M255 0x3AF77 ptr=276
-Vegeta attaque le
-premier ![FD]
+Vegeta attaque
+le premier ![FD]
 @@
 
 @M256 0x3AF8A ptr=277
@@ -2733,31 +2735,36 @@ Gohan :
 @@
 
 @M484 0x3D6F6 ptr=562
-« Courage ! » Lunch vous
-encourage !
+« Courage ! » Lunch
+vous encourage !
 @@
 
 @M485 0x3D711 ptr=563
-Je suis prêt ! Je les
-affronte tous ensemble ![FD]
+Je suis prêt !
+Je les affronte
+tous ensemble ![FD]
 @@
 
 @M486 0x3D735 ptr=564
-Bien ! Fuite réussie !
+Bien !
+Fuite réussie !
 @@
 
 @M487 0x3D74B ptr=565
-Fuite ratée ! Les cartes
-perdent de la puissance !
+Fuite ratée !
+Les cartes perdent
+de la puissance !
 @@
 
 @M488 0x3D76F ptr=566
-Concentre ton ki et attaque
+Concentre ton
+ki et attaque
 d'un coup !
 @@
 
 @M489 0x3D786 ptr=567
-Tu n'as pas encore de carte
+Tu n'as pas
+encore de carte
 d'aide
 @@
 

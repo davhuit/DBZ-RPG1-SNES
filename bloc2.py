@@ -123,6 +123,10 @@ def new_entries(rom, bank, base=0x8000):
 # Mesures sur le japonais (ligne la plus longue, page la plus haute) et en jeu (cartes : 16 cases, tilemap ;
 # combat : 18 cases, colonnes 7-24 ; cartes : 17 cases, colonnes 12-28, le JAP n'en utilise que 16). Un locuteur (F4 xx) decale le texte d'une case.
 # e4 = Shenron/Porunga (texte en retrait, jusqu'a 12 lignes) ; e7 = menus de fin (4 lignes).
+# Messages découpés A LA MAIN (mise_en_page.py n'y touche pas) : sous-table 7 (pointeurs 560-567), affichés dans
+# des boîtes de combat plus petites que CADRES2 (ex. M487 « Fuite ratée ! » ~18 cases, M488/M489 13 cases).
+MANUELS = set(range(560, 568)) | {47, 191, 274, 276}    # + M182 « Le Ki de [Carte] / augmente ! / Attaque [Ennemi] » ; + M253 « Vegeta n'a pas / envie de / se battre ! » ; M255 « Vegeta attaque / le premier ! » ; M040 « [Carte] attaque / de nouveau / [Ennemi] ! » (ne pas couper « de nouveau »)
+
 CADRES2 = [(0, 42, 17, 3), (42, 380, 18, 3), (380, 547, 25, 3), (547, 556, 11, 12),
            (556, 560, 16, 3), (560, 568, 23, 4), (568, 576, 17, 3)]
 

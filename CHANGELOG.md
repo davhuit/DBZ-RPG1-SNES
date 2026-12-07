@@ -16,6 +16,19 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 7 décembre 2026
 
+**Liste des persos en combat, messages recoupés, « Impossible à jeter »** (`673f6e3` et suivant)
+- Combat : la liste des persos en haut à gauche affiche maintenant « Piccolo » et « Tenshin » en entier. (Claude)
+- Messages de combat qui dépassaient de leur boîte recoupés à la main : « Fuite ratée ! », « Bien ! Fuite
+  réussie ! », « [Carte] attaque de nouveau », « Le Ki de [Carte] augmente », « Vegeta attaque le premier »,
+  « Vegeta n'a pas envie de se battre ». (repérés par Hiei-' ; corrigés par Claude)
+- Des découpages faits à la main (petites boîtes de combat) avaient été écrasés par la mise en page automatique ;
+  remis et protégés. (Claude)
+- Message « Impossible à jeter !! » (au lieu de « Impossible de la jeter », qui ne convenait pas aux objets). (Hiei-')
+- *Technique* : cadre $26 (liste des persos en combat) en col. 1-10, noms en col. 3 (`$01:AD64`), flèche en col. 2
+  (curseur $26 en `0x162A4`) ; `bloc2.py` : liste `MANUELS` (pointeurs 560-567, 47, 191, 274, 276) que
+  `mise_en_page.py` ne recoupe plus ; boîtes de duel ≈ 110 px par ligne (largeur prévue laissée à 18 cases) ;
+  M51 dans `menus_fr.txt`.
+
 **Journal des modifications** (`7cdf6c3` et suivant)
 - Création de ce journal (`CHANGELOG.md`) avec l'historique de tous les envois et qui a fait quoi ; lignes
   « Technique » détaillées ; crédit à Kogami pour la police à largeur variable (README aussi). (Claude)

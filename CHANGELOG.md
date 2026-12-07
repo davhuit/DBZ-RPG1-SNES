@@ -2,9 +2,11 @@
 
 Traduction française de **Dragon Ball Z : Super Saiya Densetsu** (Super Famicom, 1992).
 Ce journal résume, en mots simples, ce qui a changé à chaque envoi sur GitHub (le plus récent en haut).
+Les lignes « Technique » donnent le détail pour les curieux (adresses dans la ROM, format des données).
 
 Qui a fait quoi :
 - **Hiei-'** : traductions (menus, noms, textes repris de l'ancienne traduction), choix des textes et des noms, tests en jeu.
+- **Kogami** : police à largeur variable d'origine (`dbz_fr.py`, écrit avec Claude de son côté).
 - **Claude** : outils Python, modifications du code du jeu (cadres, positions, police), traduction automatique
   provisoire des dialogues (pour tester l'affichage, à remplacer).
 
@@ -14,11 +16,19 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 7 décembre 2026
 
+**Journal des modifications** (`7cdf6c3` et suivant)
+- Création de ce journal (`CHANGELOG.md`) avec l'historique de tous les envois et qui a fait quoi ; lignes
+  « Technique » détaillées ; crédit à Kogami pour la police à largeur variable (README aussi). (Claude)
+
 **Cadres : « Quel fichier ? », « Modifier l'ordre », menu intérieur** (`d6227c1`)
 - Écran de chargement : la question « Quel fichier ? » dépassait du cadre ; cadre élargi et texte décalé. (Claude)
 - « Modifier l'ordre » : les deux listes de noms élargies, « Piccolo » et « Tenshin » ne touchent plus les bordures. (Claude)
 - Menu à l'intérieur des bâtiments (Discuter / Inspecter / Cartes / Menu) élargi. (Claude)
 - « Atterir » corrigé en « Atterrir ». (Hiei-')
+- *Technique* : cadre $41 de 13 à 16 cases (col. 14-29), question (texte persos 040) décalée de la col. 18 à la 15
+  (`LDX` en `$01:B351`) ; listes de « Modifier l'ordre » : largeur des cadres $02/$03 écrite en dur dans le code
+  (`$01:B771`, 9 → 10), cadre $02 en col. 1, noms en col. 3 (`$01:A5E8`), flèche en col. 2 (table des curseurs
+  `0x16238`) ; cadre $47 de 8 à 12 cases. Cadres trouvés dans l'émulateur (n° de cadre écrit en `$0D66`).
 
 **Écran Statistiques, cadres, lettres en gras, noms complets** (`d54c174`)
 - Écran Statistiques d'un personnage : le « m » parasite après le nom a disparu ; on lit maintenant
@@ -28,10 +38,17 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 - Plusieurs cadres de menus raccourcis ou élargis pour ne plus dépasser derrière les autres écrans
   (« Vitesse du texte », boîte « Sauvegarder ? », écran des stats de l'équipe). (Claude)
 - « Tenshin. » devient « Tenshin ». (Hiei-')
+- *Technique* : routine `$01:A976` réécrite (nom = entrée 44 + n° du perso, écrit avant le texte du menu M14,
+  plus de の qui donnait le « m ») ; entrées 044-056 ajoutées à la liste des persos ; cadres $11/$12/$13 à
+  16 cases ; `menus.py` : M14 peut avoir plus de lignes que le japonais. Police : glyphes 05/06/07 (anciens kana)
+  redessinés en T, U, S gras, glyphe EE (L gras) redessiné en N. Cadres $01 (19 cases) et $24 (20), $0F et $10
+  élargis d'une case à gauche, $06 (« Sauvegarder ? ») élargi de 2 cases à gauche et question décalée
+  (`$01:A66C`).
 
 **Noms des personnages, textes d'interface et attaques traduits** (`b1f6478`)
 - Traduction des noms des personnages, des petits textes d'interface et des 69 noms d'attaques. (Hiei-')
 - Les noms trop longs ne bloquent plus la construction de la ROM : simple avertissement à vérifier en jeu. (Claude)
+- *Technique* : `attaques.py` : plus de 16 glyphes = avertissement, refus au-delà de 20.
 
 **Textes de l'ancienne traduction repris, noms des ennemis traduits, caractère %** (`b1c8912`)
 - Reprise de l'ancienne traduction (« textes annexes ») : descriptions des 42 cartes d'aide, 112 messages de combat
@@ -40,59 +57,102 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 - Noms des 105 ennemis traduits. (Hiei-')
 - Ajout du caractère « % » dans la police. (Claude)
 - « Saibaiman » harmonisé partout. (Hiei-')
+- *Technique* : anciens fichiers `<PTnnnn>` convertis au format `@M` du bloc 2 (Annexes-01 PT n → ptr n−1,
+  Annexes-02 PT n → ptr n+41, Annexes-03 PT n → ptr n+379), puis redécoupés en pixels (`mise_en_page.py`).
+  « % » au code 7D (ancien « ‥ » japonais) : glyphe, table et largeur VWF. `ennemis.py` : plus de 8 glyphes =
+  avertissement, 12 maximum.
 
 **Correspondance avec l'ancienne traduction** (`e0be301`)
 - Le README explique où retrouver les anciens « textes annexes » dans les nouveaux fichiers. (Claude)
 
 **Listes de noms** (`2f29ae1`)
 - Outils pour traduire les listes de noms (ennemis, personnages, attaques) et les remettre dans le jeu. (Claude)
+- *Technique* : chaque liste = table de pointeurs 16 bits + noms (1 octet de longueur puis les lettres).
+  Ennemis (105, `$02:ACE8`) recopiés en `$22:8400`, persos et textes courts (44, `$02:AB66`) en `$22:A000`,
+  attaques (69, `$02:AEA6`) en `$22:B000` ; lectures du code patchées (`$01:BC4D`, `$01:D145`, `$01:BC0D`,
+  `$03:86FB`, `$01:D138`).
 
 **Symbole [Z] et messages de combat** (`4871d09`)
 - Le symbole [Z] se place correctement à la suite du texte ; messages de combat redécoupés. (Claude)
+- *Technique* : le code FC ([Z]) est placé par la VWF (accroche en `$01:D013`).
 
 ## 6 décembre 2026
 
 **Menus de combat, vitesse, écran des cartes** (`8160a17`, `691e490`)
 - Sous-menus de combat, réglage de la vitesse et écran des cartes ajustés. (Claude)
+- *Technique* : table des cadres `$02:E0F2` (4 octets : largeur, hauteur, position) : menu de combat
+  ($22/$37/$23) en col. 1-9, sous-menu « Menu » en combat ($24), « Vitesse » ($05) ; curseurs (`$02:E232`)
+  décalés ; M488/M489 recoupés à la main.
 
 **Correction de la police à largeur variable** (`2f1c5c6`)
 - Les lettres de la police s'écrivaient sur des données du combat (écran de duel abîmé) ; corrigé. (Claude)
+- *Technique* : le jeu range des données de combat en `$7E:1700-17FF` ; le tampon des lettres VWF est limité
+  à `$7E:1800-1F2D` (tuiles 16 à 127).
 
 **Écran de sauvegarde** (`dab6c94`)
 - Cadres et curseur de l'écran de sauvegarde ajustés. (Claude)
+- *Technique* : cadre $07 (« partie sauvegardée ») 18 cases centré entre les portraits, cadre $40 (choix du
+  numéro) 14 cases, flèche déplacée (table des curseurs `$02:E232`).
 
 **Menus traduits** (`ff07d6a`, `d4b5f37`)
 - Les 31 menus du jeu (carte, combat, sauvegarde, options…) traduits. (Hiei-')
 - Menus déplacés dans la ROM et cadres élargis pour les mots français. (Claude)
+- *Technique* : table de 80 blocs `$02:DA16` recopiée en `$22:9000` (lecture patchée en `$00:9C75`) ; chaque bloc
+  = largeur, hauteur, position puis le texte (1 ligne toutes les 2 rangées) ; codes A0-E7 interdits (découpés
+  en lettre + dakuten). Cadre $0A (menu en vol) élargi.
 
 **Menus de la carte** (`635dada`)
 - Cadres du menu principal et du sous-menu élargis. (Claude)
+- *Technique* : cadre $00 de 8 à 12 cases, cadre $01 de 10 à 21 cases (table `$02:E0F2`).
 
 **Écran des cartes** (`abcd137`, `705f22f`)
 - Noms des 40 cartes d'aide traduits. (Hiei-')
 - Écran des cartes adapté : liste et cadres élargis, portrait décalé. (Claude)
+- *Technique* : table des 40 noms (`$02:B0D9`) recopiée en `$22:8000`, lectures patchées (`$01:C51B` écran des
+  cartes, `$01:D152` code [Carte]) ; liste de 10 à 12 cases (`$01:B782`), effacement de la description sur
+  17 colonnes (`$01:8EF9`), portrait (sprite) décalé (`$01:8B6D`, `$01:A769`), case Pt (`$01:8B48`).
 
 **Bloc 2 des textes** (`947f7a9`)
 - Messages de combat, objets, personnages de la carte et narration : traduction automatique provisoire et mise en
   page selon chaque cadre. (Claude)
+- *Technique* : 490 messages (table de 576 pointeurs en `0x38F2E`, 7 sous-tables décrites en `0x38F16`)
+  recopiés en `$21:8000` ; largeur et nombre de lignes selon le cadre de chaque sous-table (`CADRES2` dans
+  `bloc2.py`) ; code locuteur F4 xx suivi d'un paramètre.
 
 **Mise en page en pixels** (`03df49e`)
 - Les lignes de dialogue sont découpées selon leur vraie largeur à l'écran ; menu de l'écran-titre réparé. (Claude)
+- *Technique* : `check.py` mesure les lignes en pixels (une lettre commence avant le pixel 160) ;
+  `mise_en_page.py` redécoupe ; tuiles 90-D9 (GAME START / CONTINUE) protégées dans la police de l'intro.
 
 **Police à largeur variable** (`bfc9d16`)
 - Les lettres n'ont plus toutes la même largeur dans les dialogues (plus lisible, plus de texte par ligne).
-  Reprise de l'outil d'un ami (dbz_fr.py). (Claude)
+  Code repris du travail de **Kogami** (`dbz_fr.py`, écrit avec Claude de son côté) et intégré au projet. (Claude)
+- *Technique* : code en banque `$38` (`0x1C0000`), 18 accroches dans le code du jeu (dialogues, NMI `$00:8380`,
+  réglages BG3) ; corrections : accroche `$05:F856` → `$05:F855`, 1re ligne après un nom de locuteur qui
+  disparaissait. Active sur la carte et dans les scènes ; largeurs réglables (`blocs/largeurs_vwf.txt`).
 
 **Écran-titre** (`e0c095b`)
 - Images de l'écran-titre modifiables (BMP) et remises dans le jeu ; « DRAGONBALL Z » en 12 boules. Images
   provisoires, les définitives seront faites par Hiei-'. (Claude)
+- *Technique* : titre jaune (101 tuiles 4bpp, LZSS en `0x56400`) et boules roses (84 tuiles, LZSS en `0x674A`)
+  décompressés, convertis en BMP 8 bits (palette du jeu), recompressés au build ; trop gros → `0x1E0000` ;
+  12 boules au lieu de 10 : table en `$00:FCF0`, routine `$00:ACCE` patchée.
 
 **Intro** (`b7278fc`)
 - Le texte qui défile après l'écran-titre est remis dans le jeu en français (traduction provisoire, le texte
   définitif sera écrit par Hiei-'). (Claude)
+- *Technique* : 2 tilemaps 32×32 compressées en LZSS (`0x7130`) et police de l'intro (256 tuiles 2bpp, LZSS en
+  `0x5F39`, partagée avec l'écran-titre) : décompressées, texte réécrit avec les lettres françaises copiées de
+  la police des dialogues, recompressées (`lzss.py`, compression optimale) et réinsérées à leur place
+  (ou en `0x1D0000` si trop gros).
 
 **Curseurs** (`ee188d2`)
 - Curseurs de la boutique et du menu d'entraînement ajustés. (Claude)
+- *Technique* : boutique d'Uranai Baba `LDX #$0630` → `#$062E` (`$01:D607`) ; entraînement `$01:D54C`.
 
 **Premier envoi** (`5637eea`)
 - Outils, tables de caractères, textes et police du projet. (Hiei-' et Claude)
+- *Technique* : bloc 1 des dialogues (301 messages, table de 366 pointeurs en `0x30000`) recopié en `$20:8000`
+  (octet de banque `0x38F1E` : $06 → $20), ROM étendue à 2 Mo, checksum recalculé ; police (LZSS en
+  `0x40000`, 384 tuiles 2bpp) décompressée, lettres françaises et accents ajoutés, recompressée ; cadre des
+  dialogues élargi à 21 cases × 5 lignes (`0x16112`).

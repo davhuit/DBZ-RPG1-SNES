@@ -39,7 +39,7 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   - boutiques : premier menu (Achat / Vente), flèche décalée d'une colonne pour ne plus recouvrir le texte ;
   - menu d'entraînement (Yamcha).
 - **Police à largeur variable (VWF)** dans les boîtes de dialogue (carte et scènes) : chaque lettre prend
-  sa largeur réelle au lieu d'une case fixe de 8 pixels. Code repris de l'outil d'un ami (`dbz_fr.py`), avec
+  sa largeur réelle au lieu d'une case fixe de 8 pixels. Code repris de l'outil de Kogami (`dbz_fr.py`, écrit avec Claude de son côté), avec
   trois corrections : une accroche décalée d'un octet (`$05:F855`), la 1re ligne d'un message qui commence
   par un nom de locuteur, qui disparaissait, et le tampon des lettres réduit à `$7E:1800-1EFF` (le jeu range des
   données de combat en `$1700-17FF` : sur l'écran de duel, le cadre gauche était décalé et le niveau s'affichait

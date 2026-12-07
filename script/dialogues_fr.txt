@@ -182,7 +182,7 @@ attendre !!!»
 
 @M025 0x30982 ptr=053 suite
 [Nappa]«Vous avez battu les
-Saibamen... Pas mal du
+Saibaimen... Pas mal du
 tout !!»[Pause]
 
 @@

@@ -3,98 +3,100 @@
 # Chaque retour a la ligne du texte = un octet FF. [$XX] = octet brut.
 
 @M000 0x393AE ptr=000,568,569,570,571,572,573,574,575
-Rend tous les [H][P]
-d'un allié !
+Restaure tous les
+[H][P] d'un personnage !
 @@
 
 @M001 0x393CC ptr=001
-Rend beaucoup de [H][P]
-à un allié !
+Restaure 50 [H][P] d'un
+personnage !
 @@
 
 @M002 0x393E8 ptr=002
-Rend un peu de [H][P] à
-un allié !
+Restaure 25 [H][P] d'un
+personnage !
 @@
 
 @M003 0x39404 ptr=003
-Rend tous les [K][I] d'un
-allié !
+Restaure tout le [K][I]
+d'un personnage !
 @@
 
 @M004 0x39422 ptr=004
-Rend un peu de [K][I] à
-un allié !
+Restaure 10 [K][I] d'un
+personnage !
 @@
 
 @M005 0x3943E ptr=005
-Augmente un peu les
-[B][P] d'un allié !
+Augmente de 25% les
+[B][P] d'un personnage !
 @@
 
 @M006 0x39459 ptr=006
-Augmente nettement
-les [B][P] d'un allié !
+Augmente de 50% les
+[B][P] d'un personnage !
 @@
 
 @M007 0x39474 ptr=007
-Bloque totalement
-l'attaque d'un ennemi
-pendant 1 tour !
+Bloque l'attaque des
+ennemis pendant un
+tour.
 @@
 
 @M008 0x3949D ptr=008
-Rend tous les [H][P] et
-[K][I] d'un allié !
+Restaure tous les
+[H][P]-[K][I] d'un
+personnage !
 @@
 
 @M009 0x394C8 ptr=009
-Permet à un allié
-d'attaquer tous les
-ennemis en 1 tour !
+Attaquer tous les
+ennemis pendant un
+tour.
 @@
 
 @M010 0x394F0 ptr=010
-Une carte de combat
-passe à [Z] étoiles !
+Passe à [Z] le nombre
+d'étoiles d'une carte
+de combat !
 @@
 
 @M011 0x39512 ptr=011
-Une carte de combat
-passe à [Z] kanji !
+Passe à [Z] le nombre
+de kanji d'une carte
+de combat !
 @@
 
 @M012 0x3953C ptr=012
-L'école d'une carte
-de combat passe en
-attaque spéciale !
+Transforme une
+carte de combat en
+«technique».
 @@
 
 @M013 0x3956C ptr=013
 Remplace toutes les
-cartes de combat
-par de nouvelles !
+cartes de combat !
 @@
 
 @M014 0x39592 ptr=014
-Rend tous les [H][P] et
-[K][I] de l'équipe !
+Restaure tous les
+[H][P]-[K][I] de tout le
+groupe !
 @@
 
 @M015 0x395BB ptr=015
-Exauce 3 voeux !
+Exauce trois voeux !
 @@
 
 @M016 0x395D7 ptr=016
-Repère les ennemis
-en premier et évalue
-leurs capacités !
+Indique les [H][P]-[K][I]-[B][P]
+des ennemis !
 @@
 
 @M017 0x39604 ptr=017
-Repère les ennemis
-en premier et évalue
-forces et cartes !
+Indique [H][P]-[K][I]-
+[B][P] et les cartes
+des ennemis !
 @@
 
 @M018 0x39636 ptr=018
@@ -103,67 +105,70 @@ ennemi !
 @@
 
 @M019 0x39656 ptr=019
-Vegeta combat à vos
-côtés !
+Vegeta vient se
+battre avec vous !
 @@
 
 @M020 0x39674 ptr=020
-Gohan peut devenir
-un Oozaru !
+Gohan se
+transforme en singe
+géant !
 @@
 
 @M021 0x39691 ptr=021
-Moins de rencontres
-avec les ennemis !
+Annule
+temporairement les
+combats aléatoires !
 @@
 
 @M022 0x396A3 ptr=022
-Warp vers un lieu de
-soin, le départ ou[Pause]l'entrée d'une
+Ramène en lieu sûr
+ou fait sortir d'une
 grotte
 @@
 
 @M023 0x396CF ptr=023
-Aide à trouver les
-Dragon Balls !
+Permet de localiser
+les Dragon Balls !
 @@
 
 @M024 0x396EA ptr=024
 Cette grenouille
-prend la place d'un
-allié !
+peut prendre la
+place d'un autre
 @@
 
 @M025 0x39708 ptr=025
-Inverse l'attaque et
-la défense de toutes
-les cartes !
+Echange attaque et
+défense des cartes
+de combat
 @@
 
 @M026 0x3972E ptr=026
-Gohan va libérer une
-force inconnue pour
-vous aider !
+Gohan va libérer sa
+force cachée pour
+t'aider !
 @@
 
 @M027 0x3974D ptr=027,028
-Une carte passe à
-l'école Ki avec [Z]
-étoiles et kanji !
+Transforme une
+carte combat en une[Pause]attaque de ki, avec
+tout à [Z] !
 @@
 
 @M028 0x3977D ptr=029
-Affaiblit les cartes
+Réduit la puissance
+de la carte combat
 d'un ennemi !
 @@
 
 @M029 0x3979E ptr=030
-Un Saïbaman combat
-à vos côtés !
+Un Saibaiman se bat
+à tes côtés !
 @@
 
 @M030 0x397BE ptr=031
-Le potentiel immense
+La puissance cachée
 de Gohan explose !
 @@
 
@@ -173,19 +178,20 @@ un truc pareil ?
 @@
 
 @M032 0x39806 ptr=040
-Dende a alors soigné
+Dende soigne alors
 un des guerriers
 [Z].[FD]
 @@
 
 @M033 0x39825 ptr=033,034,035,036,037,038,039
-Avec les 7, un voeu
+Quand les 7 sont
+réunies, ton voeu
 sera exaucé !
 @@
 
 @M034 0x39842 ptr=041
 Dende est
-effrayé[!!][FD]
+effrayé ![FD]
 @@
 
 @M035 0x39851 ptr=042
@@ -194,8 +200,8 @@ effrayé[!!][FD]
 @@
 
 @M036 0x39861 ptr=043
-[Ennemi] subit [Valeur]
-dégâts ![FD]
+[Ennemi] encaisse
+[Valeur] dégâts ![FD]
 @@
 
 @M037 0x39874 ptr=044
@@ -204,8 +210,9 @@ vaincu ![FD]
 @@
 
 @M038 0x3988A ptr=045
-[Ennemi] ne subit
-aucun dégât ![FD]
+[Ennemi] n'a
+encaissé aucun
+dégât ![FD]
 @@
 
 @M039 0x398A0 ptr=046
@@ -214,8 +221,8 @@ l'attaque ![FD]
 @@
 
 @M040 0x398B6 ptr=047
-[Carte] attaque
-encore [Ennemi] ![FD]
+[Carte] attaque de
+nouveau [Ennemi] ![FD]
 @@
 
 @M041 0x398CA ptr=048
@@ -224,22 +231,24 @@ Onde de choc de
 @@
 
 @M042 0x398D7 ptr=049
-[Ennemi] annule
-l'attaque d'un cri ![FD]
+[Ennemi] dissipe
+l'attaque avec son
+ki ![FD]
 @@
 
 @M043 0x398F2 ptr=050
-Onde d'énergie de
+Vague d'énergie de
 [Carte] ![FD]
 @@
 
 @M044 0x398FF ptr=051
-Rafale d'énergie de
+Vagues d'énergie en
+rafales de
 [Carte] ![FD]
 @@
 
 @M045 0x39915 ptr=052
-Taiyoken de
+Taiyôken de
 [Carte] ![FD]
 @@
 
@@ -249,8 +258,8 @@ aveuglé ![FD]
 @@
 
 @M047 0x39938 ptr=054
-Aucun effet sur
-[Ennemi] ![FD]
+Ca n'a pas eu d'effet
+sur [Ennemi] ![FD]
 @@
 
 @M048 0x3994F ptr=055
@@ -259,53 +268,55 @@ Kamehameha de
 @@
 
 @M049 0x3995B ptr=056
-Kaioken x[Valeur] de
+Kaiôken x[Valeur] de
 [Carte] ![FD]
 @@
 
 @M050 0x3996F ptr=057
-Kamehameha Kaioken
-x[Valeur] de
+Kaiôken x[Valeur]
+Kamehameha de
 [Carte] ![FD]
 @@
 
 @M051 0x39989 ptr=058
-Genki-Dama de
+Genkidama de
 [Carte] ![FD]
 @@
 
 @M052 0x39996 ptr=059
-Forte onde d'énergie
-de [Carte] ![FD]
+Puissante vague
+d'énergie de
+[Carte] ![FD]
 @@
 
 @M053 0x399AC ptr=060
-Masenko de
+Masenkô de
 [Carte] ![FD]
 @@
 
 @M054 0x399B9 ptr=061
-Makoho de
+Makôhô de
 [Carte] ![FD]
 @@
 
 @M055 0x399C5 ptr=062
-Makoho en rafale de
+Makôho en rafales de
 [Carte] ![FD]
 @@
 
 @M056 0x399D5 ptr=063
-Makoho explosif de
+Makôho explosif de
 [Carte] ![FD]
 @@
 
 @M057 0x399E5 ptr=064
-Makankosappo de
+Makankôsappô de
 [Carte] ![FD]
 @@
 
 @M058 0x399F5 ptr=065
-Onde diffuse de
+Vagues d'énergie
+multiples de
 [Carte] ![FD]
 @@
 
@@ -315,32 +326,34 @@ Kienzan de
 @@
 
 @M060 0x39A17 ptr=067
-Kienzan en rafale de
+Kienzan en rafales de
 [Carte] ![FD]
 @@
 
 @M061 0x39A2D ptr=068
-Kikoho de
+Kikôho de
 [Carte] ![FD]
 @@
 
 @M062 0x39A39 ptr=069
-Shishinken de
+Technique des quatre
+corps de
 [Carte] ![FD]
 @@
 
 @M063 0x39A46 ptr=070
-Shishinken Kikoho de
+Kikôhô des quatre
+corps de
 [Carte] ![FD]
 @@
 
 @M064 0x39A5C ptr=071
-Soukidan de
+Sôkidan de
 [Carte] ![FD]
 @@
 
 @M065 0x39A68 ptr=072
-Soukidan géant de
+Tokudai Sôkidan de
 [Carte] ![FD]
 @@
 
@@ -355,22 +368,22 @@ de [Carte] ![FD]
 @@
 
 @M068 0x39A99 ptr=075
-[Ennemi] ne peut
-plus attaquer ![FD]
+[Ennemi] n'a pas pu
+attaquer ![FD]
 @@
 
 @M069 0x39AAF ptr=076
-Attaque psychique de
+Attaque Psy de
 [Carte] ![FD]
 @@
 
 @M070 0x39AC5 ptr=077
-Onde explosive de
+Vague explosive de
 [Carte] ![FD]
 @@
 
 @M071 0x39AD2 ptr=078
-Galick Ho de
+Garrick Hô de
 [Carte] ![FD]
 @@
 
@@ -380,19 +393,20 @@ Power Ball de
 @@
 
 @M073 0x39AEF ptr=080
-Incroyable !
-[Carte] devient un
-Oozaru ![FD]
+Comment ?![Pause][Carte] s'est
+transformé en singe
+géant ![FD]
 @@
 
 @M074 0x39B13 ptr=081
-Jet d'acide de
+Youkaieki de
 [Carte] ![FD]
 @@
 
 @M075 0x39B20 ptr=082
-Attaque désespérée
-de [Carte] ![FD]
+[Carte] lance une
+attaque
+désespérée ![FD]
 @@
 
 @M076 0x39B36 ptr=083
@@ -401,43 +415,42 @@ s'autodétruit ![FD]
 @@
 
 @M077 0x39B42 ptr=084
-Boule d'énergie de
+Energy dan de
 [Carte] ![FD]
 @@
 
 @M078 0x39B58 ptr=085
-Boules d'énergie en
-rafale de
-[Carte] ![FD]
+Renzoku Energy dan
+de [Carte] ![FD]
 @@
 
 @M079 0x39B6E ptr=086
-Double attaque de
+Double Attack de
 [Carte] ![FD]
 @@
 
 @M080 0x39B84 ptr=087
-Canon d'énergie de
+Energy Hô de
 [Carte] ![FD]
 @@
 
 @M081 0x39B9A ptr=088
-Arrêt du temps de
+Time Stop de
 [Carte] ![FD]
 @@
 
 @M082 0x39BB0 ptr=089
-Paralysie de
-[Carte] ![FD]
+Kanashibari no jutsu
+de [Carte] ![FD]
 @@
 
 @M083 0x39BC6 ptr=090
-[Ennemi] ne peut
-plus bouger ![FD]
+[Ennemi] n'a pas pu
+bouger ![FD]
 @@
 
 @M084 0x39BDC ptr=091
-Psychokinésie de
+Psychokinesis de
 [Carte] ![FD]
 @@
 
@@ -462,9 +475,8 @@ Mach Attack de
 @@
 
 @M089 0x39C42 ptr=096
-Burta et Jeece :
-Purple Comet
-Crash ![FD]
+PurpleCometCrusher
+de Butta et Jeese ![FD]
 @@
 
 @M090 0x39C5E ptr=097
@@ -484,29 +496,29 @@ Body Change de
 
 @M093 0x39C8A ptr=100
 [Carte] et
-[Ennemi] changent
+[Ennemi] échangent
 de corps ![FD]
 @@
 
 @M094 0x39CA3 ptr=101
-[inconnu F9] poursuit
-toujours ![FD]
+[inconnu F9] continue sa
+poursuite ![FD]
 @@
 
 @M095 0x39CB9 ptr=102
-Forte boule d'énergie
+Kyôryoku Energy dan
 de [Carte] ![FD]
 @@
 
 @M096 0x39CCF ptr=103
-Transformation de
-[Carte] ![FD]
+[Carte] se
+transforme ![FD]
 @@
 
 @M097 0x39CDB ptr=104
-Freeza achève sa
-transformation
-finale ![FD]
+Dernière
+transformation de
+Freezer terminée ![FD]
 @@
 
 @M098 0x39CF9 ptr=105
@@ -515,22 +527,25 @@ l'attaque ![FD]
 @@
 
 @M099 0x39D15 ptr=106
-[Ennemi] reprend sa
-forme d'origine ![FD]
+[Ennemi] reprend
+son apparence
+originelle ![FD]
 @@
 
 @M100 0x39D2F ptr=107
-Freeza Cutter !![FD]
+Freezer Cutter ![FD]
 @@
 
 @M101 0x39D3D ptr=108
-Gohan charge en
-pleurant et criant ![FD]
+Gohan se jette en
+avant en
+pleurnichant ![FD]
 @@
 
 @M102 0x39D5E ptr=109
-Attaque à corps
-perdu de Goku !![FD]
+Gokû lance une
+attaque
+désespérée ![FD]
 @@
 
 @M103 0x39D71 ptr=110
@@ -580,24 +595,25 @@ maudit... !!! »[FD]
 @@
 
 @M112 0x39E72 ptr=119
-[Carte] se change
-en [Ennemi] !![FD]
+[Carte] se
+transforme en
+[Ennemi] ![FD]
 @@
 
 @M113 0x39E8B ptr=120
-Boule de lumière de
+Hakkôdan de
 [Carte] ![FD]
 @@
 
 @M114 0x39E98 ptr=121
-Protection de
+Protector de
 [Carte] ![FD]
 @@
 
 @M115 0x39EA5 ptr=122
 La défense de
-[Carte]
-augmente ![FD]
+[Carte] a
+augmenté ![FD]
 @@
 
 @M116 0x39EBB ptr=123
@@ -606,28 +622,28 @@ de [Carte] ![FD]
 @@
 
 @M117 0x39ED1 ptr=124
-Le Vacuum de
+Vaccum Ha de
 [Carte] ![FD]
 @@
 
 @M118 0x39EDE ptr=125
-[Ennemi] perd [Valeur]
-[K][I] ![FD]
+[K][I] de [Ennemi] a
+diminué de [Valeur] ![FD]
 @@
 
 @M119 0x39EF6 ptr=126
-[Carte] absorbe
+[Carte] a absorbé
 [Valeur] [H][P] de
 [Ennemi] ![FD]
 @@
 
 @M120 0x39F0B ptr=127
-[Carte] ne peut
-pas attaquer ![FD]
+[Carte] n'a pas pu
+attaquer ![FD]
 @@
 
 @M121 0x39F21 ptr=128
-Rayon psychique de
+Psycho Beam de
 [Carte] ![FD]
 @@
 
@@ -641,57 +657,58 @@ Contre-attaque de
 @@
 
 @M124 0x39F45 ptr=131
-Un ennemi apparaît !!
+Des ennemis
+apparaissent !
 @@
 
 @M125 0x39F52 ptr=132
-Mais l'ennemi est
-distrait ! Vous
+L'ennemi n'est pas sur
+ses gardes ! Vous
 pouvez encore fuir[!!]
 @@
 
 @M126 0x39F72 ptr=133
-Le Scaouter affiche
+Le Scouter a calculé
 la force de l'ennemi ![FD]
 @@
 
 @M127 0x39F90 ptr=134
-Le Scaouter ne peut
-pas mesurer ![FD]
+Le Scouter n'a rien
+pu mesurer ![FD]
 @@
 
 @M128 0x39FA3 ptr=135
-[Carte] enchaîne
-et attaque
+[Carte] continue
+d'attaquer
 [Ennemi] ![FD]
 @@
 
 @M129 0x39FB8 ptr=136,273
-[Carte] prend la
-fuite ![FD]
+[Carte] s'enfuit ![FD]
 @@
 
 @M130 0x39FC5 ptr=137
 [Carte] a vaincu
-l'ennemi !!
+l'ennemi !
 @@
 
 @M131 0x39FDE ptr=138
-L'équipe de [Carte]
-a vaincu l'ennemi !!
+[Carte] a vaincu le
+dernier ennemi !
 @@
 
 @M132 0x39FF9 ptr=139
-[Valeur] [E][X][P] gagnés !
+Vous gagnez [Valeur]
+[E][X][P] !
 @@
 
 @M133 0x3A00E ptr=140,141,142
 Vous obtenez la carte
-d'aide [Carte] !
+[Carte] !
 @@
 
 @M134 0x3A023 ptr=143
-[Carte] passe au
+[Carte] atteint le
 [L][V][Valeur] !
 @@
 
@@ -703,7 +720,7 @@ toi !! »[FD]
 
 @M136 0x3A05A ptr=145
 [Ennemi] est
-battu !!
+vaincu !
 @@
 
 @M137 0x3A066 ptr=146
@@ -893,7 +910,8 @@ viendrais ! Enfin !! »
 
 @M170 0x3A4DF ptr=179
 « Tu as battu les
-Saïbaman ? Pas mal ! »
+Saibaimen ? Pas
+mal ! »
 @@
 
 @M171 0x3A500 ptr=180
@@ -958,21 +976,21 @@ tuer[!!] »
 @@
 
 @M182 0x3A6A0 ptr=191
-Le ki de [Carte]
-monte !! Il attaque
-[Ennemi] !![FD]
+Le Ki de [Carte]
+augmente ! Attaque
+[Ennemi][!!][FD]
 @@
 
 @M183 0x3A6C4 ptr=192
-[Carte] s'enflamme
-et affronte tout le[Pause]monde ! Attaque
+Boost de [Carte],
+attaque le groupe ![Pause]Attaque
 [Ennemi] ![FD]
 @@
 
 @M184 0x3A6EC ptr=193
-[Carte] affronte
-tout le monde !![Pause]Attaque
-[Ennemi] !![FD]
+[Carte] attaque
+tout le groupe ![Pause]Attaque
+[Ennemi] ![FD]
 @@
 
 @M185 0x3A70C ptr=194
@@ -1145,13 +1163,15 @@ combat passe à [inconnu F7][!!]
 @@
 
 @M216 0x3AA98 ptr=231
-Bien[!!] Le [K][I] max monte
-de [Valeur] points[!!]
+Valeur maximale du [K][I]
+a augmenté de [Valeur]
+points[!!]
 @@
 
 @M217 0x3AAB7 ptr=232
-Entraînement,
-commençons[!!]
+Alors, que
+l'entraînement
+commence[!!]
 @@
 
 @M218 0x3AAC5 ptr=233
@@ -1166,7 +1186,8 @@ Entraînement réussi[!!]
 @@
 
 @M220 0x3AAFE ptr=235
-Entraînement raté !
+L'entraînement a
+échoué !
 @@
 
 @M221 0x3AB0A ptr=236
@@ -1187,8 +1208,9 @@ le corps et l'esprit[!!]
 @@
 
 @M224 0x3AB6F ptr=240,241,242,243,244
-Mais le [K][I] a baissé de
-[Valeur] points !
+Mais la valeur actuelle
+du [K][I][Pause]a diminué de [Valeur]
+points !
 @@
 
 @M225 0x3AB8A ptr=245
@@ -1230,9 +1252,9 @@ Etoiles ou chiffres ?
 @@
 
 @M231 0x3ACB0 ptr=251
-Un entraînement pour
-monter un peu le [K][I]
-maximum !
+Entraînement qui
+augmente un peu[Pause]la valeur maximale du
+[K][I] !
 @@
 
 @M232 0x3ACCE ptr=252
@@ -1242,25 +1264,31 @@ le [K][I] baisse. Ok ?
 @@
 
 @M233 0x3AD02 ptr=253
-Martèle le bouton et
-accumule la force ! Tu
-as 5 secondes[!!]
+Appuie
+frénétiquement sur
+un bouton[Pause]pour accumuler de la
+puissance ![Pause]Le temps limite est de
+seulement 5
+secondes[!!]
 @@
 
 @M234 0x3AD31 ptr=254
-Libère la force et
-brise le rocher !
+Libère la puissance
+accumulée[Pause]pour briser le rocher
+devant toi !
 @@
 
 @M235 0x3AD50 ptr=255
-Plus tu le brises, plus
-le [K][I] max monte !
-Prêt ?
+Plus tu le brises de
+manière
+spectaculaire,[Pause]plus la valeur maximale
+du [K][I] augmente ![Pause]Es-tu prêt ?
 @@
 
 @M236 0x3AD7D ptr=256
-Pleine puissance[!!]
-Libération totale[!!][FD]
+Puissance max[!!]
+Déchaîne ta pleine
+puissance ![FD]
 @@
 
 @M237 0x3AD98 ptr=257
@@ -1343,8 +1371,8 @@ Dragon Balls[!!] »
 @@
 
 @M253 0x3AF4F ptr=274
-Vegeta ne veut pas
-se battre !![FD]
+Vegeta n'a pas envie
+de se battre ![FD]
 @@
 
 @M254 0x3AF62 ptr=275
@@ -1354,8 +1382,8 @@ bouclier !![FD]
 @@
 
 @M255 0x3AF77 ptr=276
-Attaque éclair de
-Vegeta !![FD]
+Vegeta attaque le
+premier ![FD]
 @@
 
 @M256 0x3AF8A ptr=277
@@ -1364,13 +1392,13 @@ de [Carte] ![FD]
 @@
 
 @M257 0x3AF9A ptr=278
-Mais l'ennemi a peur et
-s'est enfui !![FD]
+Mais ils sont effrayés
+et ils s'enfuient ![FD]
 @@
 
 @M258 0x3AFB8 ptr=279
-« Tu ne fuiras pas ! »
-Vegeta le poursuit ![FD]
+« Reste-là ! » Vegeta
+poursuit l'ennemi ![FD]
 @@
 
 @M259 0x3AFD4 ptr=280
@@ -1381,7 +1409,7 @@ attaquer !![FD]
 
 @M260 0x3AFF1 ptr=281
 Le pouvoir caché de
-Gohan explose !![FD]
+Gohan explose ![FD]
 @@
 
 @M261 0x3B00A ptr=282
@@ -1705,8 +1733,8 @@ planète »
 @@
 
 @M314 0x3B948 ptr=335,336
-Freeza est parti à
-une vitesse folle !!
+Freezer s'enfuit à
+toute vitesse !
 @@
 
 @M315 0x3B968 ptr=337,338,339,340,341,342,343,344,345,346,347,348,349
@@ -1747,9 +1775,8 @@ n'augmente pas[!!][FD]
 @@
 
 @M321 0x3BA76 ptr=355
-Les adversaires de
-[Carte] sont ces
-types ! Tadaaa !
+Voici les adversaires
+de [Carte] !
 @@
 
 @M322 0x3BA91 ptr=356
@@ -1778,8 +1805,7 @@ Prochain adversaire !
 
 @M326 0x3BB25 ptr=360
 Entraînement
-terminé ! Prime : [inconnu F7]
-crédits[!!]
+terminé ![Pause]Prime : [inconnu F7] zénis[!!]
 @@
 
 @M327 0x3BB41 ptr=361
@@ -1849,44 +1875,46 @@ transformer !
 @@
 
 @M340 0x3BC9D ptr=380
-Enfant : « Dites, les grands !
-Papa ne veut pas me croire ! »
+Enfant : Messieurs, Papa ne
+veut pas me croire.
 @@
 
 @M341 0x3BCD8 ptr=381
-Homme : « Un drôle de type avec
-un enfant volait dans le ciel.
-Quel menteur. »
+Homme : Il dit qu'il a vu[Pause]un homme étrange, qui tenait
+un enfant, voler dans le ciel.[Pause]Mais quel menteur !
 @@
 
 @M342 0x3BD12 ptr=382
-Enfant : « C'est vrai ! Il est
-parti vers le nord-est !! »
+Enfant : Mais c'est vrai ! Il est
+parti en volant vers le
+nord-ouest[!!]
 @@
 
 @M343 0x3BD3A ptr=383
-Vous obtenez la carte d'aide
-[Carte] !!
+Vous obtenez la carte
+[Carte] !
 @@
 
 @M344 0x3BD55 ptr=384
-Homme : « Dans une vallée au
-nord, une maison vide abrite un
-drôle de type avec un turban. »
+Homme : Il y a un homme
+étrange[Pause]avec un turban sur la tête
+dans les montagnes du nord.
 @@
 
 @M345 0x3BD93 ptr=385
-Enfant : « Un suspect ? Je l'ai
-vu. C'est Popo, un drôle[Pause]de monsieur de la montagne
-rocheuse au nord-est ! »
+Enfant : Un type louche ? Je
+l'ai vu.[Pause]Dans les montagnes rocheuses
+au nord-est,[Pause]il y a un monsieur étrange qui
+s'appelle Popo.
 @@
 
 @M346 0x3BDCF ptr=386
-Homme : « Ce Popo cherchait un
-certain Goku. »[Pause]Homme : « Il doit lui remettre
-quelque chose. »[Pause]Homme : « Sans ça, il ne pourra
-pas battre ce... Saiyan, ou je[Pause]ne sais quoi, qu'il disait,
-affolé. »
+Homme : Ce type appelé Popo, il
+cherche une personne nommée
+Gokû.[Pause]Il a une chose à lui
+transmettre absolument.[Pause]Sans cela, il lui sera impossible
+de vaincre le Yasai...[Pause]Euh, le Saiyajin. Et il avait l'air
+pressé.
 @@
 
 @M347 0x3BE66 ptr=387
@@ -1906,16 +1934,16 @@ Un trou. Regarder ?
 @@
 
 @M350 0x3BED8 ptr=390
-... Rien du tout.
+Il n'y a rien du tout...
 @@
 
 @M351 0x3BEE7 ptr=391
-Aïe ! Du gaz toxique ! [Valeur]
-points de dégâts !
+Aaaah ! Du gaz toxique ! Tu as
+subi [Valeur] points de dégâts !
 @@
 
 @M352 0x3BF08 ptr=392
-...Tiens ? Il y a quelque chose ?
+Oh ? Il y a quelque chose ?
 @@
 
 @M353 0x3BF18 ptr=393
@@ -1981,9 +2009,9 @@ est bien étrange. »
 @@
 
 @M365 0x3C103 ptr=411
-Les crédits de l'échange de
-cartes augmentent de [Valeur]
-points ! Chouette !
+Vous obtenez [Valeur] zenis pour
+acheter des cartes ! Quelle
+chance !
 @@
 
 @M366 0x3C12B ptr=412,413,414
@@ -1998,7 +2026,7 @@ Tu veux t'entraîner ?
 @@
 
 @M368 0x3C19B ptr=418
-Tss, quoi ? Rentre chez toi.
+Pff, pars d'ici alors.
 @@
 
 @M369 0x3C1AF ptr=419
@@ -2007,7 +2035,7 @@ Lequel ?    Combat
 @@
 
 @M370 0x3C1DB ptr=420
-Qui s'entraîne ?
+Qui va s'entraîner ?
 @@
 
 @M371 0x3C1EB ptr=421
@@ -2114,21 +2142,25 @@ Namek[!!]
 @@
 
 @M391 0x3C4EC ptr=442
-Raditz, un Saiyan, arrive
-soudain ! Frère de Goku, il veut[Pause]l'enrôler pour détruire la
-planète[!!]
+Le Saiyajin Raditz fait
+soudainement son apparition ![Pause]Se présentant comme le frère
+aîné de Gokû, il vient le
+recruter[Pause]comme compagnon pour
+détruire la planète.
 @@
 
 @M392 0x3C52F ptr=443
-Gohan, fils de Goku, a été
-enlevé en otage par le puissant[Pause]Raditz. Pourra-t-on le
-sauver ?!
+Possédant une force
+surpuissante, Raditz se saisit
+de Son Gohan,[Pause]le fils de Gokû, et l'emmène
+avec lui comme otage.
 @@
 
 @M393 0x3C56C ptr=444
-Goku et le grand démon Piccolo,
-le duo le plus fort de la[Pause]Terre[!!] Ils défient les
-terribles Saiyans[!!!]
+Formant le duo le plus puissant
+de la Terre,[Pause]Son Gokû et Piccolo Daimaô
+vont aller défier ce cruel
+Saiyajin !
 @@
 
 @M394 0x3C5A7 ptr=445
@@ -2508,29 +2540,32 @@ retourne t'entraîner ! »
 @@
 
 @M460 0x3D1F6 ptr=533
-« Entraînement de combat par
-élimination contre une équipe
-ennemie,[Pause]avec des crédits en jeu. Plus
-tu gagnes, plus la prime
-monte. »
+C'est un entraînement où tu
+mises des zénis pour[Pause]faire un tournoi d'élimination
+contre l'équipe ennemie.[Pause]Plus tu gagnes, plus la prime
+augmente.
 @@
 
 @M461 0x3D23A ptr=534
-« Sans carte d'aide, mais avec
-techniques spéciales. Si c'est[Pause]dangereux, tu peux fuir. Mais si
-tu perds, tu meurs ! »
+Pas de cartes d'aide, mais les
+techniques spéciales sont
+autorisées.[Pause]Si ça devient dangereux, tu
+peux t'enfuir immédiatement.[Pause]Mais si tu te fais battre, tu
+meurs !
 @@
 
 @M462 0x3D277 ptr=535
-« L'inscription coûte [Valeur]
-crédits, et fuir coûte [Valeur][Pause]crédits d'amende : il faut [inconnu F7]
-crédits en tout ! »
+Les frais d'inscription sont de
+[Valeur] zénis,[Pause]et si tu fuis, ce sera un
+abandon[Pause]et tu paieras en plus [Valeur]
+zénis d'amende,[Pause]donc il te faut au moins [inconnu F7]
+zénis pour participer !
 @@
 
 @M463 0x3D2BB ptr=536
-« Donc vous ne pouvez pas
-maintenant ! Revenez avec plus
-de crédits[!!] »
+Tu ne peux donc pas encore
+participer ![Pause]Reviens quand tu auras un peu
+plus de zénis[!!]
 @@
 
 @M464 0x3D2EC ptr=537
@@ -2546,32 +2581,32 @@ direction !
 
 @M466 0x3D342 ptr=539,540
  
-       « Guldo ! » 
+       « Ghourd ! » 
 @@
 
 @M467 0x3D354 ptr=541
  
-       « Recoome ! » 
+       « Reacum ! » 
 @@
 
 @M468 0x3D367 ptr=542
  
-       « Burta ! » 
+       « Butta ! » 
 @@
 
 @M469 0x3D379 ptr=543
  
-       « Jeece ! » 
+       « Jeese ! » 
 @@
 
 @M470 0x3D38B ptr=544
  
-       « Ginyu[!!] » 
+       « Ginyû[!!] » 
 @@
 
 @M471 0x3D39E ptr=545
-Tu n'as pas encore de carte
-d'aide !
+Vous ne possédez pas encore
+de cartes !
 @@
 
 @M472 0x3D3B2 ptr=546
@@ -2698,14 +2733,13 @@ Gohan :
 @@
 
 @M484 0x3D6F6 ptr=562
-« Courage ! » Lunch
-vous encourage !
+« Courage ! » Lunch vous
+encourage !
 @@
 
 @M485 0x3D711 ptr=563
-Je suis prêt !
-Je les affronte
-tous ensemble ![FD]
+Je suis prêt ! Je les
+affronte tous ensemble ![FD]
 @@
 
 @M486 0x3D735 ptr=564
@@ -2713,20 +2747,17 @@ Bien ! Fuite réussie !
 @@
 
 @M487 0x3D74B ptr=565
-Fuite ratée !
-Les cartes perdent
-de la puissance !
+Fuite ratée ! Les cartes
+perdent de la puissance !
 @@
 
 @M488 0x3D76F ptr=566
-Concentre ton
-ki et attaque
+Concentre ton ki et attaque
 d'un coup !
 @@
 
 @M489 0x3D786 ptr=567
-Tu n'as pas
-encore de carte
+Tu n'as pas encore de carte
 d'aide
 @@
 

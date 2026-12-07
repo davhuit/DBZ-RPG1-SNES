@@ -69,6 +69,13 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   d'interface (44, `$22:A000`), attaques et entraînements (69, `$22:B000`) : chaque liste est recopiée dans la ROM FR et
   ses lectures sont patchées ; un nom laissé en japonais reste en japonais. Plusieurs entrées des ennemis et des cartes
   reprennent des noms de personnages : les traduire pareil dans les trois fichiers.
+- **Traductions reprises des anciens textes annexes** dans `script/dialogues2_fr.txt` (elles remplacent la traduction
+  automatique) : les 42 descriptions de cartes d'aide (Annexes-01), 112 messages de combat et d'entraînement
+  (Annexes-02), 28 messages de PNJ, de narration et du tournoi (Annexes-03). Les menus à choix (Oui / Non…) gardent leur
+  mise en page actuelle (alignement sur le curseur). Caractère « % » ajouté à la police (code 7D, à la place du « ‥ »
+  japonais, inutilisé en français).
+- **Noms des ennemis traduits** (`script/ennemis_fr.txt`). Plus de 8 caractères : simple avertissement au build (à
+  vérifier en jeu), refus au-delà de 12.
 - **Correction** : le menu GAME START / CONTINUE de l'écran-titre était abîmé par la police FR de l'intro
   (tuiles partagées) ; ces tuiles sont maintenant protégées.
 
@@ -150,13 +157,13 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 | `cartes_jap.txt` | Noms des 40 cartes d'aide extraits de la ROM japonaise (référence). |
 | `cartes_fr.txt` | Noms des cartes en français (une ligne `NN=nom`, 10 caractères maximum). |
 | `menus_jap.txt` | Textes des 31 menus extraits de la ROM japonaise (référence). |
-| `ennemis_jap.txt` / `ennemis_fr.txt` | Noms des 105 ennemis (`NNN=nom`, 8 caractères maximum). |
+| `ennemis_jap.txt` / `ennemis_fr.txt` | Noms des 105 ennemis (`NNN=nom`, 8 caractères conseillés : au-delà, avertissement au build ; 12 maximum). Traduits. |
 | `persos_jap.txt` / `persos_fr.txt` | Noms des personnages (000-012) et petits textes d'interface (013-043). |
 | `attaques_jap.txt` / `attaques_fr.txt` | Noms des attaques (000-062), entraînements (063-067) et 068. |
 | `menus_fr.txt` | Textes des menus en français (blocs `@Mnn ligne= col=` ... `@@`, une ligne = une ligne du menu). |
 | `intro_jap.txt` | Texte de l'intro extrait de la ROM japonaise (référence). |
 | `intro_fr.txt` | Texte de l'intro en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
-| `dialogues2_fr.txt` | Messages du bloc 2 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage.** |
+| `dialogues2_fr.txt` | Messages du bloc 2 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage**, sauf les messages repris des anciens textes annexes (descriptions des cartes, combat, entraînements, quelques PNJ). |
 | `dialogues_fr.txt` | Dialogues du bloc 1 en français. ⚠️ **Traduction automatique (Claude), uniquement pour tester l'affichage (indiqué en tête du fichier). Pas la traduction définitive.** |
 
 ### Police et données binaires

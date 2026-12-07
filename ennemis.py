@@ -33,7 +33,9 @@ from tbl import Table
 
 NB = 105
 TABLE = 0x12CE8
-MAX_GLYPHES = 8
+MAX_GLYPHES = 8                     # au-delà : avertissement (liste des ennemis en combat = 8 cases)
+MAX_ESSAI = 12                      # au-delà : refusé
+AVERTISSEMENTS = []
 NOUVELLE_BANQUE = 0x22
 ADR = 0x8400                        # $22:8400 (cartes en $22:8000, menus en $22:9000)
 DEST = NOUVELLE_BANQUE * 0x8000 + (ADR - 0x8000)
@@ -95,8 +97,11 @@ def encoder(textes, tbl, ref=None, jap=None):
             continue
         if not b:
             err.append(f"ennemi {i:03d} : nom vide (un espace au minimum)")
-        if len(b) > MAX_GLYPHES:
-            err.append(f"ennemi {i:03d} : {t!r} = {len(b)} glyphes, {MAX_GLYPHES} maximum")
+        if len(b) > MAX_ESSAI:
+            err.append(f"ennemi {i:03d} : {t!r} = {len(b)} glyphes, {MAX_ESSAI} maximum")
+        elif len(b) > MAX_GLYPHES:
+            AVERTISSEMENTS.append(f"Attention : ennemi {i:03d} : {t!r} = {len(b)} glyphes (plus de {MAX_GLYPHES} : "
+                                  "à vérifier en jeu, liste des ennemis et barre de PV)")
         if 0xFF in b:
             err.append(f"ennemi {i:03d} : octet FF interdit (fin du nom recopié en dialogue)")
         out.append(b)
@@ -127,7 +132,10 @@ def extraire(rom, tbl, sortie):
 
 def appliquer(rom, path, tbl, ref_path=None):
     ref = lire(ref_path) if ref_path and os.path.exists(ref_path) else None
+    AVERTISSEMENTS.clear()
     noms, err = encoder(lire(path), tbl, ref, lire_rom(rom))
+    for w in dict.fromkeys(AVERTISSEMENTS):
+        print(w)
     if err:
         raise ValueError("\n".join(err))
     for o, ancien, _ in PATCHS:

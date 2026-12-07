@@ -63,7 +63,7 @@
 # ピッコロ
 29=Piccolo
 # サイバイマン
-30=Saibaman
+30=Saibaiman
 # ゴハン
 31=Gohan
 # カエル

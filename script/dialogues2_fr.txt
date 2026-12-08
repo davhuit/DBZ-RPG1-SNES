@@ -2156,8 +2156,9 @@ le rallier à sa cause[Pause]pour détruire la planète.
 @M392 0x3C52F ptr=443
 Possédant une force
 surpuissante, Raditz se saisit
-de Son Gohan,[Pause]le fils de Gokû, et l'emmène
-avec lui comme otage.
+de Son Gohan, le fils de Gokû,[Pause]et l'emmène avec lui comme
+otage. Parviendrez-vous
+à le sauver ?!
 @@
 
 @M393 0x3C56C ptr=444

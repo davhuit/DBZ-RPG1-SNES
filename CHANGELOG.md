@@ -16,6 +16,10 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**Traduction des narrations de la carte du monde** (`c8e08a3` et suivant)
+- Message M392 (Raditz emmène Son Gohan en otage) traduit ; M391 à M393 marqués « traduit » dans l'éditeur. (Hiei-)
+- *Technique* : `script/dialogues2_fr.txt` (M392, ptr 443) ; build vérifié sans erreur.
+
 **Éditeur visuel : pages, statuts et avancement** (`edeb246` et suivant)
 - Dans le cadre de traduction, chaque page commence sur sa propre ligne après `[Pause]` ; un retour à la ligne
   tapé juste après `[Pause]` n'est plus enregistré (avant, il créait une ligne vide et le jeu coupait le message).

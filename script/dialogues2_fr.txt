@@ -151,9 +151,9 @@ t'aider !
 @@
 
 @M027 0x3974D ptr=027,028
-Transforme une
-carte combat en une[Pause]attaque de ki, avec
-tout à [Z] !
+Transforme 1 carte
+combat en attaque
+de ki, tout à [Z] !
 @@
 
 @M028 0x3977D ptr=029

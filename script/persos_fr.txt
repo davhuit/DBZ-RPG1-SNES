@@ -28,7 +28,7 @@
 023=[H][P]   [K][I]
 024=[N][V]
 025=[H][P]
-026=Utilise
+026=entre en jeu
 027=[K][I] trop bas
 028=[B][P]
 029=[K][I]

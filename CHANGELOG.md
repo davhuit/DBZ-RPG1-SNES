@@ -16,6 +16,18 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**Cartes d'aide spéciales vérifiées en combat (cartes Gohan et Goku)** (`920fb00` et suivant)
+- L'ancien hack cassait tout l'affichage quand on utilisait la carte spéciale de Gohan ou de Goku. Testé à
+  l'émulateur avec ces cartes débloquées : plus aucun problème d'affichage. (test demandé par Hiei-' ; Claude)
+- Quand on utilise une carte d'aide, la petite boîte affiche maintenant « Gohan / entre en jeu » (avant :
+  « Gohanを / Utilise », coupé par le bord). Vaut pour toutes les cartes. (Claude ; validé par Hiei-')
+- Description de la carte Goku : « Transforme 1 carte / combat en attaque / de ki, tout à Z ! » sur une seule
+  page ; en combat la 2e page s'écrivait par-dessus la 1re. (Claude ; validé par Hiei-')
+- *Technique* : $01:AB8C, le を ajouté après le nom (LDA #$2430, 0xAB8E) devient une espace (#$2401) et le texte
+  persos 026 part de la colonne 16 (LDX #$022E -> #$0220, 0xAB97) ; patchs dans `cartes.py`. `dialogues2_fr.txt`
+  M027 (ptr 27/28) sur 3 lignes, ajouté à MANUELS (`bloc2.py`). Pour tester : inventaire des cartes en WRAM
+  $7E:0100, 2 octets par carte (n°, attribut), ex. Gohan = 1A D0, Goku = 1C D0.
+
 **Petites retouches de cadres en combat et sur l'écran des cartes** (`50464bc` et suivant)
 - Écran des cartes : la case « Zénis 002P » colle maintenant le P au nombre, comme le japonais ; avant, le P
   était caché sous les portraits de l'équipe. (Hiei-' a choisi ; Claude a vérifié à l'émulateur)

@@ -67,6 +67,10 @@ PATCHS_CADRES = [
     (0x8B48, bytes.fromhex("A0 28 02 84 10"), bytes([0xA0, 0x2C])),             # $01:8B48 case « xxPt » (ligne 8, col 20 -> 22)
     (0x8B6D, bytes.fromhex("A0 30 B0 8C 02 0D"), bytes([0xA0, 0x30, 0xC0])),     # $01:8B6D portrait (sprites) X $B0 -> $C0
     (0xA769, bytes.fromhex("A0 30 B0 8C 02 0D"), bytes([0xA0, 0x30, 0xC0])),     # $01:A769 portrait replacé à l'ouverture de « Utiliser / Jeter » (même X)
+    # combat, carte d'aide utilisée : boîte « [nom]を / つかいます » ($01:AB8C) ; le を ajouté par le code devient une espace,
+    # et le texte persos 026 (« entre en jeu ») part de la colonne 16 sous le nom au lieu de 23 (débordait à droite)
+    (0xAB8E, bytes.fromhex("A9 30 24 9F 00 30 7E"), bytes([0xA9, 0x01])),      # LDA #$2430 (を) -> #$2401 (espace)
+    (0xAB97, bytes.fromhex("A2 2E 02 A9 1A"), bytes([0xA2, 0x20])),            # LDX #$022E -> #$0220 (ligne 8, col 23 -> 16)
 ]
 
 

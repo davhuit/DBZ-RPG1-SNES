@@ -14,6 +14,20 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ---
 
+## 8 décembre 2026
+
+**Petites retouches de cadres en combat et sur l'écran des cartes** (`50464bc` et suivant)
+- Écran des cartes : la case « Zénis 002P » colle maintenant le P au nombre, comme le japonais ; avant, le P
+  était caché sous les portraits de l'équipe. (Hiei-' a choisi ; Claude a vérifié à l'émulateur)
+- Combat : les deux messages de Lunch (« A... A... Atchoum ! » et « Courage ! Lunch vous encourage ! ») sont
+  recoupés pour tenir dans la petite boîte à droite du menu Défier comme dans la grande. (Claude ; validé par Hiei-')
+- Vérifiés à l'émulateur sans rien changer : « Le Ki de … augmente ! » en duel, cadre « Vitesse » (dépasse moins
+  que le japonais), menu Combat / Extér. / Aide (bordure cachée par le portrait, comme le japonais). (Claude)
+- *Technique* : `persos_fr.txt` 022 = `Zénis    [P]` (4 espaces, P en case 9 comme le JAP) ; `dialogues2_fr.txt`
+  M483/M484 (ptr 561/562, sous-table 7, déjà dans MANUELS). Sous-table 7 : petite boîte ~13 cases / 3 lignes
+  (M485, M488, M489), grande ~17 cases (M486, M487) ; M482 (4 lignes) s'affiche ailleurs, à trouver.
+  README : retrait du patch IPS/BPS et des noms courts / objets de la liste à faire.
+
 ## 7 décembre 2026
 
 **Noms de fichiers et de codes plus clairs** (`264478d` et suivant)

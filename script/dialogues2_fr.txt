@@ -2733,12 +2733,14 @@ Gohan :
 @@
 
 @M483 0x3D6DF ptr=561
-« A... A... Atchoum ! »[FD]
+« A... A...
+Atchoum ! »[FD]
 @@
 
 @M484 0x3D6F6 ptr=562
-« Courage ! » Lunch
-vous encourage !
+« Courage ! »
+Lunch vous
+encourage !
 @@
 
 @M485 0x3D711 ptr=563

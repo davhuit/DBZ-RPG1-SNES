@@ -108,9 +108,7 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 - Images définitives de l'écran-titre ; texte « PUSH START!! » et copyright (composés avec la police
   de l'intro, sans dessin à refaire).
 - Traduction des noms des ennemis, des personnages / textes courts et des attaques (fichiers prêts) ; textes
-  d'interface plus longs que le japonais : élargir leurs cadres au cas par cas. Liste des noms courts des
-  combats (« ゴク… ») et noms d'objets encore à localiser.
-- Distribution sous forme de patch IPS/BPS.
+  d'interface plus longs que le japonais : élargir leurs cadres au cas par cas.
 
 ## Utilisation
 

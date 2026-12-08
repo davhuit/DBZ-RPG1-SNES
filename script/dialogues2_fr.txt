@@ -8,13 +8,13 @@ Restaure tous les
 @@
 
 @M001 0x393CC ptr=001
-Restaure 50 [H][P] d'un
-personnage !
+Restaure 50 [H][P]
+d'un personnage !
 @@
 
 @M002 0x393E8 ptr=002
-Restaure 25 [H][P] d'un
-personnage !
+Restaure 25 [H][P]
+d'un personnage !
 @@
 
 @M003 0x39404 ptr=003
@@ -23,8 +23,8 @@ d'un personnage !
 @@
 
 @M004 0x39422 ptr=004
-Restaure 10 [K][I] d'un
-personnage !
+Restaure 10 [K][I]
+d'un personnage !
 @@
 
 @M005 0x3943E ptr=005
@@ -38,21 +38,21 @@ Augmente de 50% les
 @@
 
 @M007 0x39474 ptr=007
-Bloque l'attaque des
-ennemis pendant un
-tour.
+Bloque l'attaque
+des ennemis pendant
+un tour.
 @@
 
 @M008 0x3949D ptr=008
-Restaure tous les
-[H][P]-[K][I] d'un
+Restaure tous
+les [H][P]/[K][I] d'un
 personnage !
 @@
 
 @M009 0x394C8 ptr=009
-Attaquer tous les
-ennemis pendant un
-tour.
+Un personnage peut
+attaquer tous les
+ennemis en un tour !
 @@
 
 @M010 0x394F0 ptr=010
@@ -63,14 +63,14 @@ de combat !
 
 @M011 0x39512 ptr=011
 Passe à [Z] le nombre
-de kanji d'une carte
+en kanji d'une carte
 de combat !
 @@
 
 @M012 0x3953C ptr=012
 Transforme une
-carte de combat en
-«technique».
+carte de combat
+en «technique».
 @@
 
 @M013 0x3956C ptr=013
@@ -79,9 +79,9 @@ cartes de combat !
 @@
 
 @M014 0x39592 ptr=014
-Restaure tous les
-[H][P]-[K][I] de tout le
-groupe !
+Restaure tous
+les [H][P]/[K][I] de tout
+le groupe !
 @@
 
 @M015 0x395BB ptr=015
@@ -89,19 +89,20 @@ Exauce trois voeux !
 @@
 
 @M016 0x395D7 ptr=016
-Indique les [H][P]-[K][I]-[B][P]
-des ennemis !
+Repère l'ennemi
+avant lui et sonde
+ses capacités !
 @@
 
 @M017 0x39604 ptr=017
-Indique [H][P]-[K][I]-
-[B][P] et les cartes
-des ennemis !
+Repère l'ennemi
+avant lui, sonde ses
+pouvoirs et cartes !
 @@
 
 @M018 0x39636 ptr=018
-Yajirobe attaque un
-ennemi !
+Yajirobe attaque
+un ennemi !
 @@
 
 @M019 0x39656 ptr=019
@@ -110,9 +111,9 @@ battre avec vous !
 @@
 
 @M020 0x39674 ptr=020
-Gohan se
-transforme en singe
-géant !
+Son Gohan se
+transforme en
+singe géant !
 @@
 
 @M021 0x39691 ptr=021
@@ -123,8 +124,8 @@ combats aléatoires !
 
 @M022 0x396A3 ptr=022
 Ramène en lieu sûr
-ou fait sortir d'une
-grotte
+ou permet de sortir
+d'une grotte.
 @@
 
 @M023 0x396CF ptr=023
@@ -134,26 +135,26 @@ les Dragon Balls !
 
 @M024 0x396EA ptr=024
 Cette grenouille
-peut prendre la
-place d'un autre
+peut prendre
+la place d'un autre.
 @@
 
 @M025 0x39708 ptr=025
-Echange attaque et
-défense des cartes
-de combat
+Echange l'attaque
+et la défense des
+cartes de combat.
 @@
 
 @M026 0x3972E ptr=026
-Gohan va libérer sa
-force cachée pour
-t'aider !
+Son Gohan va libérer
+sa force cachée
+pour t'aider !
 @@
 
 @M027 0x3974D ptr=027,028
-Transforme 1 carte
-combat en attaque
-de ki, tout à [Z] !
+Une carte de combat
+devient [K][I], étoiles
+et kanji à [Z] !
 @@
 
 @M028 0x3977D ptr=029
@@ -184,7 +185,7 @@ un des guerriers
 @@
 
 @M033 0x39825 ptr=033,034,035,036,037,038,039
-Quand les 7 sont
+Une fois les 7
 réunies, ton voeu
 sera exaucé !
 @@
@@ -654,7 +655,7 @@ Contre-attaque de
 @@
 
 @M123 0x39F3B ptr=130
-!!!!!!!!
+[!!][!!][!!][!!]
 @@
 
 @M124 0x39F45 ptr=131
@@ -2739,8 +2740,7 @@ Atchoum ! »[FD]
 
 @M484 0x3D6F6 ptr=562
 « Courage ! »
-Lunch vous
-encourage !
+dit Lunch.
 @@
 
 @M485 0x3D711 ptr=563

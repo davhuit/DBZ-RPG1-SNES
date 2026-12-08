@@ -32,6 +32,7 @@ TUILE_CC = 0x151         # le "!" (code CC) est dessine en tuile 0x151 de la pol
 # de combat les ecrasaient (ecran de duel : cadre gauche decale d'une ligne, niveau affiche sur la bordure). La VWF
 # n'utilise donc plus que les tuiles 16 a 127 (tampon $7E:1800-$1EFF, tuiles VRAM $190-$1FF / $210-$27F).
 TUILE_MIN = 0x10
+TUILE_HAUT = 0x48       # 1re tuile des messages affiches en haut de l'ecran (8/12, voir Line_First)
 
 
 def lorom(adresse):
@@ -700,6 +701,15 @@ def vwf(a, vwf_font, largeurs):
     a.CMP(IMM16(0x0065))  # plus assez de place -> on recommence à 0
     a.BCC("Line_Slot")
     a.label("Line_First")
+    # CORRECTION (8/12) : un message dans une boite du HAUT de l'ecran (ex. carte Lunch en combat, boite de 2 lignes
+    # au-dessus de la description) repartait de la tuile TUILE_MIN et ecrasait les tuiles de la description du bas,
+    # toujours affichee. 1re ligne en haut de l'ecran (rangee < 12) -> tuiles a partir de TUILE_HAUT.
+    a.TXA()
+    a.CMP(IMM16(0x0300))  # X = 2*(rangee*32+colonne) : rangee 12
+    a.BCS("Line_Bas")
+    a.LDA(IMM16(TUILE_HAUT))
+    a.BRA("Line_Slot")
+    a.label("Line_Bas")
     a.LDA(IMM16(TUILE_MIN))
     a.label("Line_Slot")
     a.STA(ABS(0x1F06))

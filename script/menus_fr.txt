@@ -107,9 +107,9 @@ Impossible
 @@
 
 @M52 ligne=12 col=19
-Cette carte
-ne sert à
-rien ici[!!]
+Carte     
+inutile   
+ici [!!]  
 @@
 
 @M53 ligne=21 col=3
@@ -131,9 +131,9 @@ Vitesse du texte
 @@
 
 @M65 ligne=12 col=19
-Cette carte
-ne sert à
-rien ici[!!]
+Carte     
+inutile   
+ici [!!]  
 @@
 
 @M66 ligne=23 col=3

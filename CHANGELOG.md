@@ -16,6 +16,24 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**Les 40 cartes d'aide relues et testées en jeu** (`21969e8` et suivant)
+- Descriptions des 40 cartes relues et redécoupées (mises en page, HP/KI/BP avec « / », « Son Gohan »,
+  « Une fois les 7 réunies… », etc.). (Hiei-' : textes et choix ; Claude : vérification à l'émulateur)
+- Retraduites d'après le japonais : Scouters (« Repère l'ennemi avant lui et sonde ses capacités / pouvoirs et
+  cartes »), Lunch 09 (« Un personnage peut attaquer tous les ennemis en un tour »), cartes Goku/Lunch 27-28
+  (« Une carte de combat devient KI, étoiles et kanji à Z », effet vérifié en jeu). (Claude ; validé par Hiei-')
+- Toutes les cartes utilisées sur la carte du monde : seul bug, le message des cartes de soin débordait du cadre,
+  devenu « Carte / inutile / ici !! ». (Claude ; texte validé par Hiei-')
+- Carte Lunch en combat : ses deux messages (« A... A... Atchoum ! », « Courage ! dit Lunch. ») tiennent dans la
+  boîte du haut, et la description du bas n'est plus abîmée pendant ces messages. (Claude)
+- Début de combat : « !!!!!!!! » s'affichait « ???????? », corrigé. (Claude)
+- Vérifié, identique au japonais : la carte Grenouille (32) n'a pas d'effet utilisable, la carte Gohan (31) ne fait
+  rien hors combat, et Lunch (27) partage la description de Goku (28). (Claude)
+- *Technique* : `dialogues2_fr.txt` ptr 1-28, 33-39 ajoutés à MANUELS (`bloc2.py`) ; M483/M484 sur 2 lignes ;
+  M123 = `[!!]` x4 (un message qui commence par l'icône CC sortait de mauvaises tuiles en VWF). `vwf.py` :
+  1re ligne d'un message en haut de l'écran (X < $0300) -> tuiles à partir de $48 (TUILE_HAUT) au lieu de $10.
+  `menus_fr.txt` M52/M65 (10 cases max en col 19). Test : inventaire des cartes en WRAM $7E:0100.
+
 **Cartes d'aide spéciales vérifiées en combat (cartes Gohan et Goku)** (`920fb00` et suivant)
 - L'ancien hack cassait tout l'affichage quand on utilisait la carte spéciale de Gohan ou de Goku. Testé à
   l'émulateur avec ces cartes débloquées : plus aucun problème d'affichage. (test demandé par Hiei-' ; Claude)

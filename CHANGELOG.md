@@ -16,6 +16,18 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**Éditeur visuel : pages, statuts et avancement** (`edeb246` et suivant)
+- Dans le cadre de traduction, chaque page commence sur sa propre ligne après `[Pause]` ; un retour à la ligne
+  tapé juste après `[Pause]` n'est plus enregistré (avant, il créait une ligne vide et le jeu coupait le message).
+  (signalé par Hiei- ; Claude)
+- Nouvelle alerte : `[Pause]` à la fin d'un message = page vide en plus dans le jeu. (Claude)
+- Statuts simplifiés : « à traduire » (rond rouge) et « traduit » (rond vert), « relu » supprimé ; pourcentage
+  d'avancement avec une barre en haut de la liste, pour les deux blocs ou un seul. (idée : Hiei- ; Claude)
+- Capture de l'éditeur mise à jour. (Claude)
+- Message de la carte du monde M391 (arrivée de Raditz) traduit. (Hiei-)
+- *Technique* : `editeur/editeur.html` (`versAffichage` / `versScript` : le saut de ligne après `[Pause]` n'existe qu'à
+  l'écran ; ancien statut `relu` lu comme `traduit` dans `suivi.json`), `script/dialogues2_fr.txt` (M391, ptr 442).
+
 **Nouvel outil : éditeur visuel des dialogues (`editeur/editeur.html`)** (`6e3b09a` et suivant)
 
 ![L'éditeur ouvert sur le premier dialogue (Kame Sennin), avec l'aperçu du jeu à droite](editeur/capture_editeur.png)
@@ -23,8 +35,8 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 - Une page à ouvrir dans le navigateur (Opera, Chrome, Edge) pour traduire les dialogues des blocs 1 et 2 en voyant
   directement le rendu du jeu : japonais en référence, traduction, aperçu de chaque page dans la vraie boîte (police
   du jeu, VWF, portrait de celui qui parle, flèche), alertes (ligne trop longue, trop de lignes, caractère inconnu,
-  espace manquante avant ! ? : ;), découpage automatique des lignes à corriger si besoin, statut (à traduire /
-  traduit / relu) et notes par message, enregistrement direct dans `script/`. (idée et choix : Hiei- ; outil : Claude)
+  espace manquante avant ! ? : ;), découpage automatique des lignes à corriger si besoin, statut (à traduire en
+  rouge / traduit en vert, avec le pourcentage d'avancement) et notes par message, enregistrement direct dans `script/`. (idée et choix : Hiei- ; outil : Claude)
 - Les 152 portraits du jeu (un par personnage qui parle) ont été extraits pour l'aperçu. (Claude)
 - Aperçu vérifié au pixel près contre l'émulateur (dialogue, réplique de combat avec portrait, carte du monde) ;
   ouvrir puis enregistrer sans rien changer redonne des fichiers identiques. (Claude)

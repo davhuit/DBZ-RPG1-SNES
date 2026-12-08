@@ -31,7 +31,11 @@
   .msg .id { font-family:Consolas, monospace; color:var(--doux); font-size:12px; min-width:62px; }
   .msg .apercu { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:12.5px; }
   .pastille { width:9px; height:9px; border-radius:50%; flex:none; align-self:center; }
-  .s-a_traduire { background:#6b7280; } .s-traduit { background:#3b82f6; } .s-relu { background:var(--ok); }
+  #progression { font-size:12px; color:var(--doux); }
+  #progression .barre { display:flex; height:8px; border-radius:4px; overflow:hidden; background:#dc2626; margin:4px 0 3px; }
+  #progression .barre span { display:block; height:100%; }
+  #progression .pastille { display:inline-block; vertical-align:middle; margin-right:2px; }
+  .s-a_traduire { background:#dc2626; } .s-traduit { background:#16a34a; }
   .msg .err { color:var(--erreur); font-weight:700; } .msg .mod { color:var(--avert); }
   #centre { flex:1; display:flex; flex-direction:column; min-width:0; overflow:auto; padding:12px 14px; gap:10px; }
   #droite { width:540px; overflow:auto; padding:12px; border-left:1px solid var(--bord); background:#181c27; }
@@ -90,11 +94,12 @@
       </div>
       <div class="ligne">
         <select id="fStatut"><option value="">Tous les statuts</option><option value="a_traduire">À traduire</option>
-          <option value="traduit">Traduit</option><option value="relu">Relu</option><option value="erreur">En erreur</option>
+          <option value="traduit">Traduit</option><option value="erreur">En erreur</option>
           <option value="modifie">Modifiés (non enregistrés)</option></select>
       </div>
       <input id="fTexte" type="text" placeholder="Rechercher (texte FR, japonais, n° M…)">
       <div id="compte" style="color:var(--doux);font-size:12px"></div>
+      <div id="progression"></div>
     </div>
     <div id="messages"></div>
   </aside>
@@ -103,7 +108,7 @@
     <div class="titre"><b id="tId"></b><span class="info" id="tInfo"></span></div>
     <div><label class="petit">Japonais (référence)</label><pre class="jap" id="jap"></pre></div>
     <div>
-      <label class="petit">Traduction (un retour à la ligne = une ligne dans le jeu ; [Pause] = page suivante)</label>
+      <label class="petit">Traduction (un retour à la ligne = une ligne dans le jeu ; [Pause] = page suivante, qui commence toujours sur une nouvelle ligne)</label>
       <textarea id="fr" spellcheck="true" lang="fr"></textarea>
     </div>
     <div class="outils">
@@ -112,8 +117,7 @@
       <select id="sCode"></select><button id="bInserer">Insérer</button>
       <span style="flex:1"></span>
       <label class="petit" style="margin:0">Statut</label>
-      <select id="sStatut"><option value="a_traduire">À traduire</option><option value="traduit">Traduit</option>
-        <option value="relu">Relu</option></select>
+      <select id="sStatut"><option value="a_traduire">À traduire</option><option value="traduit">Traduit</option></select>
     </div>
     <ul id="alertes"></ul>
     <div><label class="petit">Note</label><textarea id="note" placeholder="Remarque, doute, idée…"></textarea></div>
@@ -149,6 +153,9 @@ if (D) for (const [hex, txt] of D.table) {
 }
 TAGS.sort((a, b) => b.length - a.length);
 const PAUSE = "[Pause]";
+// Affichage : chaque page commence sur sa propre ligne. Le retour à la ligne placé juste après [Pause] n'est pas enregistré dans le script.
+const versAffichage = t => t.split(PAUSE).map((p, i) => i === 0 || p === "" ? p : "\n" + p).join(PAUSE);   // pas de retour ajouté après un [Pause] final
+const versScript = t => t.replace(/\[Pause\]\n/g, PAUSE);
 
 function encoder(texte) {           // -> {octets, erreur}
   const out = []; let i = 0;
@@ -259,6 +266,8 @@ function analyser(m, texte) {          // -> {pages:[{...boite, lignes:[{octets,
   if (texte.trim() === "") al.push(["erreur", "Message vide."]);
   let total = 0;
   if (m.suite && pages.length > 1 && pages[pages.length - 1].corps.replace(/\n/g, "") === "") pages.pop();   // message « suite » : [Pause] final, la suite est dans le message suivant
+  else if (pages.length > 1 && pages[pages.length - 1].corps.replace(/\n/g, "").trim() === "")
+    al.push(["avert", "[Pause] à la fin du message : le jeu afficherait une page vide en plus (enlève ce dernier [Pause])."]);
   pages.forEach((pg, k) => {
     const b = boite(m, k, pg.tag || (m.bloc === 1 ? pg.tagAffiche : null));
     pg.boite = b; pg.lignes = [];
@@ -496,7 +505,7 @@ async function enregistrer() {
 // ======================================================================================================
 const $ = id => document.getElementById(id);
 let suiviModifie = false;
-const statut = m => (suivi[m.cle] && suivi[m.cle].s) || "a_traduire";
+const statut = m => { const s = suivi[m.cle] && suivi[m.cle].s; return s === "traduit" || s === "relu" ? "traduit" : "a_traduire"; };   // ancien statut « relu » = traduit
 const nbErreurs = m => m.analyse.alertes.filter(a => a[0] === "erreur").length;
 
 function majEtat() {
@@ -508,6 +517,18 @@ function majEtat() {
     `  ·  bloc 1 : ${oct1}/${D.limite_octets_bloc1} octets  ·  bloc 2 : ${oct2}/${D.limite_octets_bloc2} octets` +
     (dossier ? "" : "  ·  (mode téléchargement)");
   e.className = mod || suiviModifie ? "modifie" : "";
+  majProgression();
+}
+
+function majProgression() {          // % à traduire / traduit, pour le bloc choisi dans le filtre
+  const fb = $("fBloc").value; const liste = MSGS.filter(m => !fb || String(m.bloc) === fb);
+  const n = liste.length || 1, c = { a_traduire: 0, traduit: 0 };
+  for (const m of liste) c[statut(m)]++;
+  const pc = k => Math.round(1000 * c[k] / n) / 10;
+  $("progression").innerHTML =
+    `<div class="barre"><span class="s-traduit" style="width:${100 * c.traduit / n}%"></span></div>` +
+    `<span class="pastille s-traduit"></span> Traduit ${pc("traduit")} % (${c.traduit}) · ` +
+    `<span class="pastille s-a_traduire"></span> À traduire ${pc("a_traduire")} % (${c.a_traduire})` + (fb ? ` — bloc ${fb}` : " — blocs 1 et 2");
 }
 
 function afficherListe() {
@@ -550,7 +571,7 @@ function choisir(m) {
     (m.apresSuite ? " · suite du message précédent (1re page : 4 lignes)" : "") +
     (m.manuel ? " · découpé à la main (la mise en page automatique n'y touche pas)" : "");
   $("jap").textContent = m.jap;
-  $("fr").value = m.texte; $("sStatut").value = statut(m); $("note").value = (suivi[m.cle] || {}).n || "";
+  $("fr").value = versAffichage(m.texte); $("sStatut").value = statut(m); $("note").value = (suivi[m.cle] || {}).n || "";
   redessiner();
 }
 
@@ -582,19 +603,19 @@ $("bOuvrir").onclick = ouvrir;
 $("bFichiers").onclick = () => $("iFichiers").click();
 $("iFichiers").onchange = e => ouvrirFichiers([...e.target.files]);
 $("bEnregistrer").onclick = enregistrer;
-$("fr").addEventListener("input", e => changerTexte(e.target.value));
+$("fr").addEventListener("input", e => changerTexte(versScript(e.target.value)));
 $("note").addEventListener("input", e => setSuivi("n", e.target.value));
 $("sStatut").onchange = e => setSuivi("s", e.target.value);
-$("bAnnuler").onclick = () => { $("fr").value = courant.original; changerTexte(courant.original); };
+$("bAnnuler").onclick = () => { $("fr").value = versAffichage(courant.original); changerTexte(courant.original); };
 $("bDecouper").onclick = () => {
-  const r = decouperAuto(courant, $("fr").value); $("fr").value = r.texte; changerTexte(r.texte);
+  const r = decouperAuto(courant, versScript($("fr").value)); $("fr").value = versAffichage(r.texte); changerTexte(r.texte);
   if (r.laissees) alert(`${r.laissees} page(s) laissée(s) telles quelles (menu à choix, alignement avec des espaces ou mot coupé).`);
 };
 $("bInserer").onclick = () => {
-  const ta = $("fr"), c = $("sCode").value, d = ta.selectionStart, f = ta.selectionEnd;
-  ta.value = ta.value.slice(0, d) + c + ta.value.slice(f); ta.selectionStart = ta.selectionEnd = d + c.length; ta.focus(); changerTexte(ta.value);
+  const ta = $("fr"), c = $("sCode").value === PAUSE ? PAUSE + "\n" : $("sCode").value, d = ta.selectionStart, f = ta.selectionEnd;
+  ta.value = ta.value.slice(0, d) + c + ta.value.slice(f); ta.selectionStart = ta.selectionEnd = d + c.length; ta.focus(); changerTexte(versScript(ta.value));
 };
-for (const id of ["fBloc", "fStatut"]) $(id).onchange = afficherListe;
+for (const id of ["fBloc", "fStatut"]) $(id).onchange = () => { afficherListe(); majProgression(); };
 $("fTexte").addEventListener("input", afficherListe);
 document.addEventListener("keydown", e => {
   if (e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); enregistrer(); }

@@ -2149,9 +2149,8 @@ Namek[!!]
 @M391 0x3C4EC ptr=442
 Le Saiyajin Raditz fait
 soudainement son apparition ![Pause]Se présentant comme le frère
-aîné de Gokû, il vient le
-recruter[Pause]comme compagnon pour
-détruire la planète.
+aîné de Gokû, il vient tenter de
+le rallier à sa cause[Pause]pour détruire la planète.
 @@
 
 @M392 0x3C52F ptr=443

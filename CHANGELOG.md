@@ -16,6 +16,15 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**Tests des cartes sur la carte du monde (aucune modification du jeu)** (`0d3a85c` et suivant)
+- Cartes de soin utilisées sur un personnage blessé (00 à 04, 08, 14) : elles soignent bien les HP / le KI, comme le
+  japonais. « Carte inutile ici !! » ne s'affiche que si le personnage n'a pas besoin de soin. (Claude)
+- « Jeter » essayé sur les 40 cartes : « Le jeter ? Oui / Non » puis la carte disparaît ; « Impossible à jeter !! »
+  pour le Radar, les Grenouilles, Gohan, Lunch (27) et les 7 cartes étoiles. Mise en page identique au japonais. (Claude)
+- Les cartes sur la carte du monde sont toutes vérifiées : descriptions, « Utiliser » et « Jeter ». (demandé par Hiei-')
+- *Technique* : pour tester, HP/KI de Gohan en WRAM $7E:0B03 / $7E:0B05 ; cartes jetables ou non = décidé par le
+  jeu d'origine (rien de modifié).
+
 **Les 40 cartes d'aide relues et testées en jeu** (`21969e8` et suivant)
 - Descriptions des 40 cartes relues et redécoupées (mises en page, HP/KI/BP avec « / », « Son Gohan »,
   « Une fois les 7 réunies… », etc.). (Hiei-' : textes et choix ; Claude : vérification à l'émulateur)

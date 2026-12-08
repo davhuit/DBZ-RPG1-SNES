@@ -16,6 +16,14 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**Deux messages de combat recoupés** (`7859dd5`)
+- « Vague d'énergie de [Nom] ! » : « de » touchait le bord droit de la boîte de duel (avec portraits) ; coupé en
+  « Vague d'énergie / de [Nom] ! ». (signalé par Hiei- ; Claude)
+- « Vous gagnez [Valeur] EXP ! » : la valeur passe sur la 2e ligne (« Vous gagnez / 960 EXP ! »), pour laisser de
+  la place si l'EXP gagnée a 5 chiffres ; vérifié en jeu après un combat. (idée : Hiei- ; Claude)
+- *Technique* : `script/dialogues2_fr.txt` (M043 ptr 50, M132 ptr 139) ; ptr 50 et 139 ajoutés à `MANUELS`
+  (`bloc2.py`) pour que `mise_en_page.py` ne refasse pas la coupe.
+
 **Traduction des narrations de la carte du monde** (`c8e08a3` et suivant)
 - Message M392 (Raditz emmène Son Gohan en otage) traduit ; M391 à M393 marqués « traduit » dans l'éditeur. (Hiei-)
 - *Technique* : `script/dialogues2_fr.txt` (M392, ptr 443) ; build vérifié sans erreur.

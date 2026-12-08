@@ -239,8 +239,8 @@ ki ![FD]
 @@
 
 @M043 0x398F2 ptr=050
-Vague d'énergie de
-[Nom] ![FD]
+Vague d'énergie
+de [Nom] ![FD]
 @@
 
 @M044 0x398FF ptr=051
@@ -701,8 +701,8 @@ ennemi !
 @@
 
 @M132 0x39FF9 ptr=139
-Vous gagnez [Valeur]
-[E][X][P] !
+Vous gagnez
+[Valeur] [E][X][P] !
 @@
 
 @M133 0x3A00E ptr=140,141,142

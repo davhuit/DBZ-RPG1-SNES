@@ -1,7 +1,7 @@
 # Dragon Ball Z : Super Saiya Densetsu (SNES) - traduction française
 
 Projet de traduction française du RPG SNES *Dragon Ball Z : Super Saiya Densetsu* (1992).
-Travail en cours. Traduction : **Hiei-'** ; outils et modifications du code : Claude.
+Travail en cours. Traduction : **Hiei-** ; outils et modifications du code : Claude.
 L'historique des changements, expliqué simplement, est dans [`CHANGELOG.md`](CHANGELOG.md).
 
 **La ROM n'est pas fournie.** Il faut sa propre copie japonaise : `DBZ-RPG1-JAP.sfc`,
@@ -109,6 +109,14 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
   de l'intro, sans dessin à refaire).
 - Traduction des noms des ennemis, des personnages / textes courts et des attaques (fichiers prêts) ; textes
   d'interface plus longs que le japonais : élargir leurs cadres au cas par cas.
+
+## Éditeur visuel des dialogues
+
+Ouvrir `editeur/editeur.html` dans le navigateur (Opera, Chrome ou Edge), cliquer sur « Ouvrir le dossier du
+projet » et choisir le dossier qui contient `script/`. Chaque message des blocs 1 et 2 s'affiche avec le japonais,
+la traduction et un aperçu fidèle de la boîte du jeu (police, VWF, portrait) ; les erreurs de mise en page sont
+signalées, le découpage des lignes peut être automatique, et l'enregistrement se fait directement dans `script/`.
+Si la police, les largeurs VWF ou la table changent : `py editeur\preparer.py`.
 
 ## Utilisation
 

@@ -5,7 +5,7 @@ Ce journal résume, en mots simples, ce qui a changé à chaque envoi sur GitHub
 Les lignes « Technique » donnent le détail pour les curieux (adresses dans la ROM, format des données).
 
 Qui a fait quoi :
-- **Hiei-'** : traductions (menus, noms, textes repris de l'ancienne traduction), choix des textes et des noms, tests en jeu.
+- **Hiei-** : traductions (menus, noms, textes repris de l'ancienne traduction), choix des textes et des noms, tests en jeu.
 - **Kogami** : police à largeur variable d'origine (`dbz_fr.py`, écrit avec Claude de son côté).
 - **Claude** : outils Python, modifications du code du jeu (cadres, positions, police), traduction automatique
   provisoire des dialogues (pour tester l'affichage, à remplacer).
@@ -16,11 +16,26 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**Nouvel outil : éditeur visuel des dialogues (`editeur/editeur.html`)** (`6e3b09a` et suivant)
+- Une page à ouvrir dans le navigateur (Opera, Chrome, Edge) pour traduire les dialogues des blocs 1 et 2 en voyant
+  directement le rendu du jeu : japonais en référence, traduction, aperçu de chaque page dans la vraie boîte (police
+  du jeu, VWF, portrait de celui qui parle, flèche), alertes (ligne trop longue, trop de lignes, caractère inconnu,
+  espace manquante avant ! ? : ;), découpage automatique des lignes à corriger si besoin, statut (à traduire /
+  traduit / relu) et notes par message, enregistrement direct dans `script/`. (idée et choix : Hiei- ; outil : Claude)
+- Les 152 portraits du jeu (un par personnage qui parle) ont été extraits pour l'aperçu. (Claude)
+- Aperçu vérifié au pixel près contre l'émulateur (dialogue, réplique de combat avec portrait, carte du monde) ;
+  ouvrir puis enregistrer sans rien changer redonne des fichiers identiques. (Claude)
+- Correction : le pseudo du traducteur s'écrit « Hiei- » (sans apostrophe) dans ce journal et le README. (Hiei-)
+- *Technique* : `editeur/preparer.py` génère `editeur/donnees.js` (police FR, largeurs VWF, table, cadres du bloc 2) ;
+  fonds de boîtes `editeur/fonds/*.png` et portraits `editeur/portraits.png` (16 x 10 cases de 32 px, n° = code F4xx)
+  capturés à l'émulateur. Bloc 1 : portrait à gauche (x32 y159), texte à x72 ; bloc 2 combat avec locuteur : portrait
+  à droite (x208 y183), texte à x64. Statuts et notes : `editeur/suivi.json`.
+
 **VWF : plus d'effet bizarre en faisant défiler les cartes** (`d9f1798` et suivant)
 - En faisant défiler les cartes (sur la carte du monde comme en combat), la nouvelle description s'affichait
   un court instant décalée (2e ligne poussée d'une case, « ! » remplacé par « . ») ou avec des restes de la
-  description précédente quand le nombre de lignes changeait. C'est corrigé. (repéré par Hiei-' ; cause trouvée
-  et corrigée par Claude ; testé à part puis validé par Hiei-')
+  description précédente quand le nombre de lignes changeait. C'est corrigé. (repéré par Hiei- ; cause trouvée
+  et corrigée par Claude ; testé à part puis validé par Hiei-)
 - *Technique* : les tuiles VWF partaient en VRAM tout de suite mais la rangée de tilemap seulement 5 images plus
   tard (envoi du jeu). `vwf.py` : nouvelle routine VWF_QueueMap, qui met dans la file DMA du jeu ($0800), en même
   temps que les tuiles, 7 rangées de tilemap à partir de la ligne en cours (carte et menus seulement, RAM
@@ -31,18 +46,18 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
   japonais. « Carte inutile ici !! » ne s'affiche que si le personnage n'a pas besoin de soin. (Claude)
 - « Jeter » essayé sur les 40 cartes : « Le jeter ? Oui / Non » puis la carte disparaît ; « Impossible à jeter !! »
   pour le Radar, les Grenouilles, Gohan, Lunch (27) et les 7 cartes étoiles. Mise en page identique au japonais. (Claude)
-- Les cartes sur la carte du monde sont toutes vérifiées : descriptions, « Utiliser » et « Jeter ». (demandé par Hiei-')
+- Les cartes sur la carte du monde sont toutes vérifiées : descriptions, « Utiliser » et « Jeter ». (demandé par Hiei-)
 - *Technique* : pour tester, HP/KI de Gohan en WRAM $7E:0B03 / $7E:0B05 ; cartes jetables ou non = décidé par le
   jeu d'origine (rien de modifié).
 
 **Les 40 cartes d'aide relues et testées en jeu** (`21969e8` et suivant)
 - Descriptions des 40 cartes relues et redécoupées (mises en page, HP/KI/BP avec « / », « Son Gohan »,
-  « Une fois les 7 réunies… », etc.). (Hiei-' : textes et choix ; Claude : vérification à l'émulateur)
+  « Une fois les 7 réunies… », etc.). (Hiei- : textes et choix ; Claude : vérification à l'émulateur)
 - Retraduites d'après le japonais : Scouters (« Repère l'ennemi avant lui et sonde ses capacités / pouvoirs et
   cartes »), Lunch 09 (« Un personnage peut attaquer tous les ennemis en un tour »), cartes Goku/Lunch 27-28
-  (« Une carte de combat devient KI, étoiles et kanji à Z », effet vérifié en jeu). (Claude ; validé par Hiei-')
+  (« Une carte de combat devient KI, étoiles et kanji à Z », effet vérifié en jeu). (Claude ; validé par Hiei-)
 - Toutes les cartes utilisées sur la carte du monde : seul bug, le message des cartes de soin débordait du cadre,
-  devenu « Carte / inutile / ici !! ». (Claude ; texte validé par Hiei-')
+  devenu « Carte / inutile / ici !! ». (Claude ; texte validé par Hiei-)
 - Carte Lunch en combat : ses deux messages (« A... A... Atchoum ! », « Courage ! dit Lunch. ») tiennent dans la
   boîte du haut, et la description du bas n'est plus abîmée pendant ces messages. (Claude)
 - Début de combat : « !!!!!!!! » s'affichait « ???????? », corrigé. (Claude)
@@ -55,11 +70,11 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 **Cartes d'aide spéciales vérifiées en combat (cartes Gohan et Goku)** (`920fb00` et suivant)
 - L'ancien hack cassait tout l'affichage quand on utilisait la carte spéciale de Gohan ou de Goku. Testé à
-  l'émulateur avec ces cartes débloquées : plus aucun problème d'affichage. (test demandé par Hiei-' ; Claude)
+  l'émulateur avec ces cartes débloquées : plus aucun problème d'affichage. (test demandé par Hiei- ; Claude)
 - Quand on utilise une carte d'aide, la petite boîte affiche maintenant « Gohan / entre en jeu » (avant :
-  « Gohanを / Utilise », coupé par le bord). Vaut pour toutes les cartes. (Claude ; validé par Hiei-')
+  « Gohanを / Utilise », coupé par le bord). Vaut pour toutes les cartes. (Claude ; validé par Hiei-)
 - Description de la carte Goku : « Transforme 1 carte / combat en attaque / de ki, tout à Z ! » sur une seule
-  page ; en combat la 2e page s'écrivait par-dessus la 1re. (Claude ; validé par Hiei-')
+  page ; en combat la 2e page s'écrivait par-dessus la 1re. (Claude ; validé par Hiei-)
 - *Technique* : $01:AB8C, le を ajouté après le nom (LDA #$2430, 0xAB8E) devient une espace (#$2401) et le texte
   persos 026 part de la colonne 16 (LDX #$022E -> #$0220, 0xAB97) ; patchs dans `cartes.py`. `dialogues2_fr.txt`
   M027 (ptr 27/28) sur 3 lignes, ajouté à MANUELS (`bloc2.py`). Pour tester : inventaire des cartes en WRAM
@@ -67,9 +82,9 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 **Petites retouches de cadres en combat et sur l'écran des cartes** (`50464bc` et suivant)
 - Écran des cartes : la case « Zénis 002P » colle maintenant le P au nombre, comme le japonais ; avant, le P
-  était caché sous les portraits de l'équipe. (Hiei-' a choisi ; Claude a vérifié à l'émulateur)
+  était caché sous les portraits de l'équipe. (Hiei- a choisi ; Claude a vérifié à l'émulateur)
 - Combat : les deux messages de Lunch (« A... A... Atchoum ! » et « Courage ! Lunch vous encourage ! ») sont
-  recoupés pour tenir dans la petite boîte à droite du menu Défier comme dans la grande. (Claude ; validé par Hiei-')
+  recoupés pour tenir dans la petite boîte à droite du menu Défier comme dans la grande. (Claude ; validé par Hiei-)
 - Vérifiés à l'émulateur sans rien changer : « Le Ki de … augmente ! » en duel, cadre « Vitesse » (dépasse moins
   que le japonais), menu Combat / Extér. / Aide (bordure cachée par le portrait, comme le japonais). (Claude)
 - *Technique* : `persos_fr.txt` 022 = `Zénis    [P]` (4 espaces, P en case 9 comme le JAP) ; `dialogues2_fr.txt`
@@ -81,7 +96,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 **Noms de fichiers et de codes plus clairs** (`264478d` et suivant)
 - La table japonaise s'appelle maintenant `table_jp.tbl` (avant `ma_table.tbl`), à côté de `table_fr.tbl`.
-  (idée de Hiei-' ; fait par Claude)
+  (idée de Hiei- ; fait par Claude)
 - Dans les textes, le code `[Carte]` devient `[Nom]` : il affiche un nom pris dans 4 listes (cartes, ennemis,
   attaques…), pas seulement une carte. Rien ne change dans le jeu. (Claude)
 - *Technique* : `FB=[Nom]` dans les deux tables ; remplacé dans `dialogues*_fr/jap.txt` (7 + 96) et dans les
@@ -91,7 +106,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 **Encore quelques messages de combat recoupés** (`9ea4b90` et suivant)
 - Recoupés pour ne plus dépasser des boîtes de duel : « Triple attaque / de [Carte] ! », « [Carte] a vaincu /
   le dernier / ennemi ! », « Vous obtenez / la carte / [Carte] ! », « [Carte] atteint / le NV… ! ».
-  (repérés par Hiei-' ; corrigés par Claude)
+  (repérés par Hiei- ; corrigés par Claude)
 - *Technique* : M085, M131, M133, M134 du bloc 2 ; pointeurs 92, 138, 140, 143 ajoutés à `MANUELS` (`bloc2.py`).
   Les restes de texte à droite de la boîte (« rte ») venaient d'une ligne précédente trop longue : la boîte n'est
   effacée qu'à l'intérieur.
@@ -100,10 +115,10 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 - Combat : la liste des persos en haut à gauche affiche maintenant « Piccolo » et « Tenshin » en entier. (Claude)
 - Messages de combat qui dépassaient de leur boîte recoupés à la main : « Fuite ratée ! », « Bien ! Fuite
   réussie ! », « [Carte] attaque de nouveau », « Le Ki de [Carte] augmente », « Vegeta attaque le premier »,
-  « Vegeta n'a pas envie de se battre ». (repérés par Hiei-' ; corrigés par Claude)
+  « Vegeta n'a pas envie de se battre ». (repérés par Hiei- ; corrigés par Claude)
 - Des découpages faits à la main (petites boîtes de combat) avaient été écrasés par la mise en page automatique ;
   remis et protégés. (Claude)
-- Message « Impossible à jeter !! » (au lieu de « Impossible de la jeter », qui ne convenait pas aux objets). (Hiei-')
+- Message « Impossible à jeter !! » (au lieu de « Impossible de la jeter », qui ne convenait pas aux objets). (Hiei-)
 - *Technique* : cadre $26 (liste des persos en combat) en col. 1-10, noms en col. 3 (`$01:AD64`), flèche en col. 2
   (curseur $26 en `0x162A4`) ; `bloc2.py` : liste `MANUELS` (pointeurs 560-567, 47, 191, 274, 276) que
   `mise_en_page.py` ne recoupe plus ; boîtes de duel ≈ 110 px par ligne (largeur prévue laissée à 18 cases) ;
@@ -117,7 +132,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 - Écran de chargement : la question « Quel fichier ? » dépassait du cadre ; cadre élargi et texte décalé. (Claude)
 - « Modifier l'ordre » : les deux listes de noms élargies, « Piccolo » et « Tenshin » ne touchent plus les bordures. (Claude)
 - Menu à l'intérieur des bâtiments (Discuter / Inspecter / Cartes / Menu) élargi. (Claude)
-- « Atterir » corrigé en « Atterrir ». (Hiei-')
+- « Atterir » corrigé en « Atterrir ». (Hiei-)
 - *Technique* : cadre $41 de 13 à 16 cases (col. 14-29), question (texte persos 040) décalée de la col. 18 à la 15
   (`LDX` en `$01:B351`) ; listes de « Modifier l'ordre » : largeur des cadres $02/$03 écrite en dur dans le code
   (`$01:B771`, 9 → 10), cadre $02 en col. 1, noms en col. 3 (`$01:A5E8`), flèche en col. 2 (table des curseurs
@@ -126,11 +141,11 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 **Écran Statistiques, cadres, lettres en gras, noms complets** (`d54c174`)
 - Écran Statistiques d'un personnage : le « m » parasite après le nom a disparu ; on lit maintenant
   « Techniques de » puis le nom complet (Son Gokû, Son Gohan, Tenshinhan…), cadres élargis pour que
-  « Vague Energie » rentre. (idée et choix : Hiei-' ; code : Claude)
+  « Vague Energie » rentre. (idée et choix : Hiei- ; code : Claude)
 - Nouvelles lettres en gras T, U, S ; « LV » devient « NV » partout ; libellés « VIT » et « AU NV SUIV ». (Claude)
 - Plusieurs cadres de menus raccourcis ou élargis pour ne plus dépasser derrière les autres écrans
   (« Vitesse du texte », boîte « Sauvegarder ? », écran des stats de l'équipe). (Claude)
-- « Tenshin. » devient « Tenshin ». (Hiei-')
+- « Tenshin. » devient « Tenshin ». (Hiei-)
 - *Technique* : routine `$01:A976` réécrite (nom = entrée 44 + n° du perso, écrit avant le texte du menu M14,
   plus de の qui donnait le « m ») ; entrées 044-056 ajoutées à la liste des persos ; cadres $11/$12/$13 à
   16 cases ; `menus.py` : M14 peut avoir plus de lignes que le japonais. Police : glyphes 05/06/07 (anciens kana)
@@ -139,17 +154,17 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
   (`$01:A66C`).
 
 **Noms des personnages, textes d'interface et attaques traduits** (`b1f6478`)
-- Traduction des noms des personnages, des petits textes d'interface et des 69 noms d'attaques. (Hiei-')
+- Traduction des noms des personnages, des petits textes d'interface et des 69 noms d'attaques. (Hiei-)
 - Les noms trop longs ne bloquent plus la construction de la ROM : simple avertissement à vérifier en jeu. (Claude)
 - *Technique* : `attaques.py` : plus de 16 glyphes = avertissement, refus au-delà de 20.
 
 **Textes de l'ancienne traduction repris, noms des ennemis traduits, caractère %** (`b1c8912`)
 - Reprise de l'ancienne traduction (« textes annexes ») : descriptions des 42 cartes d'aide, 112 messages de combat
-  et d'entraînement, 28 messages de personnages et de narration. (traduction : Hiei-' ; intégration et corrections
+  et d'entraînement, 28 messages de personnages et de narration. (traduction : Hiei- ; intégration et corrections
   de quelques contresens : Claude)
-- Noms des 105 ennemis traduits. (Hiei-')
+- Noms des 105 ennemis traduits. (Hiei-)
 - Ajout du caractère « % » dans la police. (Claude)
-- « Saibaiman » harmonisé partout. (Hiei-')
+- « Saibaiman » harmonisé partout. (Hiei-)
 - *Technique* : anciens fichiers `<PTnnnn>` convertis au format `@M` du bloc 2 (Annexes-01 PT n → ptr n−1,
   Annexes-02 PT n → ptr n+41, Annexes-03 PT n → ptr n+379), puis redécoupés en pixels (`mise_en_page.py`).
   « % » au code 7D (ancien « ‥ » japonais) : glyphe, table et largeur VWF. `ennemis.py` : plus de 8 glyphes =
@@ -188,7 +203,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
   numéro) 14 cases, flèche déplacée (table des curseurs `$02:E232`).
 
 **Menus traduits** (`ff07d6a`, `d4b5f37`)
-- Les 31 menus du jeu (carte, combat, sauvegarde, options…) traduits. (Hiei-')
+- Les 31 menus du jeu (carte, combat, sauvegarde, options…) traduits. (Hiei-)
 - Menus déplacés dans la ROM et cadres élargis pour les mots français. (Claude)
 - *Technique* : table de 80 blocs `$02:DA16` recopiée en `$22:9000` (lecture patchée en `$00:9C75`) ; chaque bloc
   = largeur, hauteur, position puis le texte (1 ligne toutes les 2 rangées) ; codes A0-E7 interdits (découpés
@@ -199,7 +214,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 - *Technique* : cadre $00 de 8 à 12 cases, cadre $01 de 10 à 21 cases (table `$02:E0F2`).
 
 **Écran des cartes** (`abcd137`, `705f22f`)
-- Noms des 40 cartes d'aide traduits. (Hiei-')
+- Noms des 40 cartes d'aide traduits. (Hiei-)
 - Écran des cartes adapté : liste et cadres élargis, portrait décalé. (Claude)
 - *Technique* : table des 40 noms (`$02:B0D9`) recopiée en `$22:8000`, lectures patchées (`$01:C51B` écran des
   cartes, `$01:D152` code [Carte]) ; liste de 10 à 12 cases (`$01:B782`), effacement de la description sur
@@ -226,14 +241,14 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 **Écran-titre** (`e0c095b`)
 - Images de l'écran-titre modifiables (BMP) et remises dans le jeu ; « DRAGONBALL Z » en 12 boules. Images
-  provisoires, les définitives seront faites par Hiei-'. (Claude)
+  provisoires, les définitives seront faites par Hiei-. (Claude)
 - *Technique* : titre jaune (101 tuiles 4bpp, LZSS en `0x56400`) et boules roses (84 tuiles, LZSS en `0x674A`)
   décompressés, convertis en BMP 8 bits (palette du jeu), recompressés au build ; trop gros → `0x1E0000` ;
   12 boules au lieu de 10 : table en `$00:FCF0`, routine `$00:ACCE` patchée.
 
 **Intro** (`b7278fc`)
 - Le texte qui défile après l'écran-titre est remis dans le jeu en français (traduction provisoire, le texte
-  définitif sera écrit par Hiei-'). (Claude)
+  définitif sera écrit par Hiei-). (Claude)
 - *Technique* : 2 tilemaps 32×32 compressées en LZSS (`0x7130`) et police de l'intro (256 tuiles 2bpp, LZSS en
   `0x5F39`, partagée avec l'écran-titre) : décompressées, texte réécrit avec les lettres françaises copiées de
   la police des dialogues, recompressées (`lzss.py`, compression optimale) et réinsérées à leur place
@@ -244,7 +259,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 - *Technique* : boutique d'Uranai Baba `LDX #$0630` → `#$062E` (`$01:D607`) ; entraînement `$01:D54C`.
 
 **Premier envoi** (`5637eea`)
-- Outils, tables de caractères, textes et police du projet. (Hiei-' et Claude)
+- Outils, tables de caractères, textes et police du projet. (Hiei- et Claude)
 - *Technique* : bloc 1 des dialogues (301 messages, table de 366 pointeurs en `0x30000`) recopié en `$20:8000`
   (octet de banque `0x38F1E` : $06 → $20), ROM étendue à 2 Mo, checksum recalculé ; police (LZSS en
   `0x40000`, 384 tuiles 2bpp) décompressée, lettres françaises et accents ajoutés, recompressée ; cadre des

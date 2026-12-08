@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DBZ Super Saiya Densetsu - éditeur des dialogues FR</title>
+<style>
+  :root { --fond:#1d2230; --panneau:#262c3c; --bord:#3a4258; --texte:#e6e8ef; --doux:#9aa3b8; --accent:#f0a030;
+          --ok:#4caf6a; --erreur:#e5534b; --avert:#d9a020; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 "Segoe UI", system-ui, sans-serif; background:var(--fond); color:var(--texte);
+         height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:8px; align-items:center; padding:8px 12px; background:var(--panneau);
+           border-bottom:1px solid var(--bord); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 12px 0 0; color:var(--accent); }
+  button, select, input[type=text] { font:inherit; background:#323a50; color:var(--texte); border:1px solid var(--bord);
+           border-radius:5px; padding:4px 10px; }
+  button:hover { border-color:var(--accent); cursor:pointer; }
+  button.principal { background:var(--accent); color:#1a1a1a; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.45; cursor:default; }
+  #etat { color:var(--doux); margin-left:auto; }
+  #etat.modifie { color:var(--avert); font-weight:600; }
+  main { flex:1; display:flex; min-height:0; }
+  #liste { width:300px; display:flex; flex-direction:column; border-right:1px solid var(--bord); background:var(--panneau); }
+  #filtres { padding:8px; display:flex; flex-direction:column; gap:6px; border-bottom:1px solid var(--bord); }
+  #filtres .ligne { display:flex; gap:6px; }
+  #filtres select, #filtres input { flex:1; min-width:0; }
+  #messages { flex:1; overflow:auto; }
+  .msg { padding:5px 8px; border-bottom:1px solid #2f3648; cursor:pointer; display:flex; gap:6px; align-items:baseline; }
+  .msg:hover { background:#2e3548; }
+  .msg.actif { background:#3a4360; }
+  .msg .id { font-family:Consolas, monospace; color:var(--doux); font-size:12px; min-width:62px; }
+  .msg .apercu { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:12.5px; }
+  .pastille { width:9px; height:9px; border-radius:50%; flex:none; align-self:center; }
+  .s-a_traduire { background:#6b7280; } .s-traduit { background:#3b82f6; } .s-relu { background:var(--ok); }
+  .msg .err { color:var(--erreur); font-weight:700; } .msg .mod { color:var(--avert); }
+  #centre { flex:1; display:flex; flex-direction:column; min-width:0; overflow:auto; padding:12px 14px; gap:10px; }
+  #droite { width:540px; overflow:auto; padding:12px; border-left:1px solid var(--bord); background:#181c27; }
+  .titre { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .titre b { font-size:16px; } .titre .info { color:var(--doux); font-size:12.5px; }
+  label.petit { color:var(--doux); font-size:12px; display:block; margin-bottom:3px; }
+  pre.jap { margin:0; padding:8px 10px; background:#20263a; border:1px solid var(--bord); border-radius:6px;
+            white-space:pre-wrap; font:15px/1.5 "Meiryo", "Yu Gothic", sans-serif; }
+  textarea { width:100%; font:15px/1.55 Consolas, "Courier New", monospace; background:#141824; color:var(--texte);
+             border:1px solid var(--bord); border-radius:6px; padding:8px 10px; resize:vertical; }
+  #fr { min-height:190px; }
+  #note { min-height:54px; font-family:inherit; font-size:13px; }
+  .outils { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  #alertes { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; }
+  #alertes li { padding:4px 8px; border-radius:5px; font-size:13px; }
+  #alertes li.erreur { background:#4a2224; color:#ffb4ae; } #alertes li.avert { background:#463a17; color:#f6d77d; }
+  #alertes li.ok { background:#1f3a29; color:#9fe0b0; }
+  .page { margin-bottom:14px; } .page .entete { color:var(--doux); font-size:12px; margin-bottom:4px; }
+  canvas { image-rendering:pixelated; display:block; border:1px solid var(--bord); }
+  #accueil { margin:auto; max-width:620px; text-align:left; background:var(--panneau); border:1px solid var(--bord);
+             border-radius:10px; padding:22px 26px; }
+  #accueil h2 { margin-top:0; color:var(--accent); }
+  .cache { display:none !important; }
+  kbd { background:#323a50; border:1px solid var(--bord); border-radius:3px; padding:0 4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Éditeur des dialogues FR</h1>
+  <button id="bOuvrir" class="principal">Ouvrir le dossier du projet</button>
+  <button id="bEnregistrer" disabled>Enregistrer (Ctrl+S)</button>
+  <span id="etat">Aucun dossier ouvert</span>
+</header>
+
+<main>
+  <section id="accueil">
+    <h2>Pour commencer</h2>
+    <p>Cliquez sur <b>Ouvrir le dossier du projet</b> et choisissez <b>C:\DBZRPG1-Claude</b> (le dossier qui contient
+       <code>script\</code>). L'éditeur lit <code>script\dialogues_fr.txt</code>, <code>dialogues_jap.txt</code>,
+       <code>dialogues2_fr.txt</code>, <code>dialogues2_jap.txt</code> et <code>editeur\suivi.json</code>
+       (statuts et notes), et enregistre directement dedans.</p>
+    <p>Si votre navigateur ne permet pas d'ouvrir un dossier, un bouton vous proposera de choisir les fichiers à la main ;
+       l'enregistrement se fera alors par téléchargement (à remettre dans <code>script\</code>).</p>
+    <p>Raccourcis : <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer, <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> découper automatiquement,
+       <kbd>Alt</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd> message suivant / précédent.</p>
+    <p id="secours" class="cache"><button id="bFichiers">Choisir les fichiers à la main</button>
+       <input id="iFichiers" type="file" multiple accept=".txt,.json" class="cache"></p>
+    <p id="infoDonnees" style="color:var(--doux);font-size:12px"></p>
+  </section>
+
+  <aside id="liste" class="cache">
+    <div id="filtres">
+      <div class="ligne">
+        <select id="fBloc"><option value="">Blocs 1 et 2</option><option value="1">Bloc 1 (dialogues)</option>
+          <option value="2">Bloc 2 (combat, cartes, carte du monde…)</option></select>
+      </div>
+      <div class="ligne">
+        <select id="fStatut"><option value="">Tous les statuts</option><option value="a_traduire">À traduire</option>
+          <option value="traduit">Traduit</option><option value="relu">Relu</option><option value="erreur">En erreur</option>
+          <option value="modifie">Modifiés (non enregistrés)</option></select>
+      </div>
+      <input id="fTexte" type="text" placeholder="Rechercher (texte FR, japonais, n° M…)">
+      <div id="compte" style="color:var(--doux);font-size:12px"></div>
+    </div>
+    <div id="messages"></div>
+  </aside>
+
+  <section id="centre" class="cache">
+    <div class="titre"><b id="tId"></b><span class="info" id="tInfo"></span></div>
+    <div><label class="petit">Japonais (référence)</label><pre class="jap" id="jap"></pre></div>
+    <div>
+      <label class="petit">Traduction (un retour à la ligne = une ligne dans le jeu ; [Pause] = page suivante)</label>
+      <textarea id="fr" spellcheck="true" lang="fr"></textarea>
+    </div>
+    <div class="outils">
+      <button id="bDecouper" title="Ctrl+Entrée">Découper automatiquement</button>
+      <button id="bAnnuler">Revenir au texte enregistré</button>
+      <select id="sCode"></select><button id="bInserer">Insérer</button>
+      <span style="flex:1"></span>
+      <label class="petit" style="margin:0">Statut</label>
+      <select id="sStatut"><option value="a_traduire">À traduire</option><option value="traduit">Traduit</option>
+        <option value="relu">Relu</option></select>
+    </div>
+    <ul id="alertes"></ul>
+    <div><label class="petit">Note</label><textarea id="note" placeholder="Remarque, doute, idée…"></textarea></div>
+  </section>
+
+  <aside id="droite" class="cache"><div id="pages"></div></aside>
+</main>
+
+<script src="donnees.js"></script>
+<script>
+"use strict";
+// ======================================================================================================
+//  Données du jeu (donnees.js, généré par preparer.py)
+// ======================================================================================================
+const D = window.DONNEES;
+if (!D) { document.getElementById("infoDonnees").textContent =
+  "donnees.js introuvable : lancez d'abord  py editeur\\preparer.py  dans le dossier du projet."; }
+const POLICE = D ? Uint8Array.from(atob(D.police), c => c.charCodeAt(0)) : null;
+const LARG = D ? D.largeurs : [];
+const PAL = D ? D.palette : [];
+const TSPE = {}; if (D) for (const [k, v] of Object.entries(D.tuiles_speciales)) TSPE[parseInt(k, 16)] = v;
+const VARS = {}; if (D) for (const [k, v] of Object.entries(D.variables)) VARS[parseInt(k, 16)] = v;
+const MANUELS = new Set(D ? D.manuels : []);
+document.getElementById("infoDonnees").textContent += D ? "Données du jeu : générées le " + D.genere + "." : "";
+
+// Table : texte affiché -> octets (correspondance la plus longue, comme tbl.py)
+const ENC = new Map(); let MAXDISP = 1; const TAGS = []; const TAGCODE = new Map();
+if (D) for (const [hex, txt] of D.table) {
+  const b = hex.match(/../g).map(h => parseInt(h, 16));
+  if (!ENC.has(txt)) ENC.set(txt, b);
+  MAXDISP = Math.max(MAXDISP, txt.length);
+  if (b.length === 2 && b[0] === 0xF4) { TAGS.push(txt); TAGCODE.set(txt, b[1]); }
+}
+TAGS.sort((a, b) => b.length - a.length);
+const PAUSE = "[Pause]";
+
+function encoder(texte) {           // -> {octets, erreur}
+  const out = []; let i = 0;
+  while (i < texte.length) {
+    const m = /^\[\$([0-9A-Fa-f]{2})\]/.exec(texte.slice(i, i + 5));
+    if (m) { out.push(parseInt(m[1], 16)); i += 5; continue; }
+    let trouve = false;
+    for (let n = Math.min(MAXDISP, texte.length - i); n > 0; n--) {
+      const p = texte.substr(i, n);
+      if (ENC.has(p)) { out.push(...ENC.get(p)); i += n; trouve = true; break; }
+    }
+    if (!trouve) return { octets: out, erreur: `caractère inconnu « ${texte[i]} » (…${texte.slice(Math.max(0, i - 10), i)}▶${texte[i]})` };
+  }
+  return { octets: out, erreur: null };
+}
+
+// ======================================================================================================
+//  Police et VWF (mêmes règles que vwf.py / check.py)
+// ======================================================================================================
+const GLYPHES = new Map();
+function glyphe(code) {             // pixels (x, y, indice couleur) + décalage à gauche
+  if (GLYPHES.has(code)) return GLYPHES.get(code);
+  const t = TSPE[code] !== undefined ? TSPE[code] : code;
+  const px = []; let gmin = 8;
+  for (let y = 0; y < 8; y++) {
+    const p0 = POLICE[t * 16 + y], p1 = POLICE[t * 16 + 8 + y];
+    for (let x = 0; x < 8; x++) {
+      const b0 = (p0 >> (7 - x)) & 1, b1 = (p1 >> (7 - x)) & 1, idx = b0 | (b1 << 1);
+      if (idx !== 1) { gmin = Math.min(gmin, x); if (idx >= 2) px.push([x, y, idx]); }
+    }
+  }
+  const g = { px, decal: gmin === 8 ? 0 : gmin };
+  GLYPHES.set(code, g); return g;
+}
+
+// Simule la VWF sur une ligne : liste des caractères placés + (debut, fin) comme check.largeur_px
+function placer(octets) {
+  let x = 1, debut = 1; const places = [];
+  for (const b of octets) {
+    const vars = VARS[b];
+    for (const c of (vars || [b])) {
+      debut = x; const w = LARG[c] || 0;
+      if (w) { places.push({ c, x, vwf: true, variable: !!vars }); x += w; }
+      else { const xc = Math.floor((x + 7) / 8) * 8; places.push({ c, x: xc, vwf: false, variable: !!vars }); x = xc + 8; }
+    }
+  }
+  return { places, debut, fin: x - 1 };
+}
+
+// ======================================================================================================
+//  Cadres : quelle boîte pour quel message
+// ======================================================================================================
+const FONDS = {};
+for (const n of ["bloc1", "cartes", "combat", "combat_portrait", "carte", "fleche"]) {
+  const im = new Image(); im.src = "fonds/" + n + ".png"; im.onload = () => redessiner(); FONDS[n] = im;
+}
+const PORTRAITS = new Image(); PORTRAITS.src = "portraits.png"; PORTRAITS.onload = () => redessiner();
+
+function cadre2(ptrs) {
+  const p = Math.min(...ptrs);
+  for (const [a, b, c, l] of D.cadres2) if (a <= p && p < b) return { cases: c, lignes: l, p };
+  return { cases: 18, lignes: 3, p };
+}
+
+// Décrit la boîte d'une page : fond, origine du texte, lignes max, limite en pixels, portrait
+function boite(m, numPage, tag) {
+  if (m.bloc === 1) {
+    const maxi = (numPage === 0 && m.apresSuite) ? 4 : 5;
+    return { fond: "bloc1", ox: 72, oy: 159, maxi, limite: 160, regle: 1, portrait: [32, 159],
+             nom: `Dialogue (21 cases × ${maxi} lignes, portrait à gauche)` };
+  }
+  const c = cadre2(m.ptrs);
+  const limite = (c.cases - 1 - (tag ? 1 : 0)) * 8;
+  const base = { maxi: c.lignes, limite, regle: 2, cases: c.cases };
+  if (c.p < 42 || c.p >= 568) return { ...base, fond: "cartes", ox: 96, oy: 183, nom: `Description de carte (${c.cases} cases × ${c.lignes} lignes)` };
+  if (c.p < 380) {
+    if (tag) return { ...base, fond: "combat_portrait", ox: 64, oy: 191, portrait: [208, 183], nom: `Combat, réplique (${c.cases} cases, portrait à droite)` };
+    return { ...base, fond: "combat", ox: 96, oy: 183, nom: `Combat (${c.cases} cases × ${c.lignes} lignes)` };
+  }
+  if (c.p < 547) return { ...base, fond: "carte", ox: 32, oy: 183, nom: `Carte du monde / narration (${c.cases} cases × ${c.lignes} lignes)` };
+  const largeur = c.cases * 8 + 16, hauteur = c.lignes * 16 + 16;
+  const x0 = Math.max(0, Math.floor((256 - largeur) / 2 / 8) * 8), y0 = Math.max(8, 232 - hauteur);
+  const noms = { 547: "Shenron / Porunga", 556: "Message spécial", 560: "Petite boîte de combat" };
+  const cle = c.p < 556 ? 547 : c.p < 560 ? 556 : 560;
+  return { ...base, fond: null, generique: [x0, y0, largeur, hauteur], ox: x0 + 8, oy: y0 + 7,
+           nom: `${noms[cle]} (${c.cases} cases × ${c.lignes} lignes, boîte approximative)` };
+}
+
+// ======================================================================================================
+//  Découpage en pages / lignes
+// ======================================================================================================
+function decouperPages(m, texte) {     // -> [{tag, param, corps}]
+  const pages = []; let tagCourant = null;
+  for (const morceau of texte.split(PAUSE)) {
+    let tag = TAGS.find(t => morceau.startsWith(t)) || null, reste = tag ? morceau.slice(tag.length) : morceau, param = "";
+    if (tag && m.bloc === 2) {
+      if (reste.startsWith("0")) { param = "0"; reste = reste.slice(1); }
+      else if (reste.startsWith("[00]")) { param = "[00]"; reste = reste.slice(4); }
+    }
+    if (tag) tagCourant = tag;
+    pages.push({ tag, tagAffiche: tag || tagCourant, param, corps: reste });
+  }
+  return pages;
+}
+
+function analyser(m, texte) {          // -> {pages:[{...boite, lignes:[{octets, places, debut, fin}]}], alertes}
+  const al = []; const pages = decouperPages(m, texte);
+  if (texte.trim() === "") al.push(["erreur", "Message vide."]);
+  let total = 0;
+  if (m.suite && pages.length > 1 && pages[pages.length - 1].corps.replace(/\n/g, "") === "") pages.pop();   // message « suite » : [Pause] final, la suite est dans le message suivant
+  pages.forEach((pg, k) => {
+    const b = boite(m, k, pg.tag || (m.bloc === 1 ? pg.tagAffiche : null));
+    pg.boite = b; pg.lignes = [];
+    const brutes = pg.corps.split("\n");
+    if (pg.corps.startsWith("\n") && pg.tag) al.push(["erreur", `Page ${k + 1} : retour à la ligne juste après le locuteur (il est déjà implicite).`]);
+    if (pg.corps.replace(/\n/g, "").trim() === "" && pages.length > 1 && k < pages.length - 1)
+      al.push(["avert", `Page ${k + 1} vide.`]);
+    brutes.forEach((l, j) => {
+      const e = encoder(l);
+      if (e.erreur) al.push(["erreur", `Page ${k + 1} ligne ${j + 1} : ${e.erreur}`]);
+      total += e.octets.length + 1;
+      const pl = placer(e.octets.filter(o => o !== 0xFD));
+      const derniere = j === brutes.length - 1;
+      const trop = pl.debut >= b.limite || (derniere && pl.fin >= b.limite);
+      pg.lignes.push({ texte: l, ...pl, trop, menu: e.octets.includes(0xFD) });
+      if (trop) al.push(["erreur", `Page ${k + 1} ligne ${j + 1} : ${pl.fin} px, maximum ${b.limite - 1}` +
+        (derniere ? " (dernière ligne : place pour la flèche)" : "") + ` : « ${l.slice(0, 30)} »`]);
+      if (l === "" && pg.corps !== "") al.push(["erreur", `Page ${k + 1} ligne ${j + 1} vide (le jeu finirait le message à cet endroit).`]);
+      const ponct = l.match(/[^\s\[\]«!?.]([!?:;])/);
+      if (ponct && !/\[[^\]]*$/.test(l.slice(0, l.indexOf(ponct[0]) + 1)))
+        al.push(["avert", `Page ${k + 1} ligne ${j + 1} : espace manquante avant « ${ponct[1]} ».`]);
+      if (/\s$/.test(l) && l.trim() !== "") al.push(["avert", `Page ${k + 1} ligne ${j + 1} : espace en fin de ligne.`]);
+    });
+    if (brutes.length > b.maxi) al.push(["erreur", `Page ${k + 1} : ${brutes.length} lignes, maximum ${b.maxi} dans ce cadre.`]);
+  });
+  return { pages, alertes: al, octets: total };
+}
+
+// Découpage automatique (comme mise_en_page.py)
+function mots(corps) {
+  const out = [];
+  for (const t of corps.replace(/\n/g, " ").match(/(?:\[[^\]]*\]|[^ \[])+/g) || []) {
+    if (out.length && "!?:;»".includes(t[0])) out[out.length - 1] += " " + t; else out.push(t);
+  }
+  return out;
+}
+function tient(ligne, derniere, limite) {
+  const e = encoder(ligne); const p = placer(e.octets);
+  return p.debut < limite && (!derniere || p.fin < limite);
+}
+function recouper(liste, limite, strict) {
+  const lignes = [[]];
+  for (const w of liste) {
+    const der = lignes[lignes.length - 1];
+    if (!der.length || tient([...der, w].join(" "), strict, limite)) der.push(w); else lignes.push([w]);
+  }
+  while (!tient(lignes[lignes.length - 1].join(" "), true, limite) && lignes[lignes.length - 1].length > 1)
+    lignes.push([lignes[lignes.length - 1].pop()]);
+  return lignes.filter(l => l.length).map(l => l.join(" "));
+}
+function couperPages(lignes, maxi) {
+  if (lignes.length <= maxi) return [lignes];
+  const n = Math.ceil(lignes.length / maxi), ideal = lignes.length / n, choix = [];
+  for (let k = Math.max(1, lignes.length - maxi * (n - 1)); k <= maxi; k++) choix.push(k);
+  const fins = choix.filter(k => /[!?.»\]]$/.test(lignes[k - 1].trimEnd()));
+  const k = (fins.length ? fins : choix).reduce((a, b) => Math.abs(b - ideal) < Math.abs(a - ideal) ? b : a);
+  return [lignes.slice(0, k), ...couperPages(lignes.slice(k), maxi)];
+}
+function decouperAuto(m, texte) {     // -> {texte, laissees}
+  const pages = decouperPages(m, texte); const out = []; let laissees = 0;
+  pages.forEach((pg, k) => {
+    const prefixe = (pg.tag || "") + pg.param; const vieilles = pg.corps.split("\n");
+    if (pg.corps.trim() === "" || pg.corps.includes("[FD]") && !(pg.corps.trimEnd().endsWith("[FD]") && pg.corps.split("[FD]").length === 2)
+        || vieilles.some(l => l.startsWith(" ")) || vieilles.slice(0, -1).some(l => l.endsWith("-"))) {
+      out.push(prefixe + pg.corps); if (pg.corps.trim() !== "") laissees++; return;
+    }
+    const b = boite(m, k, pg.tag || (m.bloc === 1 ? pg.tagAffiche : null));
+    const nouvelles = recouper(mots(pg.corps), b.limite, m.bloc === 2);
+    const morceaux = couperPages(nouvelles, b.maxi);
+    out.push(morceaux.map((p, i) => (i === 0 ? prefixe : (pg.tag || pg.tagAffiche || "") + pg.param) + p.join("\n")).join(PAUSE));
+  });
+  return { texte: out.join(PAUSE), laissees };
+}
+
+// ======================================================================================================
+//  Dessin de l'aperçu
+// ======================================================================================================
+function dessinerPage(pg, numero, total) {
+  const b = pg.boite;
+  const ecran = document.createElement("canvas"); ecran.width = 256; ecran.height = 240;
+  const ctx = ecran.getContext("2d"); ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#101420"; ctx.fillRect(0, 0, 256, 240);
+  if (b.fond && FONDS[b.fond] && FONDS[b.fond].complete) ctx.drawImage(FONDS[b.fond], 0, 0);
+  if (b.generique) {
+    const [x, y, w, h] = b.generique;
+    ctx.fillStyle = "#ff5200"; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = "#840000"; ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+    ctx.fillStyle = "rgb(255,239,206)"; ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+  }
+  // portrait
+  const tag = pg.tag || pg.tagAffiche;
+  if (b.portrait && tag && TAGCODE.has(tag) && PORTRAITS.complete) {
+    const n = TAGCODE.get(tag);
+    ctx.drawImage(PORTRAITS, (n % 16) * 32, Math.floor(n / 16) * 32, 32, 32, b.portrait[0], b.portrait[1], 32, 32);
+  }
+  // zone autorisée / dépassement
+  pg.lignes.forEach((l, j) => {
+    const y = b.oy + j * 16;
+    if (j >= b.maxi) { ctx.fillStyle = "rgba(229,83,75,.35)"; ctx.fillRect(b.ox, y - 1, 256 - b.ox, 10); }
+    for (const p of l.places) {
+      const g = glyphe(p.c);
+      const x0 = b.ox + p.x - (p.vwf ? g.decal : 0);
+      for (const [x, yy, idx] of g.px) {
+        const c = PAL[idx];
+        ctx.fillStyle = p.variable ? `rgba(${c[0]},${c[1]},${c[2]},.45)` : `rgb(${c[0]},${c[1]},${c[2]})`;
+        ctx.fillRect(x0 + x, y + yy, 1, 1);
+      }
+    }
+    if (l.trop) { ctx.fillStyle = "rgba(229,83,75,.55)"; ctx.fillRect(b.ox + b.limite, y - 1, 256 - b.ox - b.limite, 10); }
+  });
+  // flèche de fin de page
+  const der = pg.lignes[pg.lignes.length - 1];
+  if (der && !der.menu && FONDS.fleche.complete) {
+    const xf = b.ox + Math.floor((der.fin + 1 + 7) / 8) * 8, yf = b.oy + (pg.lignes.length - 1) * 16;
+    ctx.drawImage(FONDS.fleche, xf, yf);
+  }
+  const zoom = document.createElement("canvas"); zoom.width = 512; zoom.height = 480;
+  const z = zoom.getContext("2d"); z.imageSmoothingEnabled = false; z.drawImage(ecran, 0, 0, 512, 480);
+  const div = document.createElement("div"); div.className = "page";
+  div.innerHTML = `<div class="entete">Page ${numero}/${total} — ${b.nom}${tag ? " — " + tag : ""}</div>`;
+  div.appendChild(zoom); return div;
+}
+
+// ======================================================================================================
+//  Fichiers
+// ======================================================================================================
+let dossier = null;                     // FileSystemDirectoryHandle
+const FICHIERS = { fr1: "dialogues_fr.txt", jap1: "dialogues_jap.txt", fr2: "dialogues2_fr.txt", jap2: "dialogues2_jap.txt" };
+const sources = {};                     // clé -> texte brut
+let suivi = {};                         // "1:M000" -> {s, n}
+let MSGS = [];                          // messages
+let courant = null;
+
+function lireScript(brut) {             // -> {lignes, blocs:[{id, entete, debut, fin, texte}]}
+  const lignes = brut.replace(/\r\n/g, "\n").split("\n"); const blocs = [];
+  for (let i = 0; i < lignes.length; i++) {
+    if (lignes[i].startsWith("@M")) {
+      let j = i + 1; while (j < lignes.length && lignes[j] !== "@@") j++;
+      blocs.push({ id: lignes[i].split(" ")[0].slice(1), entete: lignes[i], debut: i + 1, fin: j, texte: lignes.slice(i + 1, j).join("\n") });
+      i = j;
+    }
+  }
+  return { lignes, blocs, crlf: brut.includes("\r\n") };
+}
+
+function construire() {
+  MSGS = [];
+  for (const bloc of [1, 2]) {
+    const fr = lireScript(sources[bloc === 1 ? "fr1" : "fr2"]);
+    const jp = lireScript(sources[bloc === 1 ? "jap1" : "jap2"]);
+    const jmap = new Map(jp.blocs.map(b => [b.id, b.texte]));
+    let suitePrec = false;
+    for (const b of fr.blocs) {
+      const ptrs = (b.entete.match(/ptr=([0-9,]+)/) || [, ""])[1].split(",").filter(Boolean).map(Number);
+      const m = { bloc, id: b.id, cle: bloc + ":" + b.id, entete: b.entete, ptrs, suite: / suite\b/.test(b.entete),
+                  apresSuite: suitePrec, original: b.texte, texte: b.texte, jap: jmap.get(b.id) || "",
+                  manuel: bloc === 2 && ptrs.some(p => MANUELS.has(p)) };
+      suitePrec = m.suite; m.analyse = analyser(m, m.texte); MSGS.push(m);
+    }
+    sources["struct" + bloc] = fr;
+  }
+}
+
+async function lireFichier(rep, nom) { return await (await (await rep.getFileHandle(nom)).getFile()).text(); }
+
+async function ouvrir() {
+  if (!window.showDirectoryPicker) { document.getElementById("secours").classList.remove("cache"); return; }
+  try { dossier = await window.showDirectoryPicker({ id: "dbz", mode: "readwrite" }); }
+  catch (e) { return; }
+  try {
+    const script = await dossier.getDirectoryHandle("script");
+    for (const [k, n] of Object.entries(FICHIERS)) sources[k] = await lireFichier(script, n);
+    try { const ed = await dossier.getDirectoryHandle("editeur"); suivi = JSON.parse(await lireFichier(ed, "suivi.json")); }
+    catch (e) { suivi = {}; }
+  } catch (e) { alert("Ce dossier ne contient pas script\\dialogues_fr.txt etc. Choisissez le dossier du projet (C:\\DBZRPG1-Claude)."); dossier = null; return; }
+  demarrer();
+}
+
+async function ouvrirFichiers(fichiers) {
+  for (const f of fichiers) {
+    const t = await f.text();
+    for (const [k, n] of Object.entries(FICHIERS)) if (f.name === n) sources[k] = t;
+    if (f.name === "suivi.json") suivi = JSON.parse(t);
+  }
+  const manque = Object.entries(FICHIERS).filter(([k]) => !sources[k]).map(([, n]) => n);
+  if (manque.length) { alert("Il manque : " + manque.join(", ")); return; }
+  demarrer();
+}
+
+function demarrer() {
+  construire();
+  for (const id of ["accueil"]) document.getElementById(id).classList.add("cache");
+  for (const id of ["liste", "centre", "droite"]) document.getElementById(id).classList.remove("cache");
+  document.getElementById("bEnregistrer").disabled = false;
+  remplirCodes(); afficherListe(); choisir(MSGS[0]); majEtat();
+}
+
+function texteFichier(bloc) {
+  const st = sources["struct" + bloc]; const lignes = st.lignes.slice();
+  const parId = new Map(MSGS.filter(m => m.bloc === bloc).map(m => [m.id, m]));
+  for (const b of [...st.blocs].reverse()) lignes.splice(b.debut, b.fin - b.debut, ...parId.get(b.id).texte.split("\n"));
+  const t = lignes.join("\n"); return st.crlf ? t.replace(/\n/g, "\r\n") : t;
+}
+
+async function ecrire(rep, nom, contenu) {
+  const w = await (await rep.getFileHandle(nom, { create: true })).createWritable(); await w.write(contenu); await w.close();
+}
+function telecharger(nom, contenu) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([contenu], { type: "text/plain" }));
+  a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function enregistrer() {
+  if (!MSGS.length) return;
+  const modifs1 = MSGS.some(m => m.bloc === 1 && m.texte !== m.original), modifs2 = MSGS.some(m => m.bloc === 2 && m.texte !== m.original);
+  const t1 = texteFichier(1), t2 = texteFichier(2), js = JSON.stringify(suivi, null, 1);
+  try {
+    if (dossier) {
+      const script = await dossier.getDirectoryHandle("script");
+      if (modifs1) await ecrire(script, FICHIERS.fr1, t1);
+      if (modifs2) await ecrire(script, FICHIERS.fr2, t2);
+      await ecrire(await dossier.getDirectoryHandle("editeur", { create: true }), "suivi.json", js);
+    } else {
+      if (modifs1) telecharger(FICHIERS.fr1, t1);
+      if (modifs2) telecharger(FICHIERS.fr2, t2);
+      telecharger("suivi.json", js);
+    }
+  } catch (e) { alert("Enregistrement impossible : " + e.message); return; }
+  for (const m of MSGS) m.original = m.texte;
+  suiviModifie = false; majEtat(); afficherListe();
+}
+
+// ======================================================================================================
+//  Interface
+// ======================================================================================================
+const $ = id => document.getElementById(id);
+let suiviModifie = false;
+const statut = m => (suivi[m.cle] && suivi[m.cle].s) || "a_traduire";
+const nbErreurs = m => m.analyse.alertes.filter(a => a[0] === "erreur").length;
+
+function majEtat() {
+  const mod = MSGS.filter(m => m.texte !== m.original).length;
+  const oct1 = MSGS.filter(m => m.bloc === 1).reduce((s, m) => s + m.analyse.octets + 1, 0);
+  const oct2 = MSGS.filter(m => m.bloc === 2).reduce((s, m) => s + m.analyse.octets + 1, 0);
+  const e = $("etat");
+  e.textContent = (mod || suiviModifie ? `${mod} message(s) modifié(s), non enregistré(s)` : "Tout est enregistré") +
+    `  ·  bloc 1 : ${oct1}/${D.limite_octets_bloc1} octets  ·  bloc 2 : ${oct2}/${D.limite_octets_bloc2} octets` +
+    (dossier ? "" : "  ·  (mode téléchargement)");
+  e.className = mod || suiviModifie ? "modifie" : "";
+}
+
+function afficherListe() {
+  const fb = $("fBloc").value, fs = $("fStatut").value, ft = $("fTexte").value.trim().toLowerCase();
+  const cont = $("messages"); cont.innerHTML = ""; let n = 0;
+  for (const m of MSGS) {
+    if (fb && String(m.bloc) !== fb) continue;
+    if (fs === "erreur" && !nbErreurs(m)) continue;
+    if (fs === "modifie" && m.texte === m.original) continue;
+    if (fs && !["erreur", "modifie"].includes(fs) && statut(m) !== fs) continue;
+    if (ft && !(m.texte.toLowerCase().includes(ft) || m.jap.includes(ft) || m.id.toLowerCase().includes(ft) ||
+                ((suivi[m.cle] || {}).n || "").toLowerCase().includes(ft))) continue;
+    n++;
+    const d = document.createElement("div"); d.className = "msg" + (m === courant ? " actif" : "");
+    const err = nbErreurs(m);
+    d.innerHTML = `<span class="pastille s-${statut(m)}"></span><span class="id">${m.bloc === 1 ? "B1" : "B2"} ${m.id}</span>` +
+      `<span class="apercu"></span>${err ? `<span class="err" title="erreurs">${err}</span>` : ""}${m.texte !== m.original ? '<span class="mod">●</span>' : ""}`;
+    d.querySelector(".apercu").textContent = m.texte.replace(/\[[^\]]*\]/g, "").replace(/\n/g, " ");
+    d.onclick = () => choisir(m); m.elem = d; cont.appendChild(d);
+  }
+  $("compte").textContent = `${n} message(s) affiché(s) sur ${MSGS.length}`;
+}
+
+function remplirCodes() {
+  const s = $("sCode"); s.innerHTML = "";
+  const speciaux = ["[Pause]", "[Nom]", "[Ennemi]", "[Valeur]", "[Z]", "[!!]", "«", "»", "...", "[FD]"];
+  const g1 = document.createElement("optgroup"); g1.label = "Codes";
+  for (const c of speciaux) if (ENC.has(c) || c === "[Pause]") { const o = document.createElement("option"); o.textContent = c; g1.appendChild(o); }
+  const g2 = document.createElement("optgroup"); g2.label = "Locuteurs (portrait)";
+  for (const t of [...TAGS].sort()) { const o = document.createElement("option"); o.textContent = t; g2.appendChild(o); }
+  s.appendChild(g1); s.appendChild(g2);
+}
+
+function choisir(m) {
+  if (!m) return;
+  if (courant && courant.elem) courant.elem.classList.remove("actif");
+  courant = m; if (m.elem) { m.elem.classList.add("actif"); m.elem.scrollIntoView({ block: "nearest" }); }
+  $("tId").textContent = `Bloc ${m.bloc} — ${m.id}`;
+  $("tInfo").textContent = `pointeurs ${m.ptrs.join(", ")}` + (m.suite ? " · se poursuit dans le message suivant" : "") +
+    (m.apresSuite ? " · suite du message précédent (1re page : 4 lignes)" : "") +
+    (m.manuel ? " · découpé à la main (la mise en page automatique n'y touche pas)" : "");
+  $("jap").textContent = m.jap;
+  $("fr").value = m.texte; $("sStatut").value = statut(m); $("note").value = (suivi[m.cle] || {}).n || "";
+  redessiner();
+}
+
+function redessiner() {
+  if (!courant || !D) return;
+  const a = courant.analyse; const ul = $("alertes"); ul.innerHTML = "";
+  if (!a.alertes.length) { const li = document.createElement("li"); li.className = "ok"; li.textContent = "Aucun problème détecté."; ul.appendChild(li); }
+  for (const [t, txt] of a.alertes) { const li = document.createElement("li"); li.className = t; li.textContent = txt; ul.appendChild(li); }
+  const cont = $("pages"); cont.innerHTML = "";
+  a.pages.forEach((pg, k) => cont.appendChild(dessinerPage(pg, k + 1, a.pages.length)));
+}
+
+function changerTexte(t) {
+  courant.texte = t; courant.analyse = analyser(courant, t); redessiner(); majEtat();
+  if (courant.elem) {
+    const err = nbErreurs(courant); const e = courant.elem.querySelector(".err");
+    if (err) { if (e) e.textContent = err; else courant.elem.insertAdjacentHTML("beforeend", `<span class="err">${err}</span>`); } else if (e) e.remove();
+    if (courant.texte !== courant.original && !courant.elem.querySelector(".mod")) courant.elem.insertAdjacentHTML("beforeend", '<span class="mod">●</span>');
+    courant.elem.querySelector(".apercu").textContent = t.replace(/\[[^\]]*\]/g, "").replace(/\n/g, " ");
+  }
+}
+
+function setSuivi(champ, val) {
+  const s = suivi[courant.cle] || (suivi[courant.cle] = {}); s[champ] = val; suiviModifie = true; majEtat();
+  if (champ === "s" && courant.elem) courant.elem.querySelector(".pastille").className = "pastille s-" + val;
+}
+
+$("bOuvrir").onclick = ouvrir;
+$("bFichiers").onclick = () => $("iFichiers").click();
+$("iFichiers").onchange = e => ouvrirFichiers([...e.target.files]);
+$("bEnregistrer").onclick = enregistrer;
+$("fr").addEventListener("input", e => changerTexte(e.target.value));
+$("note").addEventListener("input", e => setSuivi("n", e.target.value));
+$("sStatut").onchange = e => setSuivi("s", e.target.value);
+$("bAnnuler").onclick = () => { $("fr").value = courant.original; changerTexte(courant.original); };
+$("bDecouper").onclick = () => {
+  const r = decouperAuto(courant, $("fr").value); $("fr").value = r.texte; changerTexte(r.texte);
+  if (r.laissees) alert(`${r.laissees} page(s) laissée(s) telles quelles (menu à choix, alignement avec des espaces ou mot coupé).`);
+};
+$("bInserer").onclick = () => {
+  const ta = $("fr"), c = $("sCode").value, d = ta.selectionStart, f = ta.selectionEnd;
+  ta.value = ta.value.slice(0, d) + c + ta.value.slice(f); ta.selectionStart = ta.selectionEnd = d + c.length; ta.focus(); changerTexte(ta.value);
+};
+for (const id of ["fBloc", "fStatut"]) $(id).onchange = afficherListe;
+$("fTexte").addEventListener("input", afficherListe);
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); enregistrer(); }
+  else if (e.ctrlKey && e.key === "Enter" && courant) { e.preventDefault(); $("bDecouper").click(); }
+  else if (e.altKey && (e.key === "ArrowDown" || e.key === "ArrowUp") && courant) {
+    e.preventDefault(); const vis = MSGS.filter(m => m.elem && m.elem.isConnected);
+    const i = vis.indexOf(courant); choisir(vis[i + (e.key === "ArrowDown" ? 1 : -1)]);
+  }
+});
+window.addEventListener("beforeunload", e => { if (MSGS.some(m => m.texte !== m.original) || suiviModifie) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>

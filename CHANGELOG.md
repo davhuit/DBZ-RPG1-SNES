@@ -17,6 +17,9 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 ## 8 décembre 2026
 
 **Nouvel outil : éditeur visuel des dialogues (`editeur/editeur.html`)** (`6e3b09a` et suivant)
+
+![L'éditeur ouvert sur le premier dialogue (Kame Sennin), avec l'aperçu du jeu à droite](editeur/capture_editeur.png)
+
 - Une page à ouvrir dans le navigateur (Opera, Chrome, Edge) pour traduire les dialogues des blocs 1 et 2 en voyant
   directement le rendu du jeu : japonais en référence, traduction, aperçu de chaque page dans la vraie boîte (police
   du jeu, VWF, portrait de celui qui parle, flèche), alertes (ligne trop longue, trop de lignes, caractère inconnu,

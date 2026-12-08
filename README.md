@@ -112,6 +112,8 @@ La chaîne complète (extraction → vérification → build → test en jeu sou
 
 ## Éditeur visuel des dialogues
 
+![L'éditeur ouvert sur le premier dialogue (Kame Sennin), avec l'aperçu du jeu à droite](editeur/capture_editeur.png)
+
 Ouvrir `editeur/editeur.html` dans le navigateur (Opera, Chrome ou Edge), cliquer sur « Ouvrir le dossier du
 projet » et choisir le dossier qui contient `script/`. Chaque message des blocs 1 et 2 s'affiche avec le japonais,
 la traduction et un aperçu fidèle de la boîte du jeu (police, VWF, portrait) ; les erreurs de mise en page sont

@@ -16,6 +16,16 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 8 décembre 2026
 
+**VWF : plus d'effet bizarre en faisant défiler les cartes** (`d9f1798` et suivant)
+- En faisant défiler les cartes (sur la carte du monde comme en combat), la nouvelle description s'affichait
+  un court instant décalée (2e ligne poussée d'une case, « ! » remplacé par « . ») ou avec des restes de la
+  description précédente quand le nombre de lignes changeait. C'est corrigé. (repéré par Hiei-' ; cause trouvée
+  et corrigée par Claude ; testé à part puis validé par Hiei-')
+- *Technique* : les tuiles VWF partaient en VRAM tout de suite mais la rangée de tilemap seulement 5 images plus
+  tard (envoi du jeu). `vwf.py` : nouvelle routine VWF_QueueMap, qui met dans la file DMA du jeu ($0800), en même
+  temps que les tuiles, 7 rangées de tilemap à partir de la ligne en cours (carte et menus seulement, RAM
+  $1F30/$1F32). Contrôle image par image : 18 passages bancals sur 26 avant, 0 après ; autres écrans identiques.
+
 **Tests des cartes sur la carte du monde (aucune modification du jeu)** (`0d3a85c` et suivant)
 - Cartes de soin utilisées sur un personnage blessé (00 à 04, 08, 14) : elles soignent bien les HP / le KI, comme le
   japonais. « Carte inutile ici !! » ne s'affiche que si le personnage n'a pas besoin de soin. (Claude)

@@ -414,6 +414,7 @@ def vwf(a, vwf_font, largeurs):
     a.LDA(IMM16(0x0000))
     a.STA(LONG(0x7E1F14))
     a.STA(LONG(0x7E1F0A))  # entrée DMA en attente : aucune
+    a.STA(LONG(0x7E1F30))  # (essai) entrée tilemap en attente : aucune
     a.LDA(IMM16(0xFFFF))
     a.STA(LONG(0x7E1F2A))  # (vwf.py) derniere ligne vue : aucune
     a.RTS()
@@ -946,6 +947,67 @@ def vwf(a, vwf_font, largeurs):
     a.LDA(IMM8(0x80))
     a.STA(ABSX(0x0800))  # entrée valide (en dernier)
     a.REP(0x20)
+    a.JMP("VWF_QueueMap")
+
+    #----------------------------------------------------------------------
+    # ESSAI (8/12) : la ligne de tilemap de la ligne en cours part en VRAM dans la MEME image que ses tuiles.
+    # Avant : les tuiles arrivaient tout de suite, la tilemap 5 images plus tard (envoi du jeu) -> pendant ce temps
+    # l'ancienne tilemap montrait les nouvelles lettres decalees (ecran des cartes, description qui change).
+    # Seulement carte/menus ($1F24 <> 0 : tilemap $2C00 du jeu, renvoyee en $6C00 par VWF_Remap).
+    # RAM : $1F30 = entree de file reservee, $1F32 = debut de rangee (octets) dans $7E:3000.
+    # (v2) on envoie 7 rangees a partir de la ligne en cours (cas d'une description plus courte que la precedente).
+    #----------------------------------------------------------------------
+    a.label("VWF_QueueMap")
+    a.LDA(ABS(0x1F24))
+    a.BEQ("QM_End")
+    a.LDA(ABS(0x1F04))
+    a.AND(IMM16(0xFFC0))
+    a.STA(ABS(0x1F32))
+    a.LDX(ABS(0x1F30))
+    a.SEP(0x20)
+    a.LDA(ABSX(0x0800))
+    a.REP(0x20)
+    a.BPL("QM_New")
+    a.LDA(ABSX(0x0803))
+    a.SEC()
+    a.SBC(IMM16(0x3000))
+    a.CMP(ABS(0x1F32))
+    a.BEQ("QM_End")
+    a.label("QM_New")
+    a.SEP(0x20)
+    a.JSL(0x008711)  # X = place libre dans la file
+    a.JSL(0x008724)
+    a.REP(0x20)
+    a.STX(ABS(0x1F30))
+    a.SEP(0x20)
+    a.STZ(ABSX(0x0800))
+    a.REP(0x20)
+    a.LDA(ABS(0x1F32))
+    a.LSR()
+    a.CLC()
+    a.ADC(IMM16(0x2C00))
+    a.STA(ABSX(0x0801))  # VRAM (mot) de la rangee dans la tilemap $2C00 (-> $6C00)
+    a.LDA(ABS(0x1F32))
+    a.CLC()
+    a.ADC(IMM16(0x3000))
+    a.STA(ABSX(0x0803))  # source $7E:3000 + rangee
+    # 7 rangees a partir de la ligne en cours (ligne + les suivantes, meme effacees : description de 3 lignes
+    # remplacee par une de 2 -> la 3e rangee, videe, part aussi), sans depasser la fin du tampon ($0800 octets)
+    a.LDA(IMM16(0x0800))
+    a.SEC()
+    a.SBC(ABS(0x1F32))
+    a.CMP(IMM16(0x01C0))
+    a.BCC("QM_Size")
+    a.LDA(IMM16(0x01C0))
+    a.label("QM_Size")
+    a.STA(ABSX(0x0806))
+    a.SEP(0x20)
+    a.LDA(IMM8(0x7E))
+    a.STA(ABSX(0x0805))
+    a.LDA(IMM8(0x80))
+    a.STA(ABSX(0x0800))
+    a.REP(0x20)
+    a.label("QM_End")
     a.RTS()
 
     #----------------------------------------------------------------------

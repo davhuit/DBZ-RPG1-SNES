@@ -21,7 +21,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 ![Avant / après : « Vous obtenez 40 zenis pour acheter des cartes ! »](captures/M365_zenis_avant_apres.png)
 
 - Au début du jeu, « Vous obtenez 40 zenis pour acheter des cartes ! » : le « 40 » s'affichait une fraction de
-  seconde puis disparaissait, laissant un trou (pas de souci sur la ROM japonaise). (trouvé par Hiei- ; Claude)
+  seconde puis disparaissait, laissant un trou (pas de souci sur la ROM japonaise). (signalé par Hiei-)
 - Cause : les nombres et noms insérés dans un texte ([Valeur], [Nom], [Ennemi]) n'étaient pas gérés par la police à
   largeur variable ; la suite du texte était dessinée par-dessus. Ils passent maintenant par la VWF, comme les
   autres lettres (dialogues de la carte et scènes ; en combat, rien ne change). (Claude)

@@ -10,6 +10,10 @@ produit `out/DBZ-FR.sfc` (ROM étendue à 2 Mo).
 
 ## Avancement
 
+**Traduction des dialogues** (blocs 1 et 2, d'après l'éditeur visuel, mis à jour au fil des traductions) :
+
+![Avancement de la traduction](captures/avancement_traduction.png)
+
 La chaîne complète (extraction → vérification → build → test en jeu sous Mesen-S) fonctionne.
 
 **Fait**

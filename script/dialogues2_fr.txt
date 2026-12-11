@@ -38,21 +38,21 @@ Augmente de 50% les
 @@
 
 @M007 0x39474 ptr=007
-Bloque l'attaque
-des ennemis pendant
-un tour.
+Empêche un ennemi
+d'attaquer pendant
+un tour complet !
 @@
 
 @M008 0x3949D ptr=008
 Restaure tous
-les [H][P]/[K][I] d'un
+les [H][P] et [K][I] d'un
 personnage !
 @@
 
 @M009 0x394C8 ptr=009
-Un personnage peut
-attaquer tous les
-ennemis en un tour !
+Permet d'attaquer
+tous les ennemis
+pendant un tour !
 @@
 
 @M010 0x394F0 ptr=010
@@ -74,14 +74,15 @@ en «technique».
 @@
 
 @M013 0x3956C ptr=013
-Remplace toutes les
-cartes de combat !
+Remplace toutes
+les cartes de combat
+par des nouvelles !
 @@
 
 @M014 0x39592 ptr=014
 Restaure tous
-les [H][P]/[K][I] de tout
-le groupe !
+les [H][P] et [K][I] de
+tout le groupe !
 @@
 
 @M015 0x395BB ptr=015
@@ -96,8 +97,8 @@ ses capacités !
 @@
 
 @M017 0x39604 ptr=017
-Repère l'ennemi
-avant lui, sonde ses
+Repère l'ennemi avant
+lui et sonde ses
 pouvoirs et cartes !
 @@
 
@@ -112,50 +113,50 @@ battre avec vous !
 @@
 
 @M020 0x39674 ptr=020
-Son Gohan se
-transforme en
-singe géant !
+Son Gohan
+se transforme
+en singe géant !
 @@
 
 @M021 0x39691 ptr=021
-Annule
-temporairement les
-combats aléatoires !
+Il sera plus difficile
+de croiser des
+ennemis !
 @@
 
 @M022 0x396A3 ptr=022
-Ramène en lieu sûr
-ou permet de sortir
-d'une grotte.
+Grotte : Retour au
+début. Dehors : Amène
+chez Bulma (Soins).
 @@
 
 @M023 0x396CF ptr=023
-Permet de localiser
+Aide à trouver
 les Dragon Balls !
 @@
 
 @M024 0x396EA ptr=024
 Cette grenouille
-peut prendre
-la place d'un autre.
+prend les coups
+à la place d'un allié !
 @@
 
 @M025 0x39708 ptr=025
-Echange l'attaque
+Inverse l'attaque
 et la défense des
-cartes de combat.
+cartes de combat !
 @@
 
 @M026 0x3972E ptr=026
-Son Gohan va libérer
+Gohan va libérer
 sa force cachée
 pour t'aider !
 @@
 
 @M027 0x3974D ptr=027,028
 Une carte de combat
-devient [K][I], étoiles
-et kanji à [Z] !
+devient une carte [K][I],
+étoiles/kanji à[Z] !
 @@
 
 @M028 0x3977D ptr=029
@@ -180,9 +181,9 @@ un truc pareil ?
 @@
 
 @M032 0x39806 ptr=040
-Dende soigne alors
-un des guerriers
-[Z].[FD]
+A ce moment-là,
+Dende a soigné l'un
+des Guerriers [Z].[FD]
 @@
 
 @M033 0x39825 ptr=033,034,035,036,037,038,039
@@ -1704,18 +1705,17 @@ qui l'as tué... »
 @@
 
 @M308 0x3B858 ptr=329
-« Je ne te
-pardonnerai pas[!!]
-Jamais[!!][!!] »
+Je ne te pardonnerai
+jamais... Jamais [!!][!!]
 @@
 
 @M309 0x3B872 ptr=330
-« Freeezaaaaa[!!][!!] »
+  Freeezeeeer [!!][!!]
 @@
 
 @M310 0x3B884 ptr=331
-« Je suis le Super
-Saiyan Son Goku[!!][!!] »
+Je suis Son Gokû,
+le Super Saiyajin [!!][!!]
 @@
 
 @M311 0x3B8A5 ptr=332
@@ -2587,36 +2587,36 @@ direction !
 
 @M466 0x3D342 ptr=539,540
  
-       « Ghourd ! » 
+         Ghourd !  
 @@
 
 @M467 0x3D354 ptr=541
  
-       « Reacum ! » 
+         Reacum !    
 @@
 
 @M468 0x3D367 ptr=542
  
-       « Butta ! » 
+         Butta !  
 @@
 
 @M469 0x3D379 ptr=543
  
-       « Jeese ! » 
+         Jeese !  
 @@
 
 @M470 0x3D38B ptr=544
  
-       « Ginyû[!!] » 
+         Ginyû[!!]   
 @@
 
 @M471 0x3D39E ptr=545
 Vous ne possédez pas encore
-de cartes !
+de carte d'aide.
 @@
 
 @M472 0x3D3B2 ptr=546
-   ... ?
+   ...... ?
 @@
 
 @M473 0x3D3BC ptr=547,556,558
@@ -2734,30 +2734,28 @@ Gohan :
 @@
 
 @M483 0x3D6DF ptr=561
-« A... A...
-Atchoum ! »[FD]
+A... A... Atchoum ![FD]
 @@
 
 @M484 0x3D6F6 ptr=562
-« Courage ! »
-dit Lunch.
+« Courage ! » dit Lunch.
 @@
 
 @M485 0x3D711 ptr=563
-Je suis prêt !
-Je les affronte
-tous ensemble ![FD]
+Je suis gonflé à bloc !
+Je vais vous affronter tous
+en même temps ![FD]
 @@
 
 @M486 0x3D735 ptr=564
 Bien !
-Fuite réussie !
+Vous avez réussi à fuir !
 @@
 
 @M487 0x3D74B ptr=565
-Fuite ratée !
-Les cartes perdent
-de la puissance !
+Vous avez raté votre fuite !
+Les cartes de combat
+perdent de la puissance !
 @@
 
 @M488 0x3D76F ptr=566
@@ -2767,8 +2765,7 @@ d'un coup !
 @@
 
 @M489 0x3D786 ptr=567
-Tu n'as pas
-encore de carte
-d'aide
+Vous ne possédez pas encore
+de carte d'aide.
 @@
 

@@ -71,21 +71,23 @@ normale...
 @@
 
 @M009 0x30522 ptr=009
-[Son Goku A]«Waouh ! Mon corps est si
-léger ! C'est comme si
-j'étais absent ! Allez,
-c'est parti !»
+[Son Goku A]Waouh [!!] Mon corps est
+si léger [!!] C'est comme si
+je n'en avais plus [!!]
+Bien ! Je vais réussir !!
 @@
 
 @M010 0x30565 ptr=010
-[Kaio A]«Si tu t'y prends mal, tu
-arriveras trop tard au
-combat final et tes alliés
-seront anéantis...»[Pause][Kaio A]«Pour l'éviter, finis ton
-entraînement le plus vite
-possible.»[Pause][Kaio A]«Allons-y ! D'abord,
-l'entraînement à la
-gravité ! Sois prêt !»
+[Kaio A]Si tu t'y prends mal,
+tu risques d'arriver trop
+tard pour le combat et
+tous tes alliés pourraient
+être déjà anéantis...[Pause][Kaio A]Pour éviter cela, tu dois
+terminer l'entraînement
+au plus vite.[Pause][Kaio A]Nous allons commencer
+par l'entraînement à la
+gravité ! Applique-toi
+bien !
 @@
 
 @M011 0x305D9 ptr=011,012

@@ -16,6 +16,12 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 11 décembre 2026
 
+**Suite de la traduction** (`b16406d`)
+- Bloc 1 : M009 et M010 traduits. Bloc 2 : descriptions de cartes revues (M007-M009, M013, M014, M017, M020-M027),
+  M032, Freeza et Goku Super Saiyajin (M308-M310), noms des Ginyu (M466-M470), messages de combat et de cartes
+  (M471, M472, M483-M487, M489). (Hiei-)
+- *Technique* : `script/dialogues_fr.txt`, `script/dialogues2_fr.txt`.
+
 **Traduction des premiers dialogues, éditeur : copier le japonais et passer au message suivant** (`7f6dda8`)
 - Premiers dialogues du bloc 1 traduits (M000 à M008 : Kame Sennin, Bulma, Krilin...), à la place de la traduction
   automatique de test. (Hiei-)

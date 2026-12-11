@@ -16,6 +16,46 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 11 décembre 2026
 
+**Polunga en combat : liste des trois vœux corrigée, description retraduite** (`b8cd4ce`)
+
+![Japonais / avant / après : la liste des vœux de Polunga en combat](captures/M482_polunga_avant_apres.png)
+
+- Carte Polunga utilisée en combat : la liste des trois vœux (message M482, dont on ne savait pas où il s'affichait)
+  avait sa 4e ligne écrite par-dessus la 1re. Cette boîte est en haut de l'écran, où la police à largeur variable a
+  peu de place : le texte est raccourci à 3 lignes, « 1. Cartes [Z] + Techs / 2. Allié : NV +1 / 3. HP ennemis /2 ».
+  Les trois choix testés : cartes transformées, un allié gagne un niveau, HP des ennemis divisés par 2. (texte :
+  Hiei- ; cause trouvée et tests : Claude)
+- Description de la carte Polunga plus fidèle au japonais : « Polunga exaucera / trois de tes voeux ! » (avant
+  « Exauce trois voeux ! », raccourci à cause de l'ancien hack). (Hiei-, sur proposition de Claude)
+- *Technique* : `script/dialogues2_fr.txt` (M482 ptr 560, M015 ptr 15 ajouté à `MANUELS` dans `bloc2.py`). Boîtes du
+  haut de l'écran : tuiles VWF `$48`-`$7F`, une nouvelle ligne ne démarre que si la tuile courante est < `$65`, sinon
+  la VWF repart de `$48` et écrase la 1re ligne -> lignes 1 + 2 = 26 tuiles maximum (~200 px). Si d'autres cas
+  apparaissent au bêta-test, une correction dans la VWF (mesure de la ligne avant de la placer) est possible.
+
+**Tests des 40 cartes en combat (aucune modification du jeu)** (`b8cd4ce`)
+
+![« Utiliser » sur les 40 cartes en combat](captures/combat_utiliser_40_cartes.png)
+
+![« Jeter » sur les 40 cartes en combat](captures/combat_jeter_40_cartes.png)
+
+- Les 40 cartes testées une par une en combat (sauvegarde fournie par Hiei-), « Utiliser » puis « Jeter ». Les cas
+  curieux sont identiques au japonais : Vegeta (19) lance une animation, Envol (22) ne fait rien, les étoiles (33 à
+  35) donnent un écran noir, et en combat toutes les cartes proposent « Le jeter ? Oui / Non » (même le Radar et les
+  étoiles). Seul problème trouvé : la liste des vœux de Polunga (ci-dessus). (Claude)
+
+**Tests des 40 cartes en intérieur (caverne, aucune modification du jeu)** (`b8cd4ce`)
+- Les 40 cartes testées une par une dans une caverne, avec « Utiliser » puis « Jeter » : même comportement que sur la
+  carte du monde, rien à corriger. Envol (22) fait bien sortir de la grotte, Radar (23) s'affiche ; les cartes
+  « Impossible à jeter !! » sont les mêmes (23, 24, 26, 27, 31, 32, 33-39). Le cadre de description coupé en bas de
+  l'écran est pareil en japonais. (sauvegarde fournie par Hiei- ; tests : Claude)
+
+![« Utiliser » sur les 40 cartes en caverne](captures/caverne_utiliser_40_cartes.png)
+
+![« Jeter » sur les 40 cartes en caverne](captures/caverne_jeter_40_cartes.png)
+
+- *Technique* : cartes mises en mémoire à l'émulateur (liste en `$7E:0100`, 2 octets par carte, nombre de cartes
+  en `$7E:01B2`).
+
 **Correction : le nombre de zénis disparaissait du premier dialogue** (`fbad869`)
 
 ![Avant / après : « Vous obtenez 40 zenis pour acheter des cartes ! »](captures/M365_zenis_avant_apres.png)

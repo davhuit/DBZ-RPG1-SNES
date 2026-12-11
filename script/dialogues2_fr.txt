@@ -85,7 +85,8 @@ le groupe !
 @@
 
 @M015 0x395BB ptr=015
-Exauce trois voeux !
+Polunga exaucera
+trois de tes voeux !
 @@
 
 @M016 0x395D7 ptr=016
@@ -2727,9 +2728,8 @@ Gohan :
 @@
 
 @M482 0x3D690 ptr=560
-1. Cartes en [Z] et
-   techniques.
-2. Allié : niveau +1
+1. Cartes [Z] + Techs
+2. Allié : [N][V] +1
 3. [H][P] ennemis /2
 @@
 

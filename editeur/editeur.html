@@ -42,6 +42,11 @@
   .titre { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   .titre b { font-size:16px; } .titre .info { color:var(--doux); font-size:12.5px; }
   label.petit { color:var(--doux); font-size:12px; display:block; margin-bottom:3px; }
+  .japboite { position:relative; }
+  #bCopier { position:absolute; top:6px; right:6px; padding:5px 6px; line-height:0; background:transparent; border:1px solid transparent; }
+  #bCopier:hover { border-color:var(--bord); background:#2a3150; }
+  #bCopier svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; }
+  .nav { padding:6px 12px; font-size:16px; }
   pre.jap { margin:0; padding:8px 10px; background:#20263a; border:1px solid var(--bord); border-radius:6px;
             white-space:pre-wrap; font:15px/1.5 "Meiryo", "Yu Gothic", sans-serif; }
   textarea { width:100%; font:15px/1.55 Consolas, "Courier New", monospace; background:#141824; color:var(--texte);
@@ -106,7 +111,7 @@
 
   <section id="centre" class="cache">
     <div class="titre"><b id="tId"></b><span class="info" id="tInfo"></span></div>
-    <div><label class="petit">Japonais (référence)</label><pre class="jap" id="jap"></pre></div>
+    <div><label class="petit">Japonais (référence)</label><div class="japboite"><pre class="jap" id="jap"></pre><button id="bCopier" title="Copier le texte japonais"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div></div>
     <div>
       <label class="petit">Traduction (un retour à la ligne = une ligne dans le jeu ; [Pause] = page suivante, qui commence toujours sur une nouvelle ligne)</label>
       <textarea id="fr" spellcheck="true" lang="fr"></textarea>
@@ -114,7 +119,7 @@
     <div class="outils">
       <button id="bDecouper" title="Ctrl+Entrée">Découper automatiquement</button>
       <button id="bAnnuler">Revenir au texte enregistré</button>
-      <select id="sCode"></select><button id="bInserer">Insérer</button>
+      <select id="sCode"></select><button id="bInserer">Insérer</button><button id="bPrec" class="nav" title="Message précédent (Alt+↑)">◀</button><button id="bSuiv" class="nav" title="Message suivant (Alt+↓)">▶</button>
       <span style="flex:1"></span>
       <label class="petit" style="margin:0">Statut</label>
       <select id="sStatut"><option value="a_traduire">À traduire</option><option value="traduit">Traduit</option></select>
@@ -621,10 +626,28 @@ document.addEventListener("keydown", e => {
   if (e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); enregistrer(); }
   else if (e.ctrlKey && e.key === "Enter" && courant) { e.preventDefault(); $("bDecouper").click(); }
   else if (e.altKey && (e.key === "ArrowDown" || e.key === "ArrowUp") && courant) {
-    e.preventDefault(); const vis = MSGS.filter(m => m.elem && m.elem.isConnected);
-    const i = vis.indexOf(courant); choisir(vis[i + (e.key === "ArrowDown" ? 1 : -1)]);
+    e.preventDefault(); naviguer(e.key === "ArrowDown" ? 1 : -1);
   }
 });
+// Message précédent / suivant (dans la liste affichée, filtres compris)
+function naviguer(sens) {
+  if (!courant) return;
+  const vis = MSGS.filter(m => m.elem && m.elem.isConnected);
+  const i = vis.indexOf(courant); choisir(vis[i + sens]);
+}
+$("bPrec").onclick = () => naviguer(-1);
+$("bSuiv").onclick = () => naviguer(1);
+// Copier le texte japonais en un clic
+$("bCopier").onclick = async () => {
+  if (!courant) return;
+  const t = courant.jap; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const z = document.createElement("textarea"); z.value = t; document.body.appendChild(z); z.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {} z.remove();
+  }
+  const b = $("bCopier"), avant = b.innerHTML; b.textContent = ok ? "✓" : "✗"; b.style.lineHeight = "18px";
+  setTimeout(() => { b.innerHTML = avant; b.style.lineHeight = ""; }, 900);
+};
 window.addEventListener("beforeunload", e => { if (MSGS.some(m => m.texte !== m.original) || suiviModifie) { e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>

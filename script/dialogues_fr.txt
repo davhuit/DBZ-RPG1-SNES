@@ -3,64 +3,71 @@
 # Chaque retour a la ligne du texte = un octet FF. [$XX] = octet brut.
 
 @M000 0x302DC ptr=000
-[Kame Sennin]«Ho ho ! Vous deux, en
-équipe... Avec ça, vous
-pourriez bien
-l'emporter !»[Pause][Kame Sennin]«Allez, donnez-vous à
-fond ! Surtout, ne mourez
-pas !»
+[Kame Sennin]Je n'aurai jamais imaginé
+vous voir faire équipe...
+A deux, vous pourrez
+peut-être gagner.[Pause][Kame Sennin]Donnez votre maximum !
+Et ne vous avisez pas
+de mourir !
 @@
 
 @M001 0x3032F ptr=001
-[Bulma]«Gohan avait une Dragon
-Ball sur son chapeau, non ?
-Avec le Dragon Radar, on
-peut la repérer ?»
+[Bulma]Gohan a une Dragon Ball
+sur son chapeau, non ?
+Avec le Dragon Radar,
+vous pourrez savoir
+où il se trouve !
 @@
 
 @M002 0x30370 ptr=002
-[Kulilin A]«Moi, je ne serais pas très
-utile à Goku et aux
-autres...»[Pause][Kulilin A]«Goku ! Ne meurs pas !»
+[Kulilin A]Même si je venais avec
+vous, je ne vous serai
+d'aucune utilité...[Pause][Kulilin A]Ne meurs pas, Gokû [!!]
 @@
 
 @M003 0x303A2 ptr=003
-[Kulilin A]«Euh... enfin... Pic... Piccolo
-aussi, d'accord ?»[Pause][Kulilin A]«Tiens, prends ça !»
+[Kulilin A]Euh... je veux dire...
+Toi aussi, Piccolo, hein ![Pause][Kulilin A]Tenez, prenez ceci.
 @@
 
 @M004 0x303CC ptr=004
-[Piccolo A]«......»
+[Piccolo A]............
 @@
 
 @M005 0x303D8 ptr=005
-[Son Goku A]«Oh ! Mister Popo !»[Pause][Mister Popo]«Son Goku ! Piccolo !
-Attention !»[Pause][Saibaman C]«Guii guii ! Gui gui gui gui...»[Pause][Piccolo A]«Sales monstres... Je vais
-vous réduire en
-miettes !!»
+[Son Goku A]Oh ! Mister Popo ![Pause][Mister Popo]Son Goku ! Piccolo !
+Soyez prudents ![Pause][Saibaman C]Gigii gigigigi...[Pause][Piccolo A]Bande de monstres...
+Je vais vous réduire
+en miettes [!!]
 @@
 
 @M006 0x3042F ptr=006
-[Mister Popo]«J'avais un message de
-Dieu, mais ces types m'ont
-capturé. Merci de votre
-aide.»[Pause][Mister Popo]«Dieu dit que Gohan
-possède un pouvoir énorme
-en lui.»
+[Mister Popo]Je suis venu vous amener
+un message de Dieu, mais
+ils m'ont capturé... Je vous
+remercie de m'avoir sauvé.[Pause][Mister Popo]Dieu a dit que Gohan
+possède une puissance
+incroyable en lui.
 @@
 
 @M007 0x3048D ptr=007
-[Mister Popo]«S'il l'utilise bien, il battra
-même ce Saiyan.»[Pause][Mister Popo]«Ah oui ! Dieu vous a donné
-ceci. Il sera utile contre
-les Saiyans.»
+[Mister Popo]S'il réussissait à utiliser
+cette puissance,
+il pourrait même être
+en mesure de vaincre
+ce Saiyajin.[Pause][Mister Popo]Ah oui, Dieu m'a aussi dit
+de vous donner ceci.
+Cela vous aidera à vaincre
+le Saiyajin.
 @@
 
 @M008 0x304DE ptr=008
-[Son Goku A]«Bon, l'entraînement est
-fini ! Je vais me reposer le
-dernier jour.»[Pause][Son Goku A]«Et je dois me réhabituer
-à la gravité normale...»
+[Son Goku A]Bien, l'entraînement est
+terminé ! Je vais utiliser
+le dernier jour restant
+pour bien me reposer.[Pause][Son Goku A]Et puis, il faut que je
+me réhabitue à la gravité
+normale...
 @@
 
 @M009 0x30522 ptr=009

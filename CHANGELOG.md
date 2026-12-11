@@ -16,6 +16,16 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 11 décembre 2026
 
+**Traduction des premiers dialogues, éditeur : copier le japonais et passer au message suivant** (`7f6dda8`)
+- Premiers dialogues du bloc 1 traduits (M000 à M008 : Kame Sennin, Bulma, Krilin...), à la place de la traduction
+  automatique de test. (Hiei-)
+- Éditeur visuel : un bouton à droite du texte japonais le copie d'un clic, et deux flèches ◀ ▶ à droite de « Insérer »
+  passent au message précédent ou suivant (comme Alt+↑ / Alt+↓, en suivant les filtres de la liste). (demandé par
+  Hiei- ; Claude)
+- *Technique* : `script/dialogues_fr.txt` ; `editeur/editeur.html` (bouton `#bCopier` : presse-papier, avec repli
+  sur `execCommand` ; `#bPrec` / `#bSuiv` -> `naviguer()`). Vérifié dans Chromium : copie identique au texte japonais,
+  navigation OK, aucune erreur JavaScript.
+
 **Polunga en combat : liste des trois vœux corrigée, description retraduite** (`b8cd4ce`)
 
 ![Japonais / avant / après : la liste des vœux de Polunga en combat](captures/M482_polunga_avant_apres.png)

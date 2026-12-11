@@ -248,6 +248,14 @@ def vwf(a, vwf_font, largeurs):
     a.JSL("VWF_Glyph")  # "Original 9F00307E E8 A924 9F00307E"
     a.BRA_raw(0x05)  # -> $01D00B
 
+    # CORRECTION (11/12) : les textes inseres ([Valeur] F8, [Nom] FB, [Ennemi] FA...) sont recopies en $7E:1600 puis
+    # ecrits un caractere a la fois par la routine $01:CEC6, en largeur fixe, sans passer par $01:D000. La VWF
+    # n'avancait donc pas pendant ces caracteres : le texte suivant etait dessine par-dessus (ex. M365 « Vous obtenez
+    # 40 zenis » : le 40 disparaissait aussitot). Memes octets qu'en $01:D000 -> meme accroche VWF_Glyph.
+    a.org(0x01CEDB)  # caractère d'un texte inséré ($1600) dans la tilemap
+    a.JSL("VWF_Glyph")  # "Original 9F00307E E8 A924 9F00307E"
+    a.BRA_raw(0x05)  # -> $01CEE6
+
     a.org(0x01CFBD)  # caractère $01 (espace)
     a.JSL("VWF_Space")  # "Original E8 220BD001"
     a.NOP()
@@ -1079,7 +1087,8 @@ def appliquer(rom, police, reglages_chemin=os.path.join("blocs", "largeurs_vwf.t
 
 # Octets d'origine a chaque accroche (verifies avant d'ecrire)
 ACCROCHES = {
-    0x01D000: bytes.fromhex("9F00307E E8 A924 9F00307E"), 0x01CFBD: bytes.fromhex("E8 220BD001"),
+    0x01D000: bytes.fromhex("9F00307E E8 A924 9F00307E"),
+    0x01CEDB: bytes.fromhex("9F00307E E8 A924 9F00307E"), 0x01CFBD: bytes.fromhex("E8 220BD001"),
     0x01D07C: bytes.fromhex("DA 38 E9C8"), 0x01D03F: bytes.fromhex("8E2807 ADD101"),
     0x01D053: bytes.fromhex("8E2807 EE1D07"), 0x008380: bytes.fromhex("BD0108 8D1621"),
     0x008EE5: bytes.fromhex("A92C 8D0921"), 0x009494: bytes.fromhex("A92C 8D0921"),

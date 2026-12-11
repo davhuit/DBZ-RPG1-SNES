@@ -16,6 +16,19 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 11 décembre 2026
 
+**Correction : le nombre de zénis disparaissait du premier dialogue** (`fbad869`)
+
+![Avant / après : « Vous obtenez 40 zenis pour acheter des cartes ! »](captures/M365_zenis_avant_apres.png)
+
+- Au début du jeu, « Vous obtenez 40 zenis pour acheter des cartes ! » : le « 40 » s'affichait une fraction de
+  seconde puis disparaissait, laissant un trou (pas de souci sur la ROM japonaise). (trouvé par Hiei- ; Claude)
+- Cause : les nombres et noms insérés dans un texte ([Valeur], [Nom], [Ennemi]) n'étaient pas gérés par la police à
+  largeur variable ; la suite du texte était dessinée par-dessus. Ils passent maintenant par la VWF, comme les
+  autres lettres (dialogues de la carte et scènes ; en combat, rien ne change). (Claude)
+- *Technique* : `vwf.py`, nouvelle accroche en `$01:CEDB` (routine `$01:CEC6` qui écrit le texte inséré de
+  `$7E:1600` dans la tilemap, mêmes octets qu'en `$01:D000`) -> `VWF_Glyph` ; 19 accroches. Vérifié à l'émulateur
+  (M365 forcé, puis un combat complet sans régression).
+
 **La police française des dialogues en image** (`790d52a`)
 - Nouvelle image `blocs/police_dialogues_fr.bmp` : toute la police FR des dialogues (lettres, accents, chiffres,
   icônes), pour la consulter ou la réutiliser ailleurs. (demandé par Hiei- ; Claude)

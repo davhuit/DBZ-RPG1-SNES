@@ -18,7 +18,7 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 **Avancement de la traduction dans le README** (`98a6d83`)
 
-![Avancement de la traduction : 8,2 % traduit (65 messages sur 791)](captures/avancement_traduction.png)
+![Avancement de la traduction : 8,2 % traduit (65 messages sur 791)](captures/avancement_2026-12-12.png)
 
 - Le README affiche la barre d'avancement de l'éditeur (8,2 % traduit : 65 messages sur 791), mise à jour à chaque
   nouvelle série de traductions. (Hiei- ; Claude)

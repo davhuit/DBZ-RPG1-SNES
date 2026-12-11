@@ -196,6 +196,7 @@ Sous Windows, avec Python (`py`) : placer la ROM japonaise à la racine, puis la
 |---|---|
 | `font_decompresse_fr_v2.bin` | Police FR décompressée (384 glyphes 8×16, 1 bpp), insérée par `build.py`. |
 | `font.bin` | Police japonaise décompressée (référence). |
+| `blocs/police_dialogues_fr.bmp` | Police FR des dialogues en image (128×192, 384 tuiles 8×8 sur 16 colonnes, n° de tuile = code de la table ; « ! » CC en tuile 0x151) ; palette 8 bits = valeurs 2bpp (1 fond, 3 encre, 2 gris, 0 noir). Pour consulter ou réutiliser la police : pas lue par le build. |
 | `blocs/police_intro_jap.bin` | Police de l'intro d'origine, décompressée (référence). |
 | `blocs/police_intro_fr.bin` | Police française de l'intro, décompressée et modifiable ; recompressée et insérée par le build. |
 | `blocs/titre_jaune_jap.bmp`, `blocs/titre_jaune_jap.bin` | Titre jaune 超サイヤ伝説 d'origine (image 160×40 et bloc décompressé, référence). |

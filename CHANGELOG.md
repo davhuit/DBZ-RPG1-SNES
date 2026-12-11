@@ -14,6 +14,15 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ---
 
+## 11 décembre 2026
+
+**La police française des dialogues en image** (`790d52a`)
+- Nouvelle image `blocs/police_dialogues_fr.bmp` : toute la police FR des dialogues (lettres, accents, chiffres,
+  icônes), pour la consulter ou la réutiliser ailleurs. (demandé par Hiei- ; Claude)
+- *Technique* : BMP 8 bits 128×192 tirée de `font_decompresse_fr_v2.bin` (384 tuiles 2bpp 8×8, 16 par ligne,
+  n° de tuile = code de `table_fr.tbl`, « ! » CC dessiné en tuile 0x151) ; index de palette = valeur du pixel
+  (1 fond, 3 encre, 2 gris, 0 noir). Pas utilisée par le build.
+
 ## 8 décembre 2026
 
 **Deux messages de combat recoupés** (`7859dd5`)

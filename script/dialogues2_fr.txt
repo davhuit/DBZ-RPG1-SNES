@@ -372,8 +372,8 @@ de [Nom] ![FD]
 @@
 
 @M068 0x39A99 ptr=075
-[Ennemi] n'a pas pu
-attaquer ![FD]
+[Ennemi] n'a pas
+pu attaquer ![FD]
 @@
 
 @M069 0x39AAF ptr=076
@@ -398,8 +398,8 @@ Power Ball de
 
 @M073 0x39AEF ptr=080
 Comment ?![Pause][Nom] s'est
-transformé en singe
-géant ![FD]
+transformé en
+singe géant ![FD]
 @@
 
 @M074 0x39B13 ptr=081
@@ -408,8 +408,8 @@ Youkaieki de
 @@
 
 @M075 0x39B20 ptr=082
-[Nom] lance une
-attaque
+[Nom] lance
+une attaque
 désespérée ![FD]
 @@
 
@@ -429,7 +429,7 @@ de [Nom] ![FD]
 @@
 
 @M079 0x39B6E ptr=086
-Double Attack de
+Double attaque de
 [Nom] ![FD]
 @@
 
@@ -449,12 +449,12 @@ de [Nom] ![FD]
 @@
 
 @M083 0x39BC6 ptr=090
-[Ennemi] n'a pas pu
-bouger ![FD]
+[Ennemi] n'a pas
+pu bouger ![FD]
 @@
 
 @M084 0x39BDC ptr=091
-Psychokinesis de
+Psychokinésie de
 [Nom] ![FD]
 @@
 
@@ -479,7 +479,7 @@ Mach Attack de
 @@
 
 @M089 0x39C42 ptr=096
-PurpleCometCrusher
+Purple Comet Crusher
 de Butta et Jeese ![FD]
 @@
 
@@ -615,9 +615,9 @@ Protector de
 @@
 
 @M115 0x39EA5 ptr=122
-La défense de
-[Nom] a
-augmenté ![FD]
+La défense
+de [Nom]
+a augmenté ![FD]
 @@
 
 @M116 0x39EBB ptr=123
@@ -631,8 +631,8 @@ Vaccum Ha de
 @@
 
 @M118 0x39EDE ptr=125
-[K][I] de [Ennemi] a
-diminué de [Valeur] ![FD]
+Le [K][I] de [Ennemi]
+a diminué de [Valeur] ![FD]
 @@
 
 @M119 0x39EF6 ptr=126
@@ -642,12 +642,12 @@ diminué de [Valeur] ![FD]
 @@
 
 @M120 0x39F0B ptr=127
-[Nom] n'a pas pu
-attaquer ![FD]
+[Nom] n'a pas
+pu attaquer ![FD]
 @@
 
 @M121 0x39F21 ptr=128
-Psycho Beam de
+Rayon psychique de
 [Nom] ![FD]
 @@
 
@@ -657,7 +657,7 @@ Contre-attaque de
 @@
 
 @M123 0x39F3B ptr=130
-[!!][!!][!!][!!]
+[!!][!!][!!][!!][!!][!!]
 @@
 
 @M124 0x39F45 ptr=131
@@ -668,7 +668,7 @@ apparaissent !
 @M125 0x39F52 ptr=132
 L'ennemi n'est pas sur
 ses gardes ! Vous
-pouvez encore fuir[!!]
+pouvez encore fuir !
 @@
 
 @M126 0x39F72 ptr=133
@@ -697,9 +697,9 @@ l'ennemi !
 @@
 
 @M131 0x39FDE ptr=138
-[Nom] a vaincu
-le dernier
-ennemi !
+[Nom] et ses
+alliés ont vaincu
+tous les ennemis !
 @@
 
 @M132 0x39FF9 ptr=139
@@ -709,13 +709,13 @@ Vous gagnez
 
 @M133 0x3A00E ptr=140,141,142
 Vous obtenez
-la carte
+la carte d'aide :
 [Nom] !
 @@
 
 @M134 0x3A023 ptr=143
 [Nom] atteint
-le [N][V][Valeur] !
+le [N][V] [Valeur] !
 @@
 
 @M135 0x3A036 ptr=144
@@ -984,7 +984,7 @@ tuer[!!] »
 @M182 0x3A6A0 ptr=191
 Le Ki de [Nom]
 augmente !
-Attaque [Ennemi][!!][FD]
+Attaque [Ennemi] [!!][FD]
 @@
 
 @M183 0x3A6C4 ptr=192
@@ -2050,7 +2050,7 @@ Qui va s'entraîner ?
 
 @M372 0x3C1EF ptr=422
 Tu ne peux plus porter de
-carte d'aide !
+carte d'aide supplémentaire !
 @@
 
 @M373 0x3C21D ptr=423

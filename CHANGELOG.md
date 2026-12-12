@@ -16,6 +16,14 @@ La ROM n'est jamais dans ce dépôt : seulement les outils et les textes.
 
 ## 12 décembre 2026
 
+**Suite de la traduction : messages de combat** (`0494b6e`)
+
+![Avancement de la traduction : 14,5 % traduit (115 messages sur 791)](captures/avancement_2026-12-12b.png)
+
+- Bloc 2 : messages de combat traduits ou revus (M068, M073, M075, M079, M083, M084, M089, M115, M118, M120, M121,
+  M123, M125, M131, M133, M134, M182, M372). (Hiei-)
+- *Technique* : `script/dialogues2_fr.txt` ; barre d'avancement du README mise à jour.
+
 **Avancement de la traduction dans le README** (`98a6d83`)
 
 ![Avancement de la traduction : 8,2 % traduit (65 messages sur 791)](captures/avancement_2026-12-12.png)
